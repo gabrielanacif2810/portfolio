@@ -1,0 +1,679 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>nacif portfólio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=block">
+<style>
+/* Layout: réplica 1:1 das pranchetas do Photoshop (1920 px), escalada para a largura da janela. Visual único, claro. */
+[hidden] { display: none !important; }
+:root { --paper: #ffffff; --ink: #000000; --mint: #aaffd6; color-scheme: light; }
+html, body { background: var(--paper); }
+body { margin: 0; overflow-x: hidden; font-family: "Montserrat", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+.view { position: relative; width: 100%; overflow: hidden; }
+.stage { position: absolute; left: 0; top: 0; width: 1920px; transform-origin: 0 0; overflow: hidden; }
+.bg { position: absolute; left: 0; top: 0; width: 1920px; display: block; max-width: none; user-select: none; -webkit-user-drag: none; }
+.free, .clip > * { position: absolute; display: block; max-width: none; }
+.clip { position: absolute; overflow: hidden; }
+.t { position: absolute; margin: 0; padding: 0; color: inherit; text-decoration: none; }
+.t .l { position: absolute; left: 0; white-space: pre; font-kerning: normal; text-rendering: geometricPrecision; }
+.t .l.j { display: flex; justify-content: space-between; }
+.t .l.r { text-align: right; }
+.t .l.c { text-align: center; }
+a.t { transition: opacity .2s ease; }
+.ol { display: inline-block; overflow: visible; vertical-align: top; transition: width .5s cubic-bezier(.7,0,.2,1); }
+.og { display: inline-block; transform-origin: 0 0; transition: transform .5s cubic-bezier(.7,0,.2,1); }
+a.t:hover, a.t:focus-visible { opacity: .55; outline: none; }
+.hit { position: absolute; display: block; }
+.hit::after { content: ""; position: absolute; inset: 0; background: #000; opacity: 0; transition: opacity .25s ease; }
+.hit:hover::after { opacity: 0; }
+.hit:focus-visible { outline: 3px solid var(--mint); outline-offset: -3px; }
+
+.mag3d { position: absolute; pointer-events: none; }
+.mag3d canvas, .mag3d-2 canvas { display: block; width: 100%; height: 100%; }
+.mag3d-2 { position: absolute; }
+.ba-big { position: absolute; overflow: hidden; }
+.ba-big img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .35s ease; }
+.ba-big img.on { opacity: 1; }
+.ba-strip { position: absolute; }
+.ba-card { position: absolute; top: 0; width: 230px; height: 287px; padding: 0; border: 0; margin: 0; background: none; overflow: hidden; cursor: pointer;
+  transition: left .4s cubic-bezier(.2,.8,.2,1), width .4s cubic-bezier(.2,.8,.2,1), transform .4s cubic-bezier(.2,.8,.2,1); }
+.ba-card img { position: absolute; top: 0; left: 0; width: 230px; height: 287px; max-width: none; display: block; transition: left .4s cubic-bezier(.2,.8,.2,1); }
+.ba-card.cur { transform: translateY(-10px); }
+.ba-card:focus-visible { outline: 3px solid var(--mint); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .ba-card, .ba-card img, .ba-big img { transition: none; } }
+.fb { position: absolute; background: #e4e4e4; overflow: hidden; outline: none; font-family: "Montserrat", Arial, sans-serif; user-select: none; }
+.fb:fullscreen { width: 100vw !important; height: 100vh !important; left: 0 !important; top: 0 !important; }
+.fb-stage { position: absolute; left: 0; right: 0; top: 0; bottom: 92px; display: flex; align-items: center; justify-content: center; perspective: 3200px; }
+.fb-book { position: relative; transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+.fb-pg { position: absolute; top: 0; overflow: hidden; background: #fff; box-shadow: 0 6px 26px rgba(0,0,0,.18); }
+.fb-pg img, .fb-face img { display: block; width: 100%; height: 100%; max-width: none; }
+.fb-pg.empty { visibility: hidden; }
+.fb-l::after { content: ""; position: absolute; inset: 0 0 0 auto; width: 9%; background: linear-gradient(90deg, transparent, rgba(0,0,0,.14)); }
+.fb-r::after { content: ""; position: absolute; inset: 0 auto 0 0; width: 9%; background: linear-gradient(270deg, transparent, rgba(0,0,0,.14)); }
+.fb-leaf { position: absolute; top: 0; transform-style: preserve-3d; display: none; z-index: 3; }
+.fb-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; background: #fff; overflow: hidden; }
+.fb-back { transform: rotateY(180deg); }
+.fb-nav { position: absolute; top: calc(50% - 46px); transform: translateY(-50%); width: 64px; height: 200px; border: 0; border-radius: 10px; background: transparent; color: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background .2s ease, opacity .2s ease; z-index: 5; }
+.fb-nav svg { width: 46px; height: 46px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 1px 3px rgba(0,0,0,.35)); }
+.fb-nav:hover, .fb-nav:focus-visible { background: #000; outline: none; }
+.fb-nav[disabled] { opacity: 0; pointer-events: none; }
+.fb-prev { left: 18px; } .fb-next { right: 18px; }
+.fb-bar { position: absolute; left: 18px; right: 18px; bottom: 16px; height: 64px; background: #000; border-radius: 8px; color: #fff; padding: 0 22px; display: flex; flex-direction: column; justify-content: center; gap: 8px; z-index: 5; }
+.fb-row { display: flex; align-items: center; gap: 24px; font-size: 18px; font-weight: 500; letter-spacing: .08em; }
+.fb-count { font-variant-numeric: tabular-nums; }
+.fb-src { color: #fff; text-decoration: none; opacity: .7; } .fb-src:hover { opacity: 1; }
+.fb-full { margin-left: auto; background: none; border: 0; color: #fff; cursor: pointer; padding: 4px; }
+.fb-full svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.fb-range { -webkit-appearance: none; appearance: none; width: 100%; height: 4px; background: rgba(255,255,255,.35); border-radius: 2px; margin: 0; cursor: pointer; }
+.fb-range::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; border-radius: 50%; background: #fff; }
+.fb-range::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: #fff; border: 0; }
+.fb:focus-visible { box-shadow: inset 0 0 0 3px var(--mint); }
+@media (prefers-reduced-motion: reduce) { a.t, .hit::after { transition: none; } }
+/* --- vídeos em caixas --- */
+.vbox video, .clip video.alfa-in { display: block; }
+/* --- carrossel estilo Instagram --- */
+.car { position: absolute; overflow: hidden; touch-action: pan-y; }
+.car-track { display: flex; width: 100%; height: 100%; transition: transform .38s cubic-bezier(.2,.8,.2,1); }
+.car-track > * { flex: 0 0 100%; width: 100%; height: 100%; }
+.car-track img { display: block; object-fit: cover; max-width: none; background: #fff; }
+.car-b { position: absolute; top: 50%; width: 46px; height: 46px; margin-top: -23px; border: 0; border-radius: 50%; padding: 0; background: rgba(255,255,255,.92); color: #000; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 8px rgba(0,0,0,.25); transition: transform .2s ease, opacity .2s ease; z-index: 2; }
+.car-b svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.car-b:hover { transform: scale(1.08); }
+.car-b:focus-visible { outline: 3px solid var(--mint); outline-offset: 2px; }
+.car-prev { left: 14px; } .car-next { right: 14px; }
+.car-ico { position: absolute; top: 14px; right: 14px; width: 30px; height: 30px; color: #fff; filter: drop-shadow(0 1px 3px rgba(0,0,0,.6)); pointer-events: none; }
+.car-ico svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 2; }
+.car-dots { position: absolute; left: 0; right: 0; bottom: 14px; display: flex; justify-content: center; gap: 7px; pointer-events: none; }
+.car-dots i { width: 9px; height: 9px; border-radius: 50%; background: rgba(255,255,255,.55); box-shadow: 0 0 3px rgba(0,0,0,.45); transition: background .2s; }
+.car-dots i.on { background: #fff; }
+/* --- cartas do Tá na Mesa caindo --- */
+.tcards { position: absolute; left: 0; top: 0; width: 0; height: 0; pointer-events: none; }
+.tc { position: absolute; max-width: none; transform: rotate(var(--r)); filter: drop-shadow(0 10px 14px rgba(0,0,0,.28)); transition: transform .65s cubic-bezier(.25,1.3,.5,1), opacity .35s ease; will-change: transform; }
+.tc.from { transition: none; opacity: 0; transform: translateY(-460px) rotate(calc(var(--r) - 35deg)); }
+.tc.out { transition: transform .4s ease-in, opacity .4s ease-in; opacity: 0; transform: translateY(90px) rotate(calc(var(--r) + 12deg)); }
+@media (prefers-reduced-motion: reduce) { .car-track, .tc { transition: none; } }
+
+</style>
+</head><body>
+<main class="view" data-view="home" data-h="1080" aria-label="Portfólio">
+  <div class="stage" style="height:1080px">
+    <img class="bg" src="media/bg/home.jpg" width="1920" height="1080" alt="Landing do portfólio nacif com os projetos">
+    <div class="clip" style="left:1564px;top:83px;width:273px;height:289px"><img src="media/holdmyhand.gif" alt="Texto hold my hand animado na fonte GLU" style="left:-122px;top:1px;width:516px;height:290px;"></div>
+    <div class="clip" style="left:971px;top:395px;width:274px;height:290px;background:#fff"><video class="alfa-in" src="media/v/sinapse_notebook_3d_alpha.webm" poster="media/v/sinapse_notebook_poster.webp" autoplay muted loop playsinline preload="metadata" aria-label="Notebook 3D com o site Sinapse" style="position:absolute;left:-20px;top:54px;width:308px;height:193px;max-width:none"></video></div>
+    <div class="mag3d" style="left:898px;top:8px;width:420px;height:440px"><canvas id="mag3d" aria-label="Revista ++ em 3D girando" role="img"></canvas></div>
+    <a class="hit tile" href="#tanamesa" aria-label="Abrir o projeto Tá na Mesa!" style="left:675px;top:82px;width:274px;height:290px"></a>
+    <a class="hit tile" href="#revista" aria-label="Abrir o projeto Revista ++" style="left:971px;top:82px;width:274px;height:290px"></a>
+    <a class="hit tile" href="#ba28" aria-label="Abrir o projeto Licitação BA28" style="left:1267px;top:82px;width:274px;height:290px"></a>
+    <a class="hit tile" href="#glu" aria-label="Abrir o projeto GLU" style="left:1563px;top:82px;width:274px;height:290px"></a>
+    <a class="hit tile" href="#ca4d" aria-label="Abrir o projeto Posts CA4D" style="left:675px;top:395px;width:274px;height:290px"></a>
+    <a class="hit tile" href="#sinapse" aria-label="Abrir o projeto Sinapse" style="left:971px;top:395px;width:274px;height:290px"></a>
+    <a class="hit tile" href="#miniskirts" aria-label="Abrir o projeto Miniskirts" style="left:1267px;top:395px;width:274px;height:290px"></a>
+    <a class="hit tile" href="#gatomia" aria-label="Abrir o projeto Gato Mia" style="left:1563px;top:395px;width:274px;height:290px"></a>
+    <a class="hit tile" href="#kitkat" aria-label="Abrir o projeto KitKat Desserts" style="left:675px;top:707px;width:274px;height:290px"></a>
+    <a class="hit tile" href="#seposicione" aria-label="Abrir o projeto sePosicione" style="left:971px;top:707px;width:274px;height:290px"></a>
+    <a class="hit lnk" href="#sobre" aria-label="Sobre" style="left:77px;top:796px;width:183px;height:52px"></a>
+  </div>
+</main>
+<main class="view" data-view="sobre" data-h="1080" aria-label="Sobre" hidden>
+  <div class="stage" style="height:1080px">
+    <img class="bg" src="media/bg/sobre.jpg" width="1920" height="1080" alt="Sobre: Gabriela Gonçalves Nacif" loading="lazy">
+    <div id="sobre-t0" style="position:absolute;left:994px;top:0"></div>
+    <a class="hit lnk" href="#home" aria-label="Home" style="left:227px;top:50px;width:135px;height:32px"></a>
+  </div>
+</main>
+<main class="view" data-view="revista" data-h="3463" aria-label="Revista ++" hidden>
+  <div class="stage" style="height:3463px">
+    <img class="bg" src="media/bg/revista.jpg" width="1920" height="3463" alt="Revista ++" loading="lazy">
+    <div class="clip" style="left:84px;top:84px;width:1753px;height:757px"><video src="media/revista-logo.mp4" autoplay muted loop playsinline preload="auto" aria-label="Animação do logo da revista ++ sendo digitado" style="left:-8px;top:-120px;width:1772px;height:996px;"></video></div>
+    <video class="free alfa" src="media/revista-loop-alfa.webm" poster="media/revista-loop-alfa.png" autoplay muted loop playsinline preload="auto" aria-label="Revista ++ aberta, páginas virando com adesivos aparecendo" style="left:1097px;top:1746px;width:940px;height:529px"></video>
+    <div class="clip" style="left:84px;top:1643px;width:864px;height:602px;background:#000"><video src="media/revista-grid.mp4" autoplay muted loop playsinline preload="auto" aria-label="Animação do grid das páginas da revista ++" style="left:-8.6px;top:11.3px;width:1016.1px;height:571.6px;"></video></div>
+    <div class="fb" id="fb" style="left:84px;top:2268px;width:1752px;height:1100px" tabindex="0" aria-label="Revista ++: leitor de páginas. Use as setas para virar."><div class="fb-stage"><div class="fb-book"><div class="fb-pg fb-l"><img alt=""></div><div class="fb-pg fb-r"><img alt=""></div><div class="fb-leaf"><div class="fb-face fb-front"><img alt=""></div><div class="fb-face fb-back"><img alt=""></div></div></div></div><button class="fb-nav fb-prev" type="button" aria-label="Página anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="fb-nav fb-next" type="button" aria-label="Próxima página"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><div class="fb-bar"><input class="fb-range" type="range" min="0" value="0" aria-label="Ir para a página"><div class="fb-row"><span class="fb-count">1 / 108</span><a class="fb-src" href="https://issuu.com/revistasdesignespmsp/docs/maismais" target="_blank" rel="noopener">issuu &#8599;</a><button class="fb-full" type="button" aria-label="Tela cheia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div></div></div>
+    <a class="hit lnk" href="#home" aria-label="Home" style="left:80px;top:50px;width:134px;height:32px"></a>
+  </div>
+</main>
+<main class="view" data-view="ba28" data-h="2640" aria-label="Licitação BA28" hidden>
+  <div class="stage" style="height:2640px">
+    <img class="bg" src="media/bg/ba28.jpg" width="1920" height="2640" alt="Licitação BA28" loading="lazy">
+    <div class="ba-big" style="left:1119px;top:552px;width:717px;height:896px"><img class="on" src="media/posts/post3.jpg" alt="Post da identidade BA28 em destaque"><img src="media/posts/post3.jpg" alt=""></div>
+    <div class="ba-strip" style="left:1119px;top:1488px;width:717px;height:289px"><button class="ba-card" type="button" data-x="0" data-src="media/posts/post9.jpg" aria-label="Ver post 1 em destaque" style="left:0px"><img src="media/posts/post9.jpg" alt=""></button><button class="ba-card" type="button" data-x="43" data-src="media/posts/post7.jpg" aria-label="Ver post 2 em destaque" style="left:43px"><img src="media/posts/post7.jpg" alt=""></button><button class="ba-card" type="button" data-x="101" data-src="media/posts/post8.jpg" aria-label="Ver post 3 em destaque" style="left:101px"><img src="media/posts/post8.jpg" alt=""></button><button class="ba-card" type="button" data-x="182" data-src="media/posts/post5.jpg" aria-label="Ver post 4 em destaque" style="left:182px"><img src="media/posts/post5.jpg" alt=""></button><button class="ba-card" type="button" data-x="263" data-src="media/posts/post6.jpg" aria-label="Ver post 5 em destaque" style="left:263px"><img src="media/posts/post6.jpg" alt=""></button><button class="ba-card" type="button" data-x="338" data-src="media/posts/post4.jpg" aria-label="Ver post 6 em destaque" style="left:338px"><img src="media/posts/post4.jpg" alt=""></button><button class="ba-card" type="button" data-x="382" data-src="media/posts/post1.jpg" aria-label="Ver post 7 em destaque" style="left:382px"><img src="media/posts/post1.jpg" alt=""></button><button class="ba-card" type="button" data-x="445" data-src="media/posts/post2.jpg" aria-label="Ver post 8 em destaque" style="left:445px"><img src="media/posts/post2.jpg" alt=""></button><button class="ba-card" type="button" data-x="489" data-src="media/posts/post3.jpg" aria-label="Ver post 9 em destaque" style="left:489px"><img src="media/posts/post3.jpg" alt=""></button></div>
+    <a class="hit lnk" href="#home" aria-label="Home" style="left:80px;top:50px;width:134px;height:32px"></a>
+  </div>
+</main>
+<main class="view" data-view="glu" data-h="2640" aria-label="GLU" hidden>
+  <div class="stage" style="height:2640px">
+    <img class="bg" src="media/bg/glu.jpg" width="1920" height="2640" alt="GLU" loading="lazy">
+    <div class="clip" style="left:973px;top:551px;width:864px;height:602px"><img src="media/holdmyhand.gif" alt="Texto hold my hand animado na fonte GLU" style="left:0px;top:60px;width:864px;height:486px;"></div>
+    <div class="clip" style="left:83px;top:1799px;width:1162px;height:757px"><video src="media/glu-pontos.mp4" autoplay muted loop playsinline preload="auto" aria-label="Animação da construção do número 2 da fonte GLU" style="left:-196px;top:-51px;width:1499px;height:850px;"></video></div>
+    <div class="clip" style="left:1268px;top:1799px;width:568px;height:290px"><video src="media/glu-zoom.mp4" autoplay muted loop playsinline preload="auto" aria-label="Animação das letras a da fonte GLU" style="left:-12px;top:-24px;width:581px;height:330px;"></video></div>
+    <a class="hit lnk" href="#home" aria-label="Home" style="left:80px;top:50px;width:134px;height:32px"></a>
+  </div>
+</main>
+<main class="view" data-view="tanamesa" data-h="3646" aria-label="Tá na Mesa!" hidden>
+  <div class="stage" style="height:3646px">
+    <img class="bg" src="media/bg/tanamesa.jpg" width="1920" height="3646" alt="Tá na Mesa!" loading="lazy">
+    <div class="clip vbox" style="left:84px;top:84px;width:1752px;height:445px"><video src="media/v/tanamesa_logo_animacao.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Animação do logo Tá na Mesa!" style="width:100%;height:100%;object-fit:cover"></video></div>
+    <div class="tcards" role="img" aria-label="Cartas de prato do Tá na Mesa! caindo e trocando de receita"><img class="tc" data-i="0" src="media/cards/carta_10_empanadas.webp" alt="" style="left:1378px;top:3250px;width:240px;height:360px;--r:72deg"><img class="tc" data-i="1" src="media/cards/carta_12_dim_sum.webp" alt="" style="left:1547px;top:2962px;width:250px;height:375px;--r:58deg"><img class="tc" data-i="2" src="media/cards/carta_06_charuto.webp" alt="" style="left:1422px;top:2776px;width:255px;height:382px;--r:28deg"><img class="tc" data-i="3" src="media/cards/carta_01_calulu.webp" alt="" style="left:1240px;top:2639px;width:255px;height:382px;--r:-5deg"></div>
+    <a class="hit lnk" href="#home" aria-label="Home" style="left:80px;top:50px;width:134px;height:32px"></a>
+  </div>
+</main>
+<main class="view" data-view="sinapse" data-h="2611" aria-label="Sinapse" hidden>
+  <div class="stage" style="height:2611px">
+    <img class="bg" src="media/bg/sinapse.jpg" width="1920" height="2611" alt="Sinapse" loading="lazy">
+    <div class="clip" style="left:972px;top:552px;width:864px;height:633px;background:#fff"><video class="alfa-in" src="media/v/sinapse_notebook_3d_alpha.webm" poster="media/v/sinapse_notebook_poster.webp" autoplay muted loop playsinline preload="metadata" aria-label="Notebook 3D com o site Sinapse" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;max-width:none"></video></div>
+    <a class="hit lnk" href="#home" aria-label="Home" style="left:80px;top:50px;width:134px;height:32px"></a>
+  </div>
+</main>
+<main class="view" data-view="miniskirts" data-h="3438" aria-label="Miniskirts" hidden>
+  <div class="stage" style="height:3438px">
+    <img class="bg" src="media/bg/miniskirts.jpg" width="1920" height="3438" alt="Miniskirts" loading="lazy">
+    <video class="free alfa" src="media/v/miniskirt_reel.webm" poster="media/v/miniskirt_reel_poster.webp" autoplay muted loop playsinline preload="metadata" aria-label="Reel da Miniskirts girando num celular 3D" style="left:-66.5px;top:182.6px;width:860.0px;height:1075.0px"></video>
+    <a class="hit lnk" href="#home" aria-label="Home" style="left:80px;top:50px;width:134px;height:32px"></a>
+  </div>
+</main>
+<main class="view" data-view="gatomia" data-h="1230" aria-label="Gato Mia" hidden>
+  <div class="stage" style="height:1230px">
+    <img class="bg" src="media/bg/gatomia.jpg" width="1920" height="1230" alt="Gato Mia" loading="lazy">
+    <a class="hit lnk" href="#home" aria-label="Home" style="left:80px;top:50px;width:134px;height:32px"></a>
+  </div>
+</main>
+<main class="view" data-view="seposicione" data-h="2122" aria-label="sePosicione" hidden>
+  <div class="stage" style="height:2122px">
+    <img class="bg" src="media/bg/seposicione.jpg" width="1920" height="2122" alt="sePosicione" loading="lazy">
+    <a class="hit lnk" href="#home" aria-label="Home" style="left:81px;top:50px;width:134px;height:32px"></a>
+  </div>
+</main>
+<main class="view" data-view="kitkat" data-h="2782" aria-label="KitKat Desserts" hidden>
+  <div class="stage" style="height:2782px">
+    <img class="bg" src="media/bg/kitkat.jpg" width="1920" height="2782" alt="KitKat Desserts" loading="lazy">
+    <div class="clip vbox" style="left:84px;top:84px;width:1752px;height:445px"><video src="media/v/kitkat_header_loop.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Animação do topo KitKat Desserts" style="width:100%;height:100%;object-fit:cover"></video></div>
+    <div class="clip" style="left:972px;top:552px;width:864px;height:600px;background:#000"><video class="alfa-in" src="media/v/kitkat_desserts_3d_alpha.webm" poster="media/v/kitkat_desserts_poster.webp" autoplay muted loop playsinline preload="metadata" aria-label="Embalagens KitKat Desserts em 3D" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none"></video></div>
+    <a class="hit lnk" href="#home" aria-label="Home" style="left:80px;top:50px;width:134px;height:32px"></a>
+  </div>
+</main>
+<main class="view" data-view="ca4d" data-h="1080" aria-label="Posts CA4D" hidden>
+  <div class="stage" style="height:1080px">
+    <img class="bg" src="media/bg/ca4d.jpg" width="1920" height="1080" alt="Posts CA4D" loading="lazy">
+    <a class="hit tile" href="#gestao" aria-label="Abrir Gestão 2025" style="left:528px;top:83px;width:420px;height:290px"></a>
+    <a class="hit tile" href="#semana" aria-label="Abrir Semana Cultural" style="left:972px;top:83px;width:420px;height:290px"></a>
+    <a class="hit tile" href="#orgulho" aria-label="Abrir Mês do Orgulho" style="left:1416px;top:83px;width:420px;height:290px"></a>
+    <a class="hit tile" href="#moda1" aria-label="Abrir Moda &amp; o Mundo 1ª edição" style="left:528px;top:396px;width:420px;height:290px"></a>
+    <a class="hit tile" href="#moda2" aria-label="Abrir Moda &amp; o Mundo 2ª edição" style="left:972px;top:396px;width:420px;height:290px"></a>
+    <a class="hit tile" href="#backstage" aria-label="Abrir Backstage com o Ogro" style="left:1416px;top:396px;width:420px;height:290px"></a>
+    <a class="hit tile" href="#arraial" aria-label="Abrir Arraial ESPM" style="left:528px;top:708px;width:420px;height:290px"></a>
+    <a class="hit tile" href="#quintafunk" aria-label="Abrir Quinta Funk" style="left:972px;top:708px;width:420px;height:290px"></a>
+    <a class="voltar" href="#home" aria-label="Voltar para a home" style="position:absolute;left:84px;top:38px;width:124px;height:30px;display:flex;align-items:center;justify-content:space-between;font:500 16px/1 Montserrat,Arial,sans-serif;color:#000;text-decoration:none"><span>V</span><span>O</span><span>L</span><span>T</span><span>A</span><span>R</span></a><style>.voltar{transition:opacity .2s ease}.voltar:hover,.voltar:focus-visible{opacity:.55;outline:none}</style>
+  </div>
+</main>
+<main class="view" data-view="gestao" data-h="1375" aria-label="Gestão 2025" hidden>
+  <div class="stage" style="height:1375px">
+    <img class="bg" src="media/bg/gestao.jpg" width="1920" height="1375" alt="Gestão 2025" loading="lazy">
+    <div class="car" style="left:1268px;top:84px;width:568px;height:758px" data-n="12"><div class="car-track"><span class="car-cover"></span><img src="media/car/gestao3_01.jpg" alt="Slide 2 do carrossel" loading="lazy"><img src="media/car/gestao3_02.jpg" alt="Slide 3 do carrossel" loading="lazy"><img src="media/car/gestao3_03.jpg" alt="Slide 4 do carrossel" loading="lazy"><img src="media/car/gestao3_04.jpg" alt="Slide 5 do carrossel" loading="lazy"><img src="media/car/gestao3_05.jpg" alt="Slide 6 do carrossel" loading="lazy"><img src="media/car/gestao3_06.jpg" alt="Slide 7 do carrossel" loading="lazy"><img src="media/car/gestao3_07.jpg" alt="Slide 8 do carrossel" loading="lazy"><img src="media/car/gestao3_08.jpg" alt="Slide 9 do carrossel" loading="lazy"><img src="media/car/gestao3_09.jpg" alt="Slide 10 do carrossel" loading="lazy"><img src="media/car/gestao3_10.jpg" alt="Slide 11 do carrossel" loading="lazy"><img src="media/car/gestao3_11.jpg" alt="Slide 12 do carrossel" loading="lazy"></div><button class="car-b car-prev" type="button" aria-label="Slide anterior" hidden><svg viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6"/></svg></button><button class="car-b car-next" type="button" aria-label="Próximo slide"><svg viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"/></svg></button><span class="car-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="13" height="13" rx="2"/><path d="M4 7v12a2 2 0 0 0 2 2h12"/></svg></span><div class="car-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    <div class="car" style="left:676px;top:84px;width:568px;height:758px" data-n="9"><div class="car-track"><span class="car-cover"></span><img src="media/car/gestao2_01.jpg" alt="Slide 2 do carrossel" loading="lazy"><img src="media/car/gestao2_02.jpg" alt="Slide 3 do carrossel" loading="lazy"><img src="media/car/gestao2_03.jpg" alt="Slide 4 do carrossel" loading="lazy"><img src="media/car/gestao2_04.jpg" alt="Slide 5 do carrossel" loading="lazy"><img src="media/car/gestao2_05.jpg" alt="Slide 6 do carrossel" loading="lazy"><img src="media/car/gestao2_06.jpg" alt="Slide 7 do carrossel" loading="lazy"><img src="media/car/gestao2_07.jpg" alt="Slide 8 do carrossel" loading="lazy"><img src="media/car/gestao2_08.jpg" alt="Slide 9 do carrossel" loading="lazy"></div><button class="car-b car-prev" type="button" aria-label="Slide anterior" hidden><svg viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6"/></svg></button><button class="car-b car-next" type="button" aria-label="Próximo slide"><svg viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"/></svg></button><span class="car-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="13" height="13" rx="2"/><path d="M4 7v12a2 2 0 0 0 2 2h12"/></svg></span><div class="car-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    <div class="car" style="left:84px;top:84px;width:568px;height:758px" data-n="9"><div class="car-track"><span class="car-cover"></span><img src="media/car/gestao1_01.jpg" alt="Slide 2 do carrossel" loading="lazy"><img src="media/car/gestao1_02.jpg" alt="Slide 3 do carrossel" loading="lazy"><img src="media/car/gestao1_03.jpg" alt="Slide 4 do carrossel" loading="lazy"><img src="media/car/gestao1_04.jpg" alt="Slide 5 do carrossel" loading="lazy"><img src="media/car/gestao1_05.jpg" alt="Slide 6 do carrossel" loading="lazy"><img src="media/car/gestao1_06.jpg" alt="Slide 7 do carrossel" loading="lazy"><img src="media/car/gestao1_07.jpg" alt="Slide 8 do carrossel" loading="lazy"><img src="media/car/gestao1_08.jpg" alt="Slide 9 do carrossel" loading="lazy"></div><button class="car-b car-prev" type="button" aria-label="Slide anterior" hidden><svg viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6"/></svg></button><button class="car-b car-next" type="button" aria-label="Próximo slide"><svg viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"/></svg></button><span class="car-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="13" height="13" rx="2"/><path d="M4 7v12a2 2 0 0 0 2 2h12"/></svg></span><div class="car-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    <a class="hit lnk" href="#ca4d" aria-label="Voltar para os posts do CA4D" style="left:80px;top:50px;width:134px;height:32px"></a>
+  </div>
+</main>
+<main class="view" data-view="semana" data-h="1375" aria-label="Semana Cultural" hidden>
+  <div class="stage" style="height:1375px">
+    <img class="bg" src="media/bg/semana.jpg" width="1920" height="1375" alt="Semana Cultural" loading="lazy">
+    <div class="car" style="left:1268px;top:84px;width:568px;height:758px" data-n="6"><div class="car-track"><span class="car-cover"></span><img src="media/car/semana3_01.jpg" alt="Slide 2 do carrossel" loading="lazy"><img src="media/car/semana3_02.jpg" alt="Slide 3 do carrossel" loading="lazy"><img src="media/car/semana3_03.jpg" alt="Slide 4 do carrossel" loading="lazy"><img src="media/car/semana3_04.jpg" alt="Slide 5 do carrossel" loading="lazy"><img src="media/car/semana3_05.jpg" alt="Slide 6 do carrossel" loading="lazy"></div><button class="car-b car-prev" type="button" aria-label="Slide anterior" hidden><svg viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6"/></svg></button><button class="car-b car-next" type="button" aria-label="Próximo slide"><svg viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"/></svg></button><span class="car-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="13" height="13" rx="2"/><path d="M4 7v12a2 2 0 0 0 2 2h12"/></svg></span><div class="car-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    <div class="car" style="left:84px;top:84px;width:568px;height:758px" data-n="2"><div class="car-track"><span class="car-cover"></span><img src="media/car/semana1_01.jpg" alt="Slide 2 do carrossel" loading="lazy"></div><button class="car-b car-prev" type="button" aria-label="Slide anterior" hidden><svg viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6"/></svg></button><button class="car-b car-next" type="button" aria-label="Próximo slide"><svg viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"/></svg></button><span class="car-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="13" height="13" rx="2"/><path d="M4 7v12a2 2 0 0 0 2 2h12"/></svg></span><div class="car-dots" aria-hidden="true"><i class="on"></i><i></i></div></div>
+    <a class="hit lnk" href="#ca4d" aria-label="Voltar para os posts do CA4D" style="left:80px;top:50px;width:134px;height:32px"></a>
+  </div>
+</main>
+<main class="view" data-view="orgulho" data-h="1375" aria-label="Mês do Orgulho" hidden>
+  <div class="stage" style="height:1375px">
+    <img class="bg" src="media/bg/orgulho.jpg" width="1920" height="1375" alt="Mês do Orgulho" loading="lazy">
+    <div class="car" style="left:84px;top:84px;width:568px;height:758px" data-n="5"><div class="car-track"><span class="car-cover"></span><img src="media/car/orgulho1_01.jpg" alt="Slide 2 do carrossel" loading="lazy"><img src="media/car/orgulho1_02.jpg" alt="Slide 3 do carrossel" loading="lazy"><img src="media/car/orgulho1_03.jpg" alt="Slide 4 do carrossel" loading="lazy"><img src="media/car/orgulho1_04.jpg" alt="Slide 5 do carrossel" loading="lazy"></div><button class="car-b car-prev" type="button" aria-label="Slide anterior" hidden><svg viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6"/></svg></button><button class="car-b car-next" type="button" aria-label="Próximo slide"><svg viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"/></svg></button><span class="car-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="13" height="13" rx="2"/><path d="M4 7v12a2 2 0 0 0 2 2h12"/></svg></span><div class="car-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div></div>
+    <a class="hit lnk" href="#ca4d" aria-label="Voltar para os posts do CA4D" style="left:80px;top:50px;width:134px;height:32px"></a>
+  </div>
+</main>
+<main class="view" data-view="moda1" data-h="1421" aria-label="Moda &amp; o Mundo 1ª edição" hidden>
+  <div class="stage" style="height:1421px">
+    <img class="bg" src="media/bg/moda1.jpg" width="1920" height="1421" alt="Moda &amp; o Mundo 1ª edição" loading="lazy">
+    <div class="car" style="left:1268px;top:85px;width:568px;height:758px" data-n="5"><div class="car-track"><span class="car-cover"></span><img src="media/car/moda1_3_01.jpg" alt="Slide 2 do carrossel" loading="lazy"><img src="media/car/moda1_3_02.jpg" alt="Slide 3 do carrossel" loading="lazy"><img src="media/car/moda1_3_03.jpg" alt="Slide 4 do carrossel" loading="lazy"><img src="media/car/moda1_3_04.jpg" alt="Slide 5 do carrossel" loading="lazy"></div><button class="car-b car-prev" type="button" aria-label="Slide anterior" hidden><svg viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6"/></svg></button><button class="car-b car-next" type="button" aria-label="Próximo slide"><svg viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"/></svg></button><span class="car-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="13" height="13" rx="2"/><path d="M4 7v12a2 2 0 0 0 2 2h12"/></svg></span><div class="car-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div></div>
+    <div class="car" style="left:84px;top:85px;width:568px;height:758px" data-n="5"><div class="car-track"><span class="car-cover"></span><img src="media/car/moda1_1_01.jpg" alt="Slide 2 do carrossel" loading="lazy"><img src="media/car/moda1_1_02.jpg" alt="Slide 3 do carrossel" loading="lazy"><img src="media/car/moda1_1_03.jpg" alt="Slide 4 do carrossel" loading="lazy"><img src="media/car/moda1_1_04.jpg" alt="Slide 5 do carrossel" loading="lazy"></div><button class="car-b car-prev" type="button" aria-label="Slide anterior" hidden><svg viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6"/></svg></button><button class="car-b car-next" type="button" aria-label="Próximo slide"><svg viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"/></svg></button><span class="car-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="13" height="13" rx="2"/><path d="M4 7v12a2 2 0 0 0 2 2h12"/></svg></span><div class="car-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div></div>
+    <a class="hit lnk" href="#ca4d" aria-label="Voltar para os posts do CA4D" style="left:80px;top:51px;width:134px;height:32px"></a>
+  </div>
+</main>
+<main class="view" data-view="moda2" data-h="1649" aria-label="Moda &amp; o Mundo 2ª edição" hidden>
+  <div class="stage" style="height:1649px">
+    <img class="bg" src="media/bg/moda2.jpg" width="1920" height="1649" alt="Moda &amp; o Mundo 2ª edição" loading="lazy">
+    <div class="clip vbox" style="left:676px;top:84px;width:568px;height:1010px;background:#fff"><video src="media/v/moda2_palestrantes.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Reel animado 2 da trinca" style="width:100%;height:100%;object-fit:contain"></video></div>
+    <div class="clip vbox" style="left:84px;top:84px;width:568px;height:1010px;background:#fff"><video src="media/v/moda2_oque.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Reel animado 1 da trinca" style="width:100%;height:100%;object-fit:contain"></video></div>
+    <a class="hit lnk" href="#ca4d" aria-label="Voltar para os posts do CA4D" style="left:80px;top:50px;width:134px;height:32px"></a>
+  </div>
+</main>
+<main class="view" data-view="backstage" data-h="1969" aria-label="Backstage com o Ogro" hidden>
+  <div class="stage" style="height:1969px">
+    <img class="bg" src="media/bg/backstage.jpg" width="1920" height="1969" alt="Backstage com o Ogro" loading="lazy">
+    <div class="car" style="left:1268px;top:84px;width:568px;height:758px" data-n="4"><div class="car-track"><span class="car-cover"></span><img src="media/car/backstage3_01.jpg" alt="Slide 2 do carrossel" loading="lazy"><img src="media/car/backstage3_02.jpg" alt="Slide 3 do carrossel" loading="lazy"><img src="media/car/backstage3_03.jpg" alt="Slide 4 do carrossel" loading="lazy"></div><button class="car-b car-prev" type="button" aria-label="Slide anterior" hidden><svg viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6"/></svg></button><button class="car-b car-next" type="button" aria-label="Próximo slide"><svg viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"/></svg></button><span class="car-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="13" height="13" rx="2"/><path d="M4 7v12a2 2 0 0 0 2 2h12"/></svg></span><div class="car-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div></div>
+    <div class="clip vbox" style="left:84px;top:1385px;width:863px;height:485px"><video src="media/v/backstage_tv.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Vídeo da TV do Backstage com o Ogro" style="width:100%;height:100%;object-fit:cover"></video></div>
+  </div>
+</main>
+<main class="view" data-view="arraial" data-h="1460" aria-label="Arraial ESPM" hidden>
+  <div class="stage" style="height:1460px">
+    <img class="bg" src="media/bg/arraial.jpg" width="1920" height="1460" alt="Arraial ESPM" loading="lazy">
+    <video class="free alfa" src="media/v/arraial_stories_3d_alpha.webm" poster="media/v/arraial_stories_poster.webp" autoplay muted loop playsinline preload="metadata" aria-label="Stories do Arraial num celular 3D" style="left:994.0px;top:639.6px;width:600.6px;height:750.8px"></video>
+    <a class="hit lnk" href="#ca4d" aria-label="Voltar para os posts do CA4D" style="left:80px;top:50px;width:134px;height:32px"></a>
+  </div>
+</main>
+<main class="view" data-view="quintafunk" data-h="1460" aria-label="Quinta Funk" hidden>
+  <div class="stage" style="height:1460px">
+    <img class="bg" src="media/bg/quintafunk.jpg" width="1920" height="1460" alt="Quinta Funk" loading="lazy">
+    <video class="free alfa" src="media/v/quintafunk_stories_3d_alpha.webm" poster="media/v/quintafunk_stories_poster.webp" autoplay muted loop playsinline preload="metadata" aria-label="Stories da Quinta Funk num celular 3D" style="left:1134.5px;top:95.7px;width:859.7px;height:1074.7px"></video>
+    <a class="hit lnk" href="#ca4d" aria-label="Voltar para os posts do CA4D" style="left:80px;top:50px;width:134px;height:32px"></a>
+  </div>
+</main>
+<script>
+(function () {
+  var cv = document.createElement('canvas'), ctx = cv.getContext('2d');
+  function setFont(p) {
+    ctx.font = p.wt + ' ' + p.size + 'px Montserrat';
+    try { ctx.letterSpacing = (p.ls * p.size) + 'px'; } catch (e) {}
+  }
+  function width(s, p) { setFont(p); return ctx.measureText(s).width; }
+  function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+
+  function build(el) {
+    var ps = JSON.parse(el.getAttribute('data-p'));
+    var W = parseFloat(el.dataset.w), point = el.dataset.pt === '1';
+    var b = parseFloat(el.dataset.b), first = true, html = '';
+    var MIN = window.__MINSP || 0.8;
+    ps.forEach(function (p) {
+      var txt = p.caps ? p.t.toLocaleUpperCase('pt-BR') : p.t;
+      var lines = [];
+      if (point || !W) { lines.push(txt); }
+      else {
+        var words = txt.replace(/ +$/, '').split(/(?<=\S) (?=\S| )/);
+        var sp = width(' ', p), cur = [], curW = 0;
+        words.forEach(function (w) {
+          var ww = width(w, p);
+          if (cur.length && curW + sp * MIN + ww > W + 0.01) { lines.push(cur.join(' ')); cur = [w]; curW = ww; }
+          else { curW += (cur.length ? sp * MIN : 0) + ww; cur.push(w); }
+        });
+        lines.push(cur.join(' '));
+      }
+      lines.forEach(function (ln, k) {
+        if (!first) b += p.lead;
+        first = false;
+        var isLast = k === lines.length - 1, j = p.just, cls = 'l', inner;
+        var justify = !point && W && ln.trim() && (j === 6 || (j >= 3 && j <= 5 && !isLast));
+        if (justify) {
+          var items = ln.indexOf(' ') > -1 ? ln.split(' ') : Array.from(ln);
+          cls += ' j';
+          inner = items.map(function (s) { return '<span>' + esc(s) + '</span>'; }).join('');
+        } else {
+          var al = (j === 1 || (j === 4 && isLast)) ? 'r' : (j === 2 || (j === 5 && isLast)) ? 'c' : '';
+          if (al) cls += ' ' + al;
+          inner = esc(ln);
+        }
+        var top = b - (p.size / 2 + 0.3585 * p.size);
+        var st = 'top:' + top.toFixed(3) + 'px;height:' + p.size + 'px;line-height:' + p.size + 'px;font-size:' + p.size + 'px;font-weight:' + p.wt + ';color:' + p.color + ';';
+        if (W && !point) st += 'width:' + W + 'px;';
+        if (p.ls) st += 'letter-spacing:' + p.ls + 'em;';
+        if (justify && p.ls) st += 'margin-right:' + (-p.ls) + 'em;';
+        html += '<span class="' + cls + '" aria-hidden="true" style="' + st + '">' + inner + '</span>';
+      });
+    });
+    el.innerHTML = html;
+  }
+
+  function layout() {
+    document.querySelectorAll('.view').forEach(function (v) {
+      if (v.hidden) return;
+      var s = v.clientWidth / 1920;
+      v.querySelector('.stage').style.transform = 'scale(' + s + ')';
+      v.style.height = (parseFloat(v.dataset.h) * s) + 'px';
+    });
+  }
+
+  function show() {
+    var name = (location.hash || '#home').slice(1), found = false;
+    document.querySelectorAll('.view').forEach(function (v) {
+      var on = v.dataset.view === name; v.hidden = !on; if (on) found = true;
+      v.querySelectorAll('video').forEach(function (vd) { if (on) { var pr = vd.play(); if (pr && pr.catch) pr.catch(function () {}); } else vd.pause(); });
+    });
+    if (!found) document.querySelector('[data-view="home"]').hidden = false;
+    layout();
+    window.scrollTo(0, 0);
+    if (name === 'sobre') oiee();
+    window.dispatchEvent(new Event('viewchange'));
+  }
+
+  // OIEE / BEM VIND@: a palavra é escrita letra por letra; cada letra nova espreme as outras,
+  // e a palavra sempre ocupa exatamente a área do OIEE no Photoshop. Corte seco entre as palavras.
+  var BOX = { x: 1018.5, y: 23, w: 868, h: 1029 };       // área do OIEE (tinta) na prancheta, medida no PSD
+  var CV = { x: 994, y: 0, w: 926, h: 1080 };          // área preta
+  var oc = null, octx = null, oRaf = 0, oT = [], oWord = '', oW = [], oFrom = [], oTo = [], oStart = 0, ODUR = 230;
+  var FS = 200, FONT = '500 ' + FS + 'px Montserrat';
+  function oieeSetup() {
+    var el = document.getElementById('sobre-t0');
+    if (!el) return;
+    el.style.display = 'none';
+    oc = document.createElement('canvas');
+    oc.setAttribute('aria-hidden', 'true');
+    oc.style.cssText = 'position:absolute;left:' + CV.x + 'px;top:' + CV.y + 'px;width:' + CV.w + 'px;height:' + CV.h + 'px;pointer-events:none;';
+    oc.width = CV.w * 2; oc.height = CV.h * 2;
+    el.parentNode.insertBefore(oc, el);
+    octx = oc.getContext('2d');
+  }
+  function draw() {
+    var c = octx, letters = Array.from(oWord);
+    c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, oc.width, oc.height);
+    c.setTransform(2, 0, 0, 2, -CV.x * 2, -CV.y * 2);
+    c.font = FONT; c.fillStyle = '#fff'; c.textBaseline = 'alphabetic';
+    var m = letters.map(function (ch) { return c.measureText(ch); });
+    var mo = c.measureText('O');
+    var sy = BOX.h / (mo.actualBoundingBoxAscent + mo.actualBoundingBoxDescent);
+    var base = BOX.y + BOX.h - mo.actualBoundingBoxDescent * sy;
+    // primeira e última letra visíveis (para alinhar a tinta às bordas da área)
+    var vis = []; letters.forEach(function (ch, i) { if (oW[i] > 0.001 && ch !== ' ') vis.push(i); });
+    if (!vis.length) return;
+    var f = vis[0], l = vis[vis.length - 1];
+    var raw = 0, xs = [];
+    letters.forEach(function (ch, i) { xs.push(raw); raw += m[i].width * oW[i]; });
+    var left = xs[f] - m[f].actualBoundingBoxLeft * oW[f];
+    var right = xs[l] + m[l].actualBoundingBoxRight * oW[l];
+    var S = BOX.w / (right - left);
+    letters.forEach(function (ch, i) {
+      if (oW[i] <= 0.001 || ch === ' ') return;
+      c.save();
+      c.translate(BOX.x + (xs[i] - left) * S, base);
+      c.scale(S * oW[i], sy);
+      c.fillText(ch, 0, 0);
+      c.restore();
+    });
+  }
+  function setWord(w, k) { oWord = w; oW = Array.from(w).map(function (_, i) { return i < k ? 1 : 0; }); draw(); }
+  // escrita contínua: as letras entram uma atrás da outra sem parar entre elas
+  function write(word, dur, done) {
+    cancelAnimationFrame(oRaf);
+    oWord = word;
+    var letters = Array.from(word), vis = [];
+    letters.forEach(function (c, i) { if (c !== ' ') vis.push(i); });
+    var n = vis.length, t0 = performance.now();
+    function f(now) {
+      var p = Math.min((now - t0) / dur, 1);
+      var q = 1 + p * (n - 1);
+      var w = letters.map(function () { return 0; });
+      vis.forEach(function (idx, j) { w[idx] = Math.max(0, Math.min(1, q - j + 1 - 1 + (j === 0 ? 1 : 0))); });
+      vis.forEach(function (idx, j) { if (j > 0) w[idx] = Math.max(0, Math.min(1, q - j)); });
+      letters.forEach(function (c, i) { if (c === ' ') { var nx = vis.find(function (v) { return v > i; }); w[i] = nx != null ? w[nx] : 0; } });
+      oW = w; draw();
+      if (p < 1) oRaf = requestAnimationFrame(f); else if (done) done();
+    }
+    oRaf = requestAnimationFrame(f);
+  }
+  function later(ms, fn) { oT.push(setTimeout(fn, ms)); }
+  function oiee() {
+    if (!oc) return;
+    oT.forEach(clearTimeout); oT = []; cancelAnimationFrame(oRaf);
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { setWord('OIIEE', 5); return; }
+    // estilo da referência: cada letra entra num corte seco (sem transição), uma a cada ~0,1 s,
+    // e a última forma da palavra fica só um pouquinho a mais antes de cortar pra próxima palavra
+    var STEP = 100, LAST = 150, t = 0;
+    var seq = [['OIIEE', [1, 2, 3, 4, 5]], ['BEM VIND@', [1, 2, 3, 5, 6, 7, 8, 9]]];
+    seq.forEach(function (w) {
+      w[1].forEach(function (k, i) {
+        later(t, function () { setWord(w[0], k); });
+        t += i === w[1].length - 1 ? LAST : STEP;
+      });
+    });
+    later(t, function () { if (!oc.closest('.view').hidden) oiee(); });
+  }
+
+  function init() {
+    document.querySelectorAll('.t').forEach(build);
+    oieeSetup();
+    show();
+    document.documentElement.setAttribute('data-ready', '1');
+  }
+    // ---- carrosséis das trincas (setinha igual ao Instagram)
+  document.querySelectorAll('.car').forEach(function (c) {
+    var tr = c.querySelector('.car-track'), n = +c.dataset.n, i = 0;
+    var pv = c.querySelector('.car-prev'), nx = c.querySelector('.car-next'), dots = c.querySelectorAll('.car-dots i');
+    function go(k) {
+      i = Math.max(0, Math.min(n - 1, k));
+      tr.style.transform = 'translateX(' + (-100 * i) + '%)';
+      pv.hidden = i === 0; nx.hidden = i === n - 1;
+      dots.forEach(function (d, j) { d.classList.toggle('on', j === i); });
+    }
+    pv.addEventListener('click', function () { go(i - 1); });
+    nx.addEventListener('click', function () { go(i + 1); });
+    var sx = null;
+    c.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
+    c.addEventListener('touchend', function (e) { if (sx == null) return; var dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 30) go(i + (dx < 0 ? 1 : -1)); sx = null; });
+    window.addEventListener('viewchange', function () { if (c.closest('.view').hidden) go(0); });
+  });
+
+  // ---- Tá na Mesa: as cartas caem e trocam de receita em loop
+  (function () {
+    var cards = Array.from(document.querySelectorAll('.tc'));
+    if (!cards.length) return;
+    var SETS = [
+      ['carta_10_empanadas', 'carta_12_dim_sum', 'carta_06_charuto', 'carta_01_calulu'],
+      ['carta_08_lamen', 'carta_03_arroz_de_pato', 'carta_11_mbaipy', 'carta_02_maafe'],
+      ['carta_09_saltenas', 'carta_05_pisto_manchego', 'carta_07_hallaca', 'carta_04_pomodori_ripieni']
+    ];
+    SETS.forEach(function (s) { s.forEach(function (n) { var im = new Image(); im.src = 'media/cards/' + n + '.webp'; }); });
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var set = 0, view = cards[0].closest('.view');
+    function drop() {
+      cards.forEach(function (c, k) {
+        c.classList.remove('out'); c.classList.add('from');
+        c.src = 'media/cards/' + SETS[set][k] + '.webp';
+      });
+      cards[0].offsetWidth;
+      cards.forEach(function (c, k) { setTimeout(function () { c.classList.remove('from'); }, 80 + k * 170); });
+    }
+    function cycle() {
+      if (view.hidden) { setTimeout(cycle, 800); return; }
+      cards.slice().reverse().forEach(function (c, k) { setTimeout(function () { c.classList.add('out'); }, k * 90); });
+      setTimeout(function () { set = (set + 1) % SETS.length; drop(); setTimeout(cycle, 3400); }, 760);
+    }
+    window.addEventListener('viewchange', function () { if (!view.hidden) { set = 0; } });
+    setTimeout(cycle, 3000);
+  })();
+
+  // Safari não mostra transparência em WebM: troca pelos quadros parados
+  if (/^((?!chrome|android|crios|fxios).)*safari/i.test(navigator.userAgent)) {
+    document.querySelectorAll('video.alfa-in').forEach(function (v) {
+      var im = document.createElement('img'); im.src = v.getAttribute('poster'); im.alt = v.getAttribute('aria-label');
+      im.style.cssText = v.style.cssText; v.replaceWith(im);
+    });
+  }
+
+  window.addEventListener('hashchange', show);
+  window.addEventListener('resize', layout);
+  var fl = document.fonts && document.fonts.load ? Promise.all([400, 500, 600, 700].map(function (w) { return document.fonts.load(w + ' 16px Montserrat'); })) : Promise.resolve();
+  fl.then(init, init);
+})();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="media/revista3d.js"></script>
+<script>
+(function () {
+  // Revista ++: leitor de páginas (no estilo do Issuu)
+  var fb = document.getElementById('fb');
+  if (fb) (function () {
+    var N = 108, pages = [];
+    for (var n = 1; n <= N; n++) pages.push('media/rev/p-' + String(n).padStart(3, '0') + '.jpg');
+    var spreads = [[null, 1]];
+    for (var p = 2; p < N; p += 2) spreads.push([p, p + 1 <= N ? p + 1 : null]);
+    if (N % 2 === 0) spreads.push([N, null]);
+    var s = 0, busy = false;
+    var book = fb.querySelector('.fb-book'), L = fb.querySelector('.fb-l'), R = fb.querySelector('.fb-r');
+    var leaf = fb.querySelector('.fb-leaf'), front = leaf.querySelector('.fb-front img'), back = leaf.querySelector('.fb-back img');
+    var prevB = fb.querySelector('.fb-prev'), nextB = fb.querySelector('.fb-next'), range = fb.querySelector('.fb-range'), count = fb.querySelector('.fb-count');
+    range.max = spreads.length - 1;
+    var PW = 0, PH = 0;
+    function src(n) { return n ? pages[n - 1] : ''; }
+    function setPg(el, n) { var im = el.querySelector('img'); el.classList.toggle('empty', !n); if (n) { im.src = src(n); im.alt = 'Página ' + n; } }
+    function size() {
+      var W = fb.clientWidth, H = fb.clientHeight - 92 - 40;
+      if (!W || H <= 0) return;
+      PH = Math.min(H, (W - 220) / 2 / 0.8); PW = PH * 0.8;
+      book.style.width = (PW * 2) + 'px'; book.style.height = PH + 'px';
+      [L, R, leaf].forEach(function (e) { e.style.width = PW + 'px'; e.style.height = PH + 'px'; });
+      L.style.left = '0px'; R.style.left = PW + 'px';
+      center();
+    }
+    function center() {
+      var sp = spreads[s];
+      book.style.transform = !sp[0] ? 'translateX(' + (-PW / 2) + 'px)' : !sp[1] ? 'translateX(' + (PW / 2) + 'px)' : 'none';
+    }
+    function preload(i) { [i - 1, i + 1, i + 2].forEach(function (k) { if (spreads[k]) spreads[k].forEach(function (n) { if (n) { var im = new Image(); im.src = src(n); } }); }); }
+    function ui() {
+      var sp = spreads[s];
+      count.textContent = (sp[0] && sp[1] ? sp[0] + '-' + sp[1] : (sp[0] || sp[1])) + ' / ' + N;
+      range.value = s; prevB.disabled = s === 0; nextB.disabled = s === spreads.length - 1;
+      center(); preload(s);
+    }
+    function show(i) { s = i; setPg(L, spreads[s][0]); setPg(R, spreads[s][1]); ui(); }
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function go(dir) {
+      var t = s + dir;
+      if (busy || t < 0 || t >= spreads.length) return;
+      if (reduce) { show(t); return; }
+      busy = true;
+      var cur = spreads[s], nx = spreads[t];
+      if (dir > 0) {
+        front.src = src(cur[1]); back.src = src(nx[0]);
+        leaf.style.left = PW + 'px'; leaf.style.transformOrigin = '0 50%';
+        setPg(R, nx[1]);
+      } else {
+        front.src = src(cur[0]); back.src = src(nx[1]);
+        leaf.style.left = '0px'; leaf.style.transformOrigin = '100% 50%';
+        setPg(L, nx[0]);
+      }
+      leaf.style.transition = 'none'; leaf.style.transform = 'rotateY(0deg)'; leaf.style.display = 'block';
+      leaf.offsetWidth;
+      leaf.style.transition = 'transform .7s cubic-bezier(.45,.05,.3,1)';
+      leaf.style.transform = 'rotateY(' + (dir > 0 ? -180 : 180) + 'deg)';
+      s = t; ui();
+      setTimeout(function () {
+        if (dir > 0) setPg(L, nx[0]); else setPg(R, nx[1]);
+        leaf.style.display = 'none'; busy = false;
+      }, 720);
+    }
+    prevB.addEventListener('click', function () { go(-1); });
+    nextB.addEventListener('click', function () { go(1); });
+    range.addEventListener('input', function () { show(+range.value); });
+    fb.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { go(1); e.preventDefault(); }
+      if (e.key === 'ArrowLeft') { go(-1); e.preventDefault(); }
+    });
+    book.addEventListener('click', function (e) {
+      var r = book.getBoundingClientRect(); go(e.clientX > r.left + r.width / 2 ? 1 : -1);
+    });
+    var sx = null;
+    fb.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
+    fb.addEventListener('touchend', function (e) { if (sx == null) return; var dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1); sx = null; });
+    fb.querySelector('.fb-full').addEventListener('click', function () {
+      try {
+        if (document.fullscreenElement) document.exitFullscreen();
+        else if (fb.requestFullscreen) { var pr = fb.requestFullscreen(); if (pr && pr.catch) pr.catch(function () {}); }
+      } catch (err) {}
+    });
+    document.addEventListener('fullscreenchange', size);
+    window.addEventListener('resize', size);
+    window.addEventListener('viewchange', size);
+    size(); show(0);
+  })();
+
+  // BA28: posts interativos
+  var strip = document.querySelector('.ba-strip');
+  if (strip) {
+    var cards = Array.from(strip.querySelectorAll('.ba-card')), big = document.querySelector('.ba-big'), imgs = big.querySelectorAll('img');
+    var SW = 717, CW = 230, G = 14, N = cards.length, curSrc = imgs[0].getAttribute('src');
+    function rest() {
+      cards.forEach(function (c, k) { c.style.left = c.dataset.x + 'px'; c.style.width = CW + 'px'; c.style.zIndex = k; c.firstChild.style.left = '0px'; c.classList.remove('cur'); });
+    }
+    function focusCard(i) {
+      var gaps = (i > 0 ? G : 0) + (i < N - 1 ? G : 0), s = (SW - CW - gaps) / (N - 1);
+      cards.forEach(function (c, k) {
+        c.style.zIndex = k === i ? N : k;
+        c.classList.toggle('cur', k === i);
+        if (k < i) { c.style.left = (k * s) + 'px'; c.style.width = s + 'px'; c.firstChild.style.left = '0px'; }
+        else if (k === i) { c.style.left = (i * s + (i > 0 ? G : 0)) + 'px'; c.style.width = CW + 'px'; c.firstChild.style.left = '0px'; }
+        else { var x = i * s + (i > 0 ? G : 0) + CW + G + (k - i - 1) * s; c.style.left = x + 'px'; c.style.width = s + 'px'; c.firstChild.style.left = (s - CW) + 'px'; }
+      });
+      var src = cards[i].dataset.src;
+      if (src !== curSrc) {
+        curSrc = src;
+        var on = big.querySelector('img.on'), off = on === imgs[0] ? imgs[1] : imgs[0];
+        off.src = src; off.classList.add('on'); on.classList.remove('on');
+        off.alt = 'Post da identidade BA28 em destaque'; on.alt = '';
+      }
+    }
+    cards.forEach(function (c, k) {
+      c.addEventListener('mouseenter', function () { focusCard(k); });
+      c.addEventListener('focus', function () { focusCard(k); });
+      c.addEventListener('click', function () { focusCard(k); });
+    });
+    strip.addEventListener('mouseleave', rest);
+    strip.addEventListener('focusout', function (e) { if (!strip.contains(e.relatedTarget)) rest(); });
+    rest();
+  }
+
+  // Safari não mostra transparência em WebM: lá fica a imagem parada (sem fundo)
+  if (/^((?!chrome|android|crios|fxios).)*safari/i.test(navigator.userAgent)) {
+    document.querySelectorAll('video.alfa').forEach(function (v) {
+      var im = document.createElement('img'); im.src = v.getAttribute('poster'); im.alt = v.getAttribute('aria-label');
+      im.className = 'free'; im.style.cssText = v.style.cssText; v.replaceWith(im);
+    });
+  }
+
+  // Revista 3D (home e página da revista): gira devagar; com o mouse em cima dá uma volta rápida
+  if (!window.THREE || !THREE.GLTFLoader) return;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var bin = Uint8Array.from(atob(window.REVISTA_GLB || ''), function (c) { return c.charCodeAt(0); }).buffer;
+  function ease3(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+  function makeMag(cv, W, H, fov, camZ, hoverEl, model) {
+    var DPR = Math.min(window.devicePixelRatio || 1, 2) * 2;
+    var renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true });
+    renderer.setPixelRatio(DPR); renderer.setSize(W, H, false);
+    renderer.outputEncoding = THREE.sRGBEncoding;
+    var scene = new THREE.Scene();
+    var cam = new THREE.PerspectiveCamera(fov, W / H, 0.01, 10);
+    cam.position.set(0, 0.02, camZ); cam.lookAt(0, 0, 0);
+    scene.add(new THREE.AmbientLight(0xffffff, 0.75));
+    var key = new THREE.DirectionalLight(0xffffff, 0.75); key.position.set(0.6, 0.8, 1.2); scene.add(key);
+    var rim = new THREE.DirectionalLight(0xaaffd6, 0.35); rim.position.set(-1, 0.3, -0.8); scene.add(rim);
+    var pivot = new THREE.Group(); scene.add(pivot);
+    var mag = model.clone(true);
+    mag.rotation.x = Math.PI / 2;
+    var bb = new THREE.Box3().setFromObject(mag), c = bb.getCenter(new THREE.Vector3());
+    mag.position.sub(c);
+    pivot.add(mag); pivot.rotation.x = -0.12;
+    var angle = 0, extra = 0, spinT = -1, last = performance.now();
+    function spin() { if (spinT < 0) spinT = 0; }
+    if (hoverEl) { hoverEl.addEventListener('mouseenter', spin); hoverEl.addEventListener('focus', spin); hoverEl.addEventListener('touchstart', spin, { passive: true }); }
+    var view = cv.closest('.view');
+    function frame(now) {
+      var dt = Math.min((now - last) / 1000, 0.05); last = now;
+      if (!view || !view.hidden) {
+        if (!reduce) angle += dt * 0.45;
+        if (spinT >= 0) {
+          spinT += dt / 1.1;
+          extra = ease3(Math.min(spinT, 1)) * Math.PI * 2;
+          if (spinT >= 1) { angle += Math.PI * 2; extra = 0; spinT = -1; }
+        }
+        pivot.rotation.y = angle + extra;
+        renderer.render(scene, cam);
+      }
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+  new THREE.GLTFLoader().parse(bin, '', function (g) {
+    var c1 = document.getElementById('mag3d');
+    if (c1) makeMag(c1, 420, 440, 44.3, 0.66, document.querySelector('.hit[href="#revista"]'), g.scene);
+    var c2 = document.getElementById('mag3d2');
+    if (c2) makeMag(c2, 640, 520, 36, 0.66, c2.parentNode, g.scene);
+  }, function (e) { console.warn(e); });
+})();
+</script>
+
+</body></html>
