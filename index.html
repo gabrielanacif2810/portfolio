@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>nacif portfólio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=block">
@@ -92,178 +92,340 @@ a.t:hover, a.t:focus-visible { opacity: .55; outline: none; }
 .tc.out { transition: transform .4s ease-in, opacity .4s ease-in; opacity: 0; transform: translateY(90px) rotate(calc(var(--r) + 12deg)); }
 @media (prefers-reduced-motion: reduce) { .car-track, .tc { transition: none; } }
 
+.stage,.stage *,.car,.car *{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}.car img{-webkit-user-drag:none;pointer-events:none}.car-b{touch-action:manipulation}.feedsway{position:absolute;perspective:900px}.feedsway img{width:100%;height:100%;display:block;max-width:none;transform-origin:50% 60%;animation:fsw 7s ease-in-out infinite}@keyframes fsw{0%,100%{transform:rotateY(-9deg) rotateZ(-1.5deg) translateY(0)}50%{transform:rotateY(8deg) rotateZ(1.5deg) translateY(-14px)}}.hov{position:absolute;overflow:visible;pointer-events:none}.hov .main{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;max-width:none;z-index:2;transition:transform .55s cubic-bezier(.2,.8,.2,1)}
+.hov-tnm{overflow:hidden}.hov-tnm.on .main{transform:translateY(13%) scale(.72)}
+.hov-tnm .pc{position:absolute;top:2%;z-index:1;height:auto;opacity:0;transform:translateY(70%) rotate(var(--r)) scale(.7);transition:transform .5s cubic-bezier(.3,1.5,.5,1),opacity .25s;transition-delay:0s}
+.hov-tnm.on .pc{opacity:1;transform:translateY(0) rotate(var(--r)) scale(1);transition-delay:var(--d)}
+.hov-kk{overflow:hidden}.hov-kk.on .main{transform:scale(.74)}
+.hov-kk .dc{position:absolute;width:30%;z-index:1;opacity:0;transform:translateX(var(--x)) rotate(0) scale(.5);transition:transform .5s cubic-bezier(.3,1.4,.5,1),opacity .25s}
+.hov-kk.on .dc{opacity:1;transform:translateX(0) rotate(var(--r)) scale(1);transition-delay:var(--d);animation:dcf 2.4s ease-in-out infinite alternate var(--d)}
+@keyframes dcf{to{translate:0 -7px}}
+.hov-sn .sp{position:absolute;inset:0;z-index:3;overflow:hidden}.hov-sn .sp img{position:absolute;height:auto;animation:spin .18s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes spin{from{transform:scale(.3) rotate(var(--r));opacity:0}to{transform:scale(1) rotate(var(--r));opacity:1}}
+@media (prefers-reduced-motion:reduce){.hov *{transition:none!important;animation:none!important}}
+.cvm{position:fixed;inset:0;z-index:100;display:none;background:rgba(20,20,20,.55);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);overflow:auto;padding:56px 16px 48px}.cvm.on{display:block;animation:cvf .25s ease}.cvm-sheet{position:relative;margin:0 auto;width:min(820px,94vw);background:#fff;box-shadow:0 30px 80px rgba(0,0,0,.45),0 6px 18px rgba(0,0,0,.25);animation:cvu .35s cubic-bezier(.2,.8,.2,1)}.cvm-sheet img{display:block;width:100%;height:auto}.cvm-bar{position:fixed;top:14px;right:18px;display:flex;gap:10px;z-index:101}.cvm-bar a,.cvm-bar button{display:flex;align-items:center;gap:8px;height:42px;padding:0 18px;border:0;border-radius:21px;background:#fff;color:#000;font:600 14px/1 Montserrat,Arial,sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3);transition:background .2s,color .2s}.cvm-bar button{width:42px;padding:0;justify-content:center;font-size:22px;font-weight:400}.cvm-bar a:hover,.cvm-bar button:hover{background:#ffc6df}.cvm-bar svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}@keyframes cvf{from{opacity:0}}@keyframes cvu{from{transform:translateY(40px);opacity:0}}body.cv-open{overflow:hidden}
+.homelnk{position:absolute;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:0 4px;background:#fff;color:#000;text-decoration:none;font:500 15px/1 Montserrat,Arial,sans-serif}.homelnk:hover,.voltar:hover{color:#ffc6df!important}.hit.lnk::after{background:#ffc6df;mix-blend-mode:lighten;transition:opacity .2s}.hit.lnk:hover::after{opacity:1}.hit.lnk.dk::after{mix-blend-mode:darken}
 </style>
 </head><body>
 <main class="view" data-view="home" data-h="1080" aria-label="Portfólio">
   <div class="stage" style="height:1080px">
     <img class="bg" src="media/bg/home.jpg" width="1920" height="1080" alt="Landing do portfólio nacif com os projetos">
-    <div class="clip" style="left:1564px;top:83px;width:273px;height:289px"><img src="media/holdmyhand.gif" alt="Texto hold my hand animado na fonte GLU" style="left:-122px;top:1px;width:516px;height:290px;"></div>
-    <div class="clip" style="left:971px;top:395px;width:274px;height:290px;background:#fff"><video class="alfa-in" src="media/v/sinapse_notebook_3d_alpha.webm" poster="media/v/sinapse_notebook_poster.webp" autoplay muted loop playsinline preload="metadata" aria-label="Notebook 3D com o site Sinapse" style="position:absolute;left:-20px;top:54px;width:308px;height:193px;max-width:none"></video></div>
-    <div class="mag3d" style="left:898px;top:8px;width:420px;height:440px"><canvas id="mag3d" aria-label="Revista ++ em 3D girando" role="img"></canvas></div>
-    <a class="hit tile" href="#tanamesa" aria-label="Abrir o projeto Tá na Mesa!" style="left:675px;top:82px;width:274px;height:290px"></a>
-    <a class="hit tile" href="#revista" aria-label="Abrir o projeto Revista ++" style="left:971px;top:82px;width:274px;height:290px"></a>
-    <a class="hit tile" href="#ba28" aria-label="Abrir o projeto Licitação BA28" style="left:1267px;top:82px;width:274px;height:290px"></a>
-    <a class="hit tile" href="#glu" aria-label="Abrir o projeto GLU" style="left:1563px;top:82px;width:274px;height:290px"></a>
-    <a class="hit tile" href="#ca4d" aria-label="Abrir o projeto Posts CA4D" style="left:675px;top:395px;width:274px;height:290px"></a>
-    <a class="hit tile" href="#sinapse" aria-label="Abrir o projeto Sinapse" style="left:971px;top:395px;width:274px;height:290px"></a>
-    <a class="hit tile" href="#miniskirts" aria-label="Abrir o projeto Miniskirts" style="left:1267px;top:395px;width:274px;height:290px"></a>
-    <a class="hit tile" href="#gatomia" aria-label="Abrir o projeto Gato Mia" style="left:1563px;top:395px;width:274px;height:290px"></a>
-    <a class="hit tile" href="#kitkat" aria-label="Abrir o projeto KitKat Desserts" style="left:675px;top:707px;width:274px;height:290px"></a>
-    <a class="hit tile" href="#seposicione" aria-label="Abrir o projeto sePosicione" style="left:971px;top:707px;width:274px;height:290px"></a>
-    <a class="hit lnk" href="#sobre" aria-label="Sobre" style="left:77px;top:796px;width:183px;height:52px"></a>
+    <div class="mag3d" style="left:1195px;top:9px;width:420px;height:440px"><canvas id="mag3d" aria-label="Revista ++ em 3D girando" role="img"></canvas></div>
+    <div class="hov hov-tnm" data-t="tanamesa" style="left:676px;top:84px;width:274px;height:290px"><img class="pc" src="media/cards/carta_10_empanadas.webp" alt="" style="left:0%;width:22%;--r:-16deg;--d:0ms"><img class="pc" src="media/hov/chef_1.webp" alt="" style="left:17%;width:21%;--r:-6deg;--d:60ms"><img class="pc" src="media/hov/chef_3.webp" alt="" style="left:39%;width:21%;--r:0deg;--d:120ms"><img class="pc" src="media/hov/chef_5.webp" alt="" style="left:61%;width:21%;--r:6deg;--d:180ms"><img class="pc" src="media/cards/carta_06_charuto.webp" alt="" style="left:78%;width:22%;--r:15deg;--d:240ms"><video class="main alfa-in" src="media/v/tanamesa_caixa_3d_alpha.webm" poster="media/v/tanamesa_caixa_poster.webp" autoplay muted loop playsinline preload="metadata" aria-label="Caixa do jogo Tá na Mesa! em 3D"></video></div>
+    <div class="hov hov-kk" data-t="kitkat" style="left:676px;top:708px;width:274px;height:290px"><img class="dc" src="media/hov/doce_tiramisu.webp" alt="" style="left:2%;top:18%;--r:-14deg;--d:0ms;--x:120%"><img class="dc" src="media/hov/doce_morango.webp" alt="" style="left:0%;top:58%;--r:10deg;--d:90ms;--x:120%"><img class="dc" src="media/hov/doce_pudim.webp" alt="" style="left:70%;top:14%;--r:12deg;--d:45ms;--x:-120%"><img class="dc" src="media/hov/doce_tiramisu2.webp" alt="" style="left:72%;top:56%;--r:-8deg;--d:135ms;--x:-120%"><video class="main alfa-in" src="media/v/kitkat_pacote_3d_alpha.webm" poster="media/v/kitkat_pacote_poster.webp" autoplay muted loop playsinline preload="metadata" aria-label="Pacote KitKat Desserts em 3D"></video></div>
+    <div class="hov hov-sn" data-t="sinapse" data-sp="passaro,semaforo,pombo,cadeira,moto,operarios,cafe,cone,banco,relogio,placa,carro,escorregador,ovo,planta,peixe,sorvete,saco,bandeira,caixa_som" style="left:972px;top:396px;width:274px;height:290px"><video class="main alfa-in" src="media/v/sinapse_notebook_tile_alpha.webm" poster="media/v/sinapse_notebook_tile_poster.webp" autoplay muted loop playsinline preload="metadata" aria-label="Notebook 3D com o site Sinapse"></video><div class="sp"></div></div>
+    <div class="clip" style="left:1564px;top:396px;width:274px;height:290px;background:#fff"><video class="alfa-in" src="media/v/gato_animado_alpha.webm" poster="media/v/gato_poster.png" autoplay muted loop playsinline preload="metadata" aria-label="Gato Mia animado" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;max-width:none"></video></div>
+    <div class="clip" style="left:972px;top:708px;width:274px;height:290px"><video src="media/v/seposicione_retangulos.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Retângulos animados do sePosicione" style="position:absolute;left:-14px;top:84px;width:298px;height:165px;max-width:none"></video></div>
+    <a class="hit tile" href="#tanamesa" aria-label="Abrir o projeto Tá na Mesa!" style="left:676px;top:84px;width:274px;height:290px"></a>
+    <a class="hit tile" href="#ba28" aria-label="Abrir o projeto Licitação BA28" style="left:972px;top:84px;width:274px;height:290px"></a>
+    <a class="hit tile" href="#revista" aria-label="Abrir o projeto Revista ++" style="left:1268px;top:84px;width:274px;height:290px"></a>
+    <a class="hit tile" href="#glu" aria-label="Abrir o projeto GLU" style="left:1564px;top:84px;width:274px;height:290px"></a>
+    <a class="hit tile" href="#ca4d" aria-label="Abrir o projeto Posts CA4D" style="left:676px;top:396px;width:274px;height:290px"></a>
+    <a class="hit tile" href="#sinapse" aria-label="Abrir o projeto Sinapse" style="left:972px;top:396px;width:274px;height:290px"></a>
+    <a class="hit tile" href="#miniskirts" aria-label="Abrir o projeto Miniskirts" style="left:1268px;top:396px;width:274px;height:290px"></a>
+    <a class="hit tile" href="#gatomia" aria-label="Abrir o projeto Gato Mia" style="left:1564px;top:396px;width:274px;height:290px"></a>
+    <a class="hit tile" href="#kitkat" aria-label="Abrir o projeto KitKat Desserts" style="left:676px;top:708px;width:274px;height:290px"></a>
+    <a class="hit tile" href="#seposicione" aria-label="Abrir o projeto sePosicione" style="left:972px;top:708px;width:274px;height:290px"></a>
+    <a class="hit lnk" href="#sobre" aria-label="Sobre" style="left:77px;top:794px;width:183px;height:56px"></a>
   </div>
 </main>
 <main class="view" data-view="sobre" data-h="1080" aria-label="Sobre" hidden>
   <div class="stage" style="height:1080px">
     <img class="bg" src="media/bg/sobre.jpg" width="1920" height="1080" alt="Sobre: Gabriela Gonçalves Nacif" loading="lazy">
     <div id="sobre-t0" style="position:absolute;left:994px;top:0"></div>
-    <a class="hit lnk" href="#home" aria-label="Home" style="left:227px;top:50px;width:135px;height:32px"></a>
+    <a class="homelnk" href="#home" aria-label="Voltar para a home" style="left:229px;top:52px;width:131px;height:28px"><span>V</span><span>O</span><span>L</span><span>T</span><span>A</span><span>R</span></a>
+    <a class="hit lnk" href="mailto:gabrielanacif2810@gmail.com" aria-label="Contato por e-mail" style="left:819px;top:230px;width:136px;height:37px"></a>
+    <a class="hit lnk cvlnk" href="media/Curriculo_GabrielaNacif.pdf" aria-label="Ver currículo" style="left:904px;top:276px;width:54px;height:37px"></a>
   </div>
 </main>
-<main class="view" data-view="revista" data-h="3463" aria-label="Revista ++" hidden>
-  <div class="stage" style="height:3463px">
-    <img class="bg" src="media/bg/revista.jpg" width="1920" height="3463" alt="Revista ++" loading="lazy">
+<main class="view" data-view="revista" data-h="4428" aria-label="Revista ++" hidden>
+  <div class="stage" style="height:4428px">
+    <img class="bg" src="media/bg/revista_nav.jpg" width="1920" height="4174" alt="Revista ++" loading="lazy">
     <div class="clip" style="left:84px;top:84px;width:1753px;height:757px"><video src="media/revista-logo.mp4" autoplay muted loop playsinline preload="auto" aria-label="Animação do logo da revista ++ sendo digitado" style="left:-8px;top:-120px;width:1772px;height:996px;"></video></div>
     <video class="free alfa" src="media/revista-loop-alfa.webm" poster="media/revista-loop-alfa.png" autoplay muted loop playsinline preload="auto" aria-label="Revista ++ aberta, páginas virando com adesivos aparecendo" style="left:1097px;top:1746px;width:940px;height:529px"></video>
     <div class="clip" style="left:84px;top:1643px;width:864px;height:602px;background:#000"><video src="media/revista-grid.mp4" autoplay muted loop playsinline preload="auto" aria-label="Animação do grid das páginas da revista ++" style="left:-8.6px;top:11.3px;width:1016.1px;height:571.6px;"></video></div>
-    <div class="fb" id="fb" style="left:84px;top:2268px;width:1752px;height:1100px" tabindex="0" aria-label="Revista ++: leitor de páginas. Use as setas para virar."><div class="fb-stage"><div class="fb-book"><div class="fb-pg fb-l"><img alt=""></div><div class="fb-pg fb-r"><img alt=""></div><div class="fb-leaf"><div class="fb-face fb-front"><img alt=""></div><div class="fb-face fb-back"><img alt=""></div></div></div></div><button class="fb-nav fb-prev" type="button" aria-label="Página anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="fb-nav fb-next" type="button" aria-label="Próxima página"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><div class="fb-bar"><input class="fb-range" type="range" min="0" value="0" aria-label="Ir para a página"><div class="fb-row"><span class="fb-count">1 / 108</span><a class="fb-src" href="https://issuu.com/revistasdesignespmsp/docs/maismais" target="_blank" rel="noopener">issuu &#8599;</a><button class="fb-full" type="button" aria-label="Tela cheia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div></div></div>
-    <a class="hit lnk" href="#home" aria-label="Home" style="left:80px;top:50px;width:134px;height:32px"></a>
+    <div class="fb" id="fb" style="left:84px;top:2902px;width:1752px;height:1100px" tabindex="0" aria-label="Revista ++: leitor de páginas. Use as setas para virar."><div class="fb-stage"><div class="fb-book"><div class="fb-pg fb-l"><img alt=""></div><div class="fb-pg fb-r"><img alt=""></div><div class="fb-leaf"><div class="fb-face fb-front"><img alt=""></div><div class="fb-face fb-back"><img alt=""></div></div></div></div><button class="fb-nav fb-prev" type="button" aria-label="Página anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="fb-nav fb-next" type="button" aria-label="Próxima página"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><div class="fb-bar"><input class="fb-range" type="range" min="0" value="0" aria-label="Ir para a página"><div class="fb-row"><span class="fb-count">1 / 108</span><a class="fb-src" href="https://issuu.com/revistasdesignespmsp/docs/maismais" target="_blank" rel="noopener">issuu &#8599;</a><button class="fb-full" type="button" aria-label="Tela cheia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div></div></div>
+    <a class="homelnk" href="#home" aria-label="Voltar para a home" style="left:82px;top:52px;width:130px;height:28px"><span>H</span><span>O</span><span>M</span><span>E</span></a>
+    <a class="hit lnk" href="#ba28" aria-label="Anterior: Licitação BA28" style="left:78px;top:4055px;width:139px;height:55px"></a>
+    <a class="hit lnk" href="#glu" aria-label="Próximo: GLU" style="left:1706px;top:4052px;width:137px;height:58px"></a>
+    <a class="hit lnk totop" href="#revista" aria-label="Voltar ao topo" style="left:890px;top:4057px;width:139px;height:55px"></a>
+    <img class="foot" src="media/bg/footer.jpg" alt="" width="1920" height="254" style="position:absolute;left:0;top:4174px;width:1920px;height:254px">
+    <a class="hit lnk dk" href="#sobre" aria-label="Sobre" style="left:1744px;top:4237px;width:102px;height:37px"></a>
+    <a class="hit lnk dk cvlnk" href="media/Curriculo_GabrielaNacif.pdf" aria-label="Ver currículo" style="left:1795px;top:4329px;width:54px;height:37px"></a>
+    <a class="hit lnk dk" href="mailto:gabrielanacif2810@gmail.com" target="_blank" rel="noopener" aria-label="Contato por e-mail" style="left:1710px;top:4283px;width:136px;height:37px"></a>
+    <a class="hit" href="#home" aria-label="Voltar para a home" style="left:84px;top:4230px;width:347px;height:143px"></a>
   </div>
 </main>
-<main class="view" data-view="ba28" data-h="2640" aria-label="Licitação BA28" hidden>
-  <div class="stage" style="height:2640px">
-    <img class="bg" src="media/bg/ba28.jpg" width="1920" height="2640" alt="Licitação BA28" loading="lazy">
+<main class="view" data-view="ba28" data-h="2983" aria-label="Licitação BA28" hidden>
+  <div class="stage" style="height:2983px">
+    <img class="bg" src="media/bg/ba28_nav.jpg" width="1920" height="2729" alt="Licitação BA28" loading="lazy">
     <div class="ba-big" style="left:1119px;top:552px;width:717px;height:896px"><img class="on" src="media/posts/post3.jpg" alt="Post da identidade BA28 em destaque"><img src="media/posts/post3.jpg" alt=""></div>
     <div class="ba-strip" style="left:1119px;top:1488px;width:717px;height:289px"><button class="ba-card" type="button" data-x="0" data-src="media/posts/post9.jpg" aria-label="Ver post 1 em destaque" style="left:0px"><img src="media/posts/post9.jpg" alt=""></button><button class="ba-card" type="button" data-x="43" data-src="media/posts/post7.jpg" aria-label="Ver post 2 em destaque" style="left:43px"><img src="media/posts/post7.jpg" alt=""></button><button class="ba-card" type="button" data-x="101" data-src="media/posts/post8.jpg" aria-label="Ver post 3 em destaque" style="left:101px"><img src="media/posts/post8.jpg" alt=""></button><button class="ba-card" type="button" data-x="182" data-src="media/posts/post5.jpg" aria-label="Ver post 4 em destaque" style="left:182px"><img src="media/posts/post5.jpg" alt=""></button><button class="ba-card" type="button" data-x="263" data-src="media/posts/post6.jpg" aria-label="Ver post 5 em destaque" style="left:263px"><img src="media/posts/post6.jpg" alt=""></button><button class="ba-card" type="button" data-x="338" data-src="media/posts/post4.jpg" aria-label="Ver post 6 em destaque" style="left:338px"><img src="media/posts/post4.jpg" alt=""></button><button class="ba-card" type="button" data-x="382" data-src="media/posts/post1.jpg" aria-label="Ver post 7 em destaque" style="left:382px"><img src="media/posts/post1.jpg" alt=""></button><button class="ba-card" type="button" data-x="445" data-src="media/posts/post2.jpg" aria-label="Ver post 8 em destaque" style="left:445px"><img src="media/posts/post2.jpg" alt=""></button><button class="ba-card" type="button" data-x="489" data-src="media/posts/post3.jpg" aria-label="Ver post 9 em destaque" style="left:489px"><img src="media/posts/post3.jpg" alt=""></button></div>
-    <a class="hit lnk" href="#home" aria-label="Home" style="left:80px;top:50px;width:134px;height:32px"></a>
+    <a class="homelnk" href="#home" aria-label="Voltar para a home" style="left:82px;top:52px;width:130px;height:28px"><span>H</span><span>O</span><span>M</span><span>E</span></a>
+    <a class="hit lnk" href="#tanamesa" aria-label="Anterior: Tá na Mesa!" style="left:78px;top:2610px;width:139px;height:55px"></a>
+    <a class="hit lnk" href="#revista" aria-label="Próximo: Revista ++" style="left:1706px;top:2607px;width:137px;height:58px"></a>
+    <a class="hit lnk totop" href="#ba28" aria-label="Voltar ao topo" style="left:890px;top:2612px;width:139px;height:55px"></a>
+    <img class="foot" src="media/bg/footer.jpg" alt="" width="1920" height="254" style="position:absolute;left:0;top:2729px;width:1920px;height:254px">
+    <a class="hit lnk dk" href="#sobre" aria-label="Sobre" style="left:1744px;top:2792px;width:102px;height:37px"></a>
+    <a class="hit lnk dk cvlnk" href="media/Curriculo_GabrielaNacif.pdf" aria-label="Ver currículo" style="left:1795px;top:2884px;width:54px;height:37px"></a>
+    <a class="hit lnk dk" href="mailto:gabrielanacif2810@gmail.com" target="_blank" rel="noopener" aria-label="Contato por e-mail" style="left:1710px;top:2838px;width:136px;height:37px"></a>
+    <a class="hit" href="#home" aria-label="Voltar para a home" style="left:84px;top:2785px;width:347px;height:143px"></a>
   </div>
 </main>
-<main class="view" data-view="glu" data-h="2640" aria-label="GLU" hidden>
-  <div class="stage" style="height:2640px">
-    <img class="bg" src="media/bg/glu.jpg" width="1920" height="2640" alt="GLU" loading="lazy">
+<main class="view" data-view="glu" data-h="2981" aria-label="GLU" hidden>
+  <div class="stage" style="height:2981px">
+    <img class="bg" src="media/bg/glu_nav.jpg" width="1920" height="2727" alt="GLU" loading="lazy">
     <div class="clip" style="left:973px;top:551px;width:864px;height:602px"><img src="media/holdmyhand.gif" alt="Texto hold my hand animado na fonte GLU" style="left:0px;top:60px;width:864px;height:486px;"></div>
     <div class="clip" style="left:83px;top:1799px;width:1162px;height:757px"><video src="media/glu-pontos.mp4" autoplay muted loop playsinline preload="auto" aria-label="Animação da construção do número 2 da fonte GLU" style="left:-196px;top:-51px;width:1499px;height:850px;"></video></div>
     <div class="clip" style="left:1268px;top:1799px;width:568px;height:290px"><video src="media/glu-zoom.mp4" autoplay muted loop playsinline preload="auto" aria-label="Animação das letras a da fonte GLU" style="left:-12px;top:-24px;width:581px;height:330px;"></video></div>
-    <a class="hit lnk" href="#home" aria-label="Home" style="left:80px;top:50px;width:134px;height:32px"></a>
+    <a class="homelnk" href="#home" aria-label="Voltar para a home" style="left:82px;top:52px;width:130px;height:28px"><span>H</span><span>O</span><span>M</span><span>E</span></a>
+    <a class="hit lnk" href="#revista" aria-label="Anterior: Revista ++" style="left:78px;top:2608px;width:139px;height:55px"></a>
+    <a class="hit lnk" href="#ca4d" aria-label="Próximo: Posts CA4D" style="left:1706px;top:2605px;width:137px;height:58px"></a>
+    <a class="hit lnk totop" href="#glu" aria-label="Voltar ao topo" style="left:890px;top:2610px;width:139px;height:55px"></a>
+    <img class="foot" src="media/bg/footer.jpg" alt="" width="1920" height="254" style="position:absolute;left:0;top:2727px;width:1920px;height:254px">
+    <a class="hit lnk dk" href="#sobre" aria-label="Sobre" style="left:1744px;top:2790px;width:102px;height:37px"></a>
+    <a class="hit lnk dk cvlnk" href="media/Curriculo_GabrielaNacif.pdf" aria-label="Ver currículo" style="left:1795px;top:2882px;width:54px;height:37px"></a>
+    <a class="hit lnk dk" href="mailto:gabrielanacif2810@gmail.com" target="_blank" rel="noopener" aria-label="Contato por e-mail" style="left:1710px;top:2836px;width:136px;height:37px"></a>
+    <a class="hit" href="#home" aria-label="Voltar para a home" style="left:84px;top:2783px;width:347px;height:143px"></a>
   </div>
 </main>
-<main class="view" data-view="tanamesa" data-h="3646" aria-label="Tá na Mesa!" hidden>
-  <div class="stage" style="height:3646px">
-    <img class="bg" src="media/bg/tanamesa.jpg" width="1920" height="3646" alt="Tá na Mesa!" loading="lazy">
-    <div class="clip vbox" style="left:84px;top:84px;width:1752px;height:445px"><video src="media/v/tanamesa_logo_animacao.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Animação do logo Tá na Mesa!" style="width:100%;height:100%;object-fit:cover"></video></div>
+<main class="view" data-view="tanamesa" data-h="4012" aria-label="Tá na Mesa!" hidden>
+  <div class="stage" style="height:4012px">
+    <img class="bg" src="media/bg/tanamesa_nav.jpg" width="1920" height="3758" alt="Tá na Mesa!" loading="lazy">
+    <div class="clip vbox" style="left:84px;top:84px;width:1752px;height:446px"><video src="media/v/tanamesa_logo_animacao.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Animação do logo Tá na Mesa!" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none"></video></div>
     <div class="tcards" role="img" aria-label="Cartas de prato do Tá na Mesa! caindo e trocando de receita"><img class="tc" data-i="0" src="media/cards/carta_10_empanadas.webp" alt="" style="left:1378px;top:3250px;width:240px;height:360px;--r:72deg"><img class="tc" data-i="1" src="media/cards/carta_12_dim_sum.webp" alt="" style="left:1547px;top:2962px;width:250px;height:375px;--r:58deg"><img class="tc" data-i="2" src="media/cards/carta_06_charuto.webp" alt="" style="left:1422px;top:2776px;width:255px;height:382px;--r:28deg"><img class="tc" data-i="3" src="media/cards/carta_01_calulu.webp" alt="" style="left:1240px;top:2639px;width:255px;height:382px;--r:-5deg"></div>
-    <a class="hit lnk" href="#home" aria-label="Home" style="left:80px;top:50px;width:134px;height:32px"></a>
+    <a class="homelnk" href="#home" aria-label="Voltar para a home" style="left:82px;top:52px;width:130px;height:28px"><span>H</span><span>O</span><span>M</span><span>E</span></a>
+    <a class="hit lnk" href="#seposicione" aria-label="Anterior: sePosicione" style="left:78px;top:3639px;width:139px;height:55px"></a>
+    <a class="hit lnk" href="#ba28" aria-label="Próximo: Licitação BA28" style="left:1706px;top:3636px;width:137px;height:58px"></a>
+    <a class="hit lnk totop" href="#tanamesa" aria-label="Voltar ao topo" style="left:890px;top:3641px;width:139px;height:55px"></a>
+    <img class="foot" src="media/bg/footer.jpg" alt="" width="1920" height="254" style="position:absolute;left:0;top:3758px;width:1920px;height:254px">
+    <a class="hit lnk dk" href="#sobre" aria-label="Sobre" style="left:1744px;top:3821px;width:102px;height:37px"></a>
+    <a class="hit lnk dk cvlnk" href="media/Curriculo_GabrielaNacif.pdf" aria-label="Ver currículo" style="left:1795px;top:3913px;width:54px;height:37px"></a>
+    <a class="hit lnk dk" href="mailto:gabrielanacif2810@gmail.com" target="_blank" rel="noopener" aria-label="Contato por e-mail" style="left:1710px;top:3867px;width:136px;height:37px"></a>
+    <a class="hit" href="#home" aria-label="Voltar para a home" style="left:84px;top:3814px;width:347px;height:143px"></a>
   </div>
 </main>
-<main class="view" data-view="sinapse" data-h="2611" aria-label="Sinapse" hidden>
-  <div class="stage" style="height:2611px">
-    <img class="bg" src="media/bg/sinapse.jpg" width="1920" height="2611" alt="Sinapse" loading="lazy">
-    <div class="clip" style="left:972px;top:552px;width:864px;height:633px;background:#fff"><video class="alfa-in" src="media/v/sinapse_notebook_3d_alpha.webm" poster="media/v/sinapse_notebook_poster.webp" autoplay muted loop playsinline preload="metadata" aria-label="Notebook 3D com o site Sinapse" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;max-width:none"></video></div>
-    <a class="hit lnk" href="#home" aria-label="Home" style="left:80px;top:50px;width:134px;height:32px"></a>
+<main class="view" data-view="sinapse" data-h="2868" aria-label="Sinapse" hidden>
+  <div class="stage" style="height:2868px">
+    <img class="bg" src="media/bg/sinapse_nav.jpg" width="1920" height="2614" alt="Sinapse" loading="lazy">
+    <div class="clip vbox" style="left:82px;top:83px;width:1756px;height:447px"><video src="media/v/sinapse_logo_elementos.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Animação do logo Sinapse com elementos de São Paulo" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none"></video></div>
+    <div class="clip vbox" style="left:80px;top:1204px;width:598px;height:603px"><video src="media/v/sinapse_site_mistura.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Navegação no site Sinapse misturando sentidos" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none"></video></div>
+    <div class="clip" style="left:971px;top:551px;width:867px;height:635px;background:#fff"><video class="alfa-in" src="media/v/sinapse_notebook_3d_alpha.webm" poster="media/v/sinapse_notebook_poster.webp" autoplay muted loop playsinline preload="metadata" aria-label="Notebook 3D com o site Sinapse" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none"></video></div>
+    <video class="free alfa alfa-in" src="media/v/sinapse_parede_celular_3d_alpha.webm" poster="media/v/sinapse_parede_poster.webp" autoplay muted loop playsinline preload="metadata" aria-label="Celular 3D com o site Sinapse na parede" style="left:1347.1px;top:1686.1px;width:553.7px;height:692.1px"></video>
+    <a class="homelnk" href="#home" aria-label="Voltar para a home" style="left:82px;top:52px;width:130px;height:28px"><span>H</span><span>O</span><span>M</span><span>E</span></a>
+    <a class="hit lnk" href="#ca4d" aria-label="Anterior: Posts CA4D" style="left:78px;top:2495px;width:139px;height:55px"></a>
+    <a class="hit lnk" href="#miniskirts" aria-label="Próximo: Miniskirts" style="left:1706px;top:2492px;width:137px;height:58px"></a>
+    <a class="hit lnk totop" href="#sinapse" aria-label="Voltar ao topo" style="left:890px;top:2497px;width:139px;height:55px"></a>
+    <img class="foot" src="media/bg/footer.jpg" alt="" width="1920" height="254" style="position:absolute;left:0;top:2614px;width:1920px;height:254px">
+    <a class="hit lnk dk" href="#sobre" aria-label="Sobre" style="left:1744px;top:2677px;width:102px;height:37px"></a>
+    <a class="hit lnk dk cvlnk" href="media/Curriculo_GabrielaNacif.pdf" aria-label="Ver currículo" style="left:1795px;top:2769px;width:54px;height:37px"></a>
+    <a class="hit lnk dk" href="mailto:gabrielanacif2810@gmail.com" target="_blank" rel="noopener" aria-label="Contato por e-mail" style="left:1710px;top:2723px;width:136px;height:37px"></a>
+    <a class="hit" href="#home" aria-label="Voltar para a home" style="left:84px;top:2670px;width:347px;height:143px"></a>
   </div>
 </main>
-<main class="view" data-view="miniskirts" data-h="3438" aria-label="Miniskirts" hidden>
-  <div class="stage" style="height:3438px">
-    <img class="bg" src="media/bg/miniskirts.jpg" width="1920" height="3438" alt="Miniskirts" loading="lazy">
-    <video class="free alfa" src="media/v/miniskirt_reel.webm" poster="media/v/miniskirt_reel_poster.webp" autoplay muted loop playsinline preload="metadata" aria-label="Reel da Miniskirts girando num celular 3D" style="left:-66.5px;top:182.6px;width:860.0px;height:1075.0px"></video>
-    <a class="hit lnk" href="#home" aria-label="Home" style="left:80px;top:50px;width:134px;height:32px"></a>
+<main class="view" data-view="miniskirts" data-h="3781" aria-label="Miniskirts" hidden>
+  <div class="stage" style="height:3781px">
+    <img class="bg" src="media/bg/miniskirts_nav.jpg" width="1920" height="3527" alt="Miniskirts" loading="lazy">
+    <video class="free alfa alfa-in" src="media/v/miniskirt_reel.webm" poster="media/v/miniskirt_reel_poster.webp" autoplay muted loop playsinline preload="metadata" aria-label="Reel da Miniskirts girando num celular 3D" style="left:1188.5px;top:182.6px;width:860.0px;height:1075.0px"></video>
+    <a class="homelnk" href="#home" aria-label="Voltar para a home" style="left:82px;top:52px;width:130px;height:28px"><span>H</span><span>O</span><span>M</span><span>E</span></a>
+    <a class="hit lnk" href="#sinapse" aria-label="Anterior: Sinapse" style="left:78px;top:3408px;width:139px;height:55px"></a>
+    <a class="hit lnk" href="#gatomia" aria-label="Próximo: Gato Mia" style="left:1706px;top:3405px;width:137px;height:58px"></a>
+    <a class="hit lnk totop" href="#miniskirts" aria-label="Voltar ao topo" style="left:890px;top:3410px;width:139px;height:55px"></a>
+    <img class="foot" src="media/bg/footer.jpg" alt="" width="1920" height="254" style="position:absolute;left:0;top:3527px;width:1920px;height:254px">
+    <a class="hit lnk dk" href="#sobre" aria-label="Sobre" style="left:1744px;top:3590px;width:102px;height:37px"></a>
+    <a class="hit lnk dk cvlnk" href="media/Curriculo_GabrielaNacif.pdf" aria-label="Ver currículo" style="left:1795px;top:3682px;width:54px;height:37px"></a>
+    <a class="hit lnk dk" href="mailto:gabrielanacif2810@gmail.com" target="_blank" rel="noopener" aria-label="Contato por e-mail" style="left:1710px;top:3636px;width:136px;height:37px"></a>
+    <a class="hit" href="#home" aria-label="Voltar para a home" style="left:84px;top:3583px;width:347px;height:143px"></a>
   </div>
 </main>
-<main class="view" data-view="gatomia" data-h="1230" aria-label="Gato Mia" hidden>
-  <div class="stage" style="height:1230px">
-    <img class="bg" src="media/bg/gatomia.jpg" width="1920" height="1230" alt="Gato Mia" loading="lazy">
-    <a class="hit lnk" href="#home" aria-label="Home" style="left:80px;top:50px;width:134px;height:32px"></a>
+<main class="view" data-view="gatomia" data-h="1564" aria-label="Gato Mia" hidden>
+  <div class="stage" style="height:1564px">
+    <img class="bg" src="media/bg/gatomia_nav.jpg" width="1920" height="1310" alt="Gato Mia" loading="lazy">
+    <a class="homelnk" href="#home" aria-label="Voltar para a home" style="left:82px;top:52px;width:130px;height:28px"><span>H</span><span>O</span><span>M</span><span>E</span></a>
+    <a class="hit lnk" href="#miniskirts" aria-label="Anterior: Miniskirts" style="left:78px;top:1191px;width:139px;height:55px"></a>
+    <a class="hit lnk" href="#kitkat" aria-label="Próximo: KitKat Desserts" style="left:1706px;top:1188px;width:137px;height:58px"></a>
+    <img class="foot" src="media/bg/footer.jpg" alt="" width="1920" height="254" style="position:absolute;left:0;top:1310px;width:1920px;height:254px">
+    <a class="hit lnk dk" href="#sobre" aria-label="Sobre" style="left:1744px;top:1373px;width:102px;height:37px"></a>
+    <a class="hit lnk dk cvlnk" href="media/Curriculo_GabrielaNacif.pdf" aria-label="Ver currículo" style="left:1795px;top:1465px;width:54px;height:37px"></a>
+    <a class="hit lnk dk" href="mailto:gabrielanacif2810@gmail.com" target="_blank" rel="noopener" aria-label="Contato por e-mail" style="left:1710px;top:1419px;width:136px;height:37px"></a>
+    <a class="hit" href="#home" aria-label="Voltar para a home" style="left:84px;top:1366px;width:347px;height:143px"></a>
   </div>
 </main>
-<main class="view" data-view="seposicione" data-h="2122" aria-label="sePosicione" hidden>
-  <div class="stage" style="height:2122px">
-    <img class="bg" src="media/bg/seposicione.jpg" width="1920" height="2122" alt="sePosicione" loading="lazy">
-    <a class="hit lnk" href="#home" aria-label="Home" style="left:81px;top:50px;width:134px;height:32px"></a>
+<main class="view" data-view="seposicione" data-h="2074" aria-label="sePosicione" hidden>
+  <div class="stage" style="height:2074px">
+    <img class="bg" src="media/bg/seposicione_nav.jpg" width="1920" height="1820" alt="sePosicione" loading="lazy">
+    <div class="clip" style="left:83px;top:83px;width:1755px;height:447px"><video src="media/v/seposicione_formas.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Formas do sePosicione em movimento" style="position:absolute;left:-221px;top:-350px;width:2224px;height:1412px;max-width:none"></video></div>
+    <div class="clip" style="left:83px;top:1276px;width:719px;height:399px"><video src="media/v/seposicione_retangulos.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Retângulos animados do sePosicione" style="position:absolute;left:2px;top:1px;width:717px;height:398px;max-width:none"></video></div>
+    <a class="homelnk" href="#home" aria-label="Voltar para a home" style="left:83px;top:52px;width:130px;height:28px"><span>H</span><span>O</span><span>M</span><span>E</span></a>
+    <a class="hit lnk" href="#kitkat" aria-label="Anterior: KitKat Desserts" style="left:78px;top:1701px;width:139px;height:55px"></a>
+    <a class="hit lnk" href="#tanamesa" aria-label="Próximo: Tá na Mesa!" style="left:1706px;top:1698px;width:137px;height:58px"></a>
+    <a class="hit lnk totop" href="#seposicione" aria-label="Voltar ao topo" style="left:890px;top:1703px;width:139px;height:55px"></a>
+    <img class="foot" src="media/bg/footer.jpg" alt="" width="1920" height="254" style="position:absolute;left:0;top:1820px;width:1920px;height:254px">
+    <a class="hit lnk dk" href="#sobre" aria-label="Sobre" style="left:1744px;top:1883px;width:102px;height:37px"></a>
+    <a class="hit lnk dk cvlnk" href="media/Curriculo_GabrielaNacif.pdf" aria-label="Ver currículo" style="left:1795px;top:1975px;width:54px;height:37px"></a>
+    <a class="hit lnk dk" href="mailto:gabrielanacif2810@gmail.com" target="_blank" rel="noopener" aria-label="Contato por e-mail" style="left:1710px;top:1929px;width:136px;height:37px"></a>
+    <a class="hit" href="#home" aria-label="Voltar para a home" style="left:84px;top:1876px;width:347px;height:143px"></a>
   </div>
 </main>
-<main class="view" data-view="kitkat" data-h="2782" aria-label="KitKat Desserts" hidden>
-  <div class="stage" style="height:2782px">
-    <img class="bg" src="media/bg/kitkat.jpg" width="1920" height="2782" alt="KitKat Desserts" loading="lazy">
-    <div class="clip vbox" style="left:84px;top:84px;width:1752px;height:445px"><video src="media/v/kitkat_header_loop.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Animação do topo KitKat Desserts" style="width:100%;height:100%;object-fit:cover"></video></div>
-    <div class="clip" style="left:972px;top:552px;width:864px;height:600px;background:#000"><video class="alfa-in" src="media/v/kitkat_desserts_3d_alpha.webm" poster="media/v/kitkat_desserts_poster.webp" autoplay muted loop playsinline preload="metadata" aria-label="Embalagens KitKat Desserts em 3D" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none"></video></div>
-    <a class="hit lnk" href="#home" aria-label="Home" style="left:80px;top:50px;width:134px;height:32px"></a>
+<main class="view" data-view="kitkat" data-h="2898" aria-label="KitKat Desserts" hidden>
+  <div class="stage" style="height:2898px">
+    <img class="bg" src="media/bg/kitkat.jpg" width="1920" height="2644" alt="KitKat Desserts" loading="lazy">
+    <div class="clip vbox" style="left:83px;top:83px;width:1754px;height:447px"><video src="media/v/kitkat_header_loop.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Animação do topo KitKat Desserts" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none"></video></div>
+    <div class="clip" style="left:971px;top:551px;width:866px;height:602px;background:#fff"><video class="alfa-in" src="media/v/kitkat_desserts_3d_alpha.webm" poster="media/v/kitkat_desserts_poster.webp" autoplay muted loop playsinline preload="metadata" aria-label="Embalagens KitKat Desserts em 3D" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none"></video></div>
+    <a class="homelnk" href="#home" aria-label="Voltar para a home" style="left:82px;top:52px;width:130px;height:28px"><span>H</span><span>O</span><span>M</span><span>E</span></a>
+    <a class="hit lnk" href="#gatomia" aria-label="Projeto anterior: Gato Mia" style="left:80px;top:2525px;width:135px;height:55px"></a>
+    <a class="hit lnk" href="#seposicione" aria-label="Próximo projeto: sePosicione" style="left:1708px;top:2522px;width:133px;height:58px"></a>
+    <a class="hit lnk totop" href="#kitkat" aria-label="Voltar ao topo" style="left:892px;top:2527px;width:135px;height:55px"></a>
+    <img class="foot" src="media/bg/footer.jpg" alt="" width="1920" height="254" style="position:absolute;left:0;top:2644px;width:1920px;height:254px">
+    <a class="hit lnk dk" href="#sobre" aria-label="Sobre" style="left:1744px;top:2707px;width:102px;height:37px"></a>
+    <a class="hit lnk dk cvlnk" href="media/Curriculo_GabrielaNacif.pdf" aria-label="Ver currículo" style="left:1795px;top:2799px;width:54px;height:37px"></a>
+    <a class="hit lnk dk" href="mailto:gabrielanacif2810@gmail.com" target="_blank" rel="noopener" aria-label="Contato por e-mail" style="left:1710px;top:2753px;width:136px;height:37px"></a>
+    <a class="hit" href="#home" aria-label="Voltar para a home" style="left:84px;top:2700px;width:347px;height:143px"></a>
   </div>
 </main>
-<main class="view" data-view="ca4d" data-h="1080" aria-label="Posts CA4D" hidden>
-  <div class="stage" style="height:1080px">
-    <img class="bg" src="media/bg/ca4d.jpg" width="1920" height="1080" alt="Posts CA4D" loading="lazy">
-    <a class="hit tile" href="#gestao" aria-label="Abrir Gestão 2025" style="left:528px;top:83px;width:420px;height:290px"></a>
-    <a class="hit tile" href="#semana" aria-label="Abrir Semana Cultural" style="left:972px;top:83px;width:420px;height:290px"></a>
-    <a class="hit tile" href="#orgulho" aria-label="Abrir Mês do Orgulho" style="left:1416px;top:83px;width:420px;height:290px"></a>
-    <a class="hit tile" href="#moda1" aria-label="Abrir Moda &amp; o Mundo 1ª edição" style="left:528px;top:396px;width:420px;height:290px"></a>
-    <a class="hit tile" href="#moda2" aria-label="Abrir Moda &amp; o Mundo 2ª edição" style="left:972px;top:396px;width:420px;height:290px"></a>
-    <a class="hit tile" href="#backstage" aria-label="Abrir Backstage com o Ogro" style="left:1416px;top:396px;width:420px;height:290px"></a>
-    <a class="hit tile" href="#arraial" aria-label="Abrir Arraial ESPM" style="left:528px;top:708px;width:420px;height:290px"></a>
-    <a class="hit tile" href="#quintafunk" aria-label="Abrir Quinta Funk" style="left:972px;top:708px;width:420px;height:290px"></a>
-    <a class="voltar" href="#home" aria-label="Voltar para a home" style="position:absolute;left:84px;top:38px;width:124px;height:30px;display:flex;align-items:center;justify-content:space-between;font:500 16px/1 Montserrat,Arial,sans-serif;color:#000;text-decoration:none"><span>V</span><span>O</span><span>L</span><span>T</span><span>A</span><span>R</span></a><style>.voltar{transition:opacity .2s ease}.voltar:hover,.voltar:focus-visible{opacity:.55;outline:none}</style>
+<main class="view" data-view="ca4d" data-h="955" aria-label="Posts CA4D" hidden>
+  <div class="stage" style="height:955px">
+    <img class="bg" src="media/bg/ca4d_nav.jpg" width="1920" height="701" alt="Posts CA4D" loading="lazy">
+    <a class="hit tile" href="#backstage" aria-label="Abrir Backstage com o Ogro" style="left:83px;top:237px;width:274px;height:134px"></a>
+    <a class="hit tile" href="#gestao" aria-label="Abrir Gestão 2025" style="left:83px;top:395px;width:274px;height:134px"></a>
+    <a class="hit tile" href="#semana" aria-label="Abrir Semana Cultural" style="left:379px;top:237px;width:274px;height:134px"></a>
+    <a class="hit tile" href="#orgulho" aria-label="Abrir Mês do Orgulho" style="left:675px;top:237px;width:274px;height:134px"></a>
+    <a class="hit tile" href="#quintafunk" aria-label="Abrir Quinta Funk" style="left:973px;top:238px;width:274px;height:134px"></a>
+    <a class="hit tile" href="#moda1" aria-label="Abrir Moda &amp; o Mundo 1ª edição" style="left:1269px;top:238px;width:274px;height:134px"></a>
+    <a class="hit tile" href="#moda2" aria-label="Abrir Moda &amp; o Mundo 2ª edição" style="left:1564px;top:238px;width:274px;height:134px"></a>
+    <a class="hit tile" href="#arraial" aria-label="Abrir Arraial ESPM" style="left:381px;top:397px;width:270px;height:132px"></a>
+    <a class="homelnk" href="#home" aria-label="Voltar para a home" style="left:82px;top:52px;width:130px;height:28px"><span>H</span><span>O</span><span>M</span><span>E</span></a>
+    <a class="hit lnk" href="#glu" aria-label="Anterior: GLU" style="left:78px;top:582px;width:139px;height:55px"></a>
+    <a class="hit lnk" href="#sinapse" aria-label="Próximo: Sinapse" style="left:1706px;top:579px;width:137px;height:58px"></a>
+    <img class="foot" src="media/bg/footer.jpg" alt="" width="1920" height="254" style="position:absolute;left:0;top:701px;width:1920px;height:254px">
+    <a class="hit lnk dk" href="#sobre" aria-label="Sobre" style="left:1744px;top:764px;width:102px;height:37px"></a>
+    <a class="hit lnk dk cvlnk" href="media/Curriculo_GabrielaNacif.pdf" aria-label="Ver currículo" style="left:1795px;top:856px;width:54px;height:37px"></a>
+    <a class="hit lnk dk" href="mailto:gabrielanacif2810@gmail.com" target="_blank" rel="noopener" aria-label="Contato por e-mail" style="left:1710px;top:810px;width:136px;height:37px"></a>
+    <a class="hit" href="#home" aria-label="Voltar para a home" style="left:84px;top:757px;width:347px;height:143px"></a>
   </div>
 </main>
-<main class="view" data-view="gestao" data-h="1375" aria-label="Gestão 2025" hidden>
-  <div class="stage" style="height:1375px">
-    <img class="bg" src="media/bg/gestao.jpg" width="1920" height="1375" alt="Gestão 2025" loading="lazy">
-    <div class="car" style="left:1268px;top:84px;width:568px;height:758px" data-n="12"><div class="car-track"><span class="car-cover"></span><img src="media/car/gestao3_01.jpg" alt="Slide 2 do carrossel" loading="lazy"><img src="media/car/gestao3_02.jpg" alt="Slide 3 do carrossel" loading="lazy"><img src="media/car/gestao3_03.jpg" alt="Slide 4 do carrossel" loading="lazy"><img src="media/car/gestao3_04.jpg" alt="Slide 5 do carrossel" loading="lazy"><img src="media/car/gestao3_05.jpg" alt="Slide 6 do carrossel" loading="lazy"><img src="media/car/gestao3_06.jpg" alt="Slide 7 do carrossel" loading="lazy"><img src="media/car/gestao3_07.jpg" alt="Slide 8 do carrossel" loading="lazy"><img src="media/car/gestao3_08.jpg" alt="Slide 9 do carrossel" loading="lazy"><img src="media/car/gestao3_09.jpg" alt="Slide 10 do carrossel" loading="lazy"><img src="media/car/gestao3_10.jpg" alt="Slide 11 do carrossel" loading="lazy"><img src="media/car/gestao3_11.jpg" alt="Slide 12 do carrossel" loading="lazy"></div><button class="car-b car-prev" type="button" aria-label="Slide anterior" hidden><svg viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6"/></svg></button><button class="car-b car-next" type="button" aria-label="Próximo slide"><svg viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"/></svg></button><span class="car-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="13" height="13" rx="2"/><path d="M4 7v12a2 2 0 0 0 2 2h12"/></svg></span><div class="car-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-    <div class="car" style="left:676px;top:84px;width:568px;height:758px" data-n="9"><div class="car-track"><span class="car-cover"></span><img src="media/car/gestao2_01.jpg" alt="Slide 2 do carrossel" loading="lazy"><img src="media/car/gestao2_02.jpg" alt="Slide 3 do carrossel" loading="lazy"><img src="media/car/gestao2_03.jpg" alt="Slide 4 do carrossel" loading="lazy"><img src="media/car/gestao2_04.jpg" alt="Slide 5 do carrossel" loading="lazy"><img src="media/car/gestao2_05.jpg" alt="Slide 6 do carrossel" loading="lazy"><img src="media/car/gestao2_06.jpg" alt="Slide 7 do carrossel" loading="lazy"><img src="media/car/gestao2_07.jpg" alt="Slide 8 do carrossel" loading="lazy"><img src="media/car/gestao2_08.jpg" alt="Slide 9 do carrossel" loading="lazy"></div><button class="car-b car-prev" type="button" aria-label="Slide anterior" hidden><svg viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6"/></svg></button><button class="car-b car-next" type="button" aria-label="Próximo slide"><svg viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"/></svg></button><span class="car-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="13" height="13" rx="2"/><path d="M4 7v12a2 2 0 0 0 2 2h12"/></svg></span><div class="car-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-    <div class="car" style="left:84px;top:84px;width:568px;height:758px" data-n="9"><div class="car-track"><span class="car-cover"></span><img src="media/car/gestao1_01.jpg" alt="Slide 2 do carrossel" loading="lazy"><img src="media/car/gestao1_02.jpg" alt="Slide 3 do carrossel" loading="lazy"><img src="media/car/gestao1_03.jpg" alt="Slide 4 do carrossel" loading="lazy"><img src="media/car/gestao1_04.jpg" alt="Slide 5 do carrossel" loading="lazy"><img src="media/car/gestao1_05.jpg" alt="Slide 6 do carrossel" loading="lazy"><img src="media/car/gestao1_06.jpg" alt="Slide 7 do carrossel" loading="lazy"><img src="media/car/gestao1_07.jpg" alt="Slide 8 do carrossel" loading="lazy"><img src="media/car/gestao1_08.jpg" alt="Slide 9 do carrossel" loading="lazy"></div><button class="car-b car-prev" type="button" aria-label="Slide anterior" hidden><svg viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6"/></svg></button><button class="car-b car-next" type="button" aria-label="Próximo slide"><svg viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"/></svg></button><span class="car-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="13" height="13" rx="2"/><path d="M4 7v12a2 2 0 0 0 2 2h12"/></svg></span><div class="car-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-    <a class="hit lnk" href="#ca4d" aria-label="Voltar para os posts do CA4D" style="left:80px;top:50px;width:134px;height:32px"></a>
+<main class="view" data-view="gestao" data-h="1716" aria-label="Gestão 2025" hidden>
+  <div class="stage" style="height:1716px">
+    <img class="bg" src="media/bg/gestao_nav.jpg" width="1920" height="1462" alt="Gestão 2025" loading="lazy">
+    <div class="car" style="left:82px;top:82px;width:571px;height:761px" data-n="9"><div class="car-track"><span class="car-cover"></span><img src="media/car/gestao1_01.jpg" alt="Slide 2 do carrossel" loading="lazy"><img src="media/car/gestao1_02.jpg" alt="Slide 3 do carrossel" loading="lazy"><img src="media/car/gestao1_03.jpg" alt="Slide 4 do carrossel" loading="lazy"><img src="media/car/gestao1_04.jpg" alt="Slide 5 do carrossel" loading="lazy"><img src="media/car/gestao1_05.jpg" alt="Slide 6 do carrossel" loading="lazy"><img src="media/car/gestao1_06.jpg" alt="Slide 7 do carrossel" loading="lazy"><img src="media/car/gestao1_07.jpg" alt="Slide 8 do carrossel" loading="lazy"><img src="media/car/gestao1_08.jpg" alt="Slide 9 do carrossel" loading="lazy"></div><button class="car-b car-prev" type="button" aria-label="Slide anterior" hidden><svg viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6"/></svg></button><button class="car-b car-next" type="button" aria-label="Próximo slide"><svg viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"/></svg></button><span class="car-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="13" height="13" rx="2"/><path d="M4 7v12a2 2 0 0 0 2 2h12"/></svg></span><div class="car-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    <div class="car" style="left:674px;top:82px;width:571px;height:761px" data-n="9"><div class="car-track"><span class="car-cover"></span><img src="media/car/gestao2_01.jpg" alt="Slide 2 do carrossel" loading="lazy"><img src="media/car/gestao2_02.jpg" alt="Slide 3 do carrossel" loading="lazy"><img src="media/car/gestao2_03.jpg" alt="Slide 4 do carrossel" loading="lazy"><img src="media/car/gestao2_04.jpg" alt="Slide 5 do carrossel" loading="lazy"><img src="media/car/gestao2_05.jpg" alt="Slide 6 do carrossel" loading="lazy"><img src="media/car/gestao2_06.jpg" alt="Slide 7 do carrossel" loading="lazy"><img src="media/car/gestao2_07.jpg" alt="Slide 8 do carrossel" loading="lazy"><img src="media/car/gestao2_08.jpg" alt="Slide 9 do carrossel" loading="lazy"></div><button class="car-b car-prev" type="button" aria-label="Slide anterior" hidden><svg viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6"/></svg></button><button class="car-b car-next" type="button" aria-label="Próximo slide"><svg viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"/></svg></button><span class="car-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="13" height="13" rx="2"/><path d="M4 7v12a2 2 0 0 0 2 2h12"/></svg></span><div class="car-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    <div class="car" style="left:1267px;top:82px;width:570px;height:761px" data-n="12"><div class="car-track"><span class="car-cover"></span><img src="media/car/gestao3_01.jpg" alt="Slide 2 do carrossel" loading="lazy"><img src="media/car/gestao3_02.jpg" alt="Slide 3 do carrossel" loading="lazy"><img src="media/car/gestao3_03.jpg" alt="Slide 4 do carrossel" loading="lazy"><img src="media/car/gestao3_04.jpg" alt="Slide 5 do carrossel" loading="lazy"><img src="media/car/gestao3_05.jpg" alt="Slide 6 do carrossel" loading="lazy"><img src="media/car/gestao3_06.jpg" alt="Slide 7 do carrossel" loading="lazy"><img src="media/car/gestao3_07.jpg" alt="Slide 8 do carrossel" loading="lazy"><img src="media/car/gestao3_08.jpg" alt="Slide 9 do carrossel" loading="lazy"><img src="media/car/gestao3_09.jpg" alt="Slide 10 do carrossel" loading="lazy"><img src="media/car/gestao3_10.jpg" alt="Slide 11 do carrossel" loading="lazy"><img src="media/car/gestao3_11.jpg" alt="Slide 12 do carrossel" loading="lazy"></div><button class="car-b car-prev" type="button" aria-label="Slide anterior" hidden><svg viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6"/></svg></button><button class="car-b car-next" type="button" aria-label="Próximo slide"><svg viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"/></svg></button><span class="car-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="13" height="13" rx="2"/><path d="M4 7v12a2 2 0 0 0 2 2h12"/></svg></span><div class="car-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    <a class="homelnk" href="#ca4d" aria-label="Voltar para os posts do CA4D" style="left:82px;top:52px;width:130px;height:28px"><span>V</span><span>O</span><span>L</span><span>T</span><span>A</span><span>R</span></a>
+    <a class="hit lnk" href="#moda2" aria-label="Anterior: Moda &amp; o Mundo 2ª edição" style="left:78px;top:1343px;width:139px;height:55px"></a>
+    <a class="hit lnk" href="#arraial" aria-label="Próximo: Arraial ESPM" style="left:1706px;top:1340px;width:137px;height:58px"></a>
+    <img class="foot" src="media/bg/footer.jpg" alt="" width="1920" height="254" style="position:absolute;left:0;top:1462px;width:1920px;height:254px">
+    <a class="hit lnk dk" href="#sobre" aria-label="Sobre" style="left:1744px;top:1525px;width:102px;height:37px"></a>
+    <a class="hit lnk dk cvlnk" href="media/Curriculo_GabrielaNacif.pdf" aria-label="Ver currículo" style="left:1795px;top:1617px;width:54px;height:37px"></a>
+    <a class="hit lnk dk" href="mailto:gabrielanacif2810@gmail.com" target="_blank" rel="noopener" aria-label="Contato por e-mail" style="left:1710px;top:1571px;width:136px;height:37px"></a>
+    <a class="hit" href="#home" aria-label="Voltar para a home" style="left:84px;top:1518px;width:347px;height:143px"></a>
   </div>
 </main>
-<main class="view" data-view="semana" data-h="1375" aria-label="Semana Cultural" hidden>
-  <div class="stage" style="height:1375px">
-    <img class="bg" src="media/bg/semana.jpg" width="1920" height="1375" alt="Semana Cultural" loading="lazy">
-    <div class="car" style="left:1268px;top:84px;width:568px;height:758px" data-n="6"><div class="car-track"><span class="car-cover"></span><img src="media/car/semana3_01.jpg" alt="Slide 2 do carrossel" loading="lazy"><img src="media/car/semana3_02.jpg" alt="Slide 3 do carrossel" loading="lazy"><img src="media/car/semana3_03.jpg" alt="Slide 4 do carrossel" loading="lazy"><img src="media/car/semana3_04.jpg" alt="Slide 5 do carrossel" loading="lazy"><img src="media/car/semana3_05.jpg" alt="Slide 6 do carrossel" loading="lazy"></div><button class="car-b car-prev" type="button" aria-label="Slide anterior" hidden><svg viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6"/></svg></button><button class="car-b car-next" type="button" aria-label="Próximo slide"><svg viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"/></svg></button><span class="car-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="13" height="13" rx="2"/><path d="M4 7v12a2 2 0 0 0 2 2h12"/></svg></span><div class="car-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div></div>
-    <div class="car" style="left:84px;top:84px;width:568px;height:758px" data-n="2"><div class="car-track"><span class="car-cover"></span><img src="media/car/semana1_01.jpg" alt="Slide 2 do carrossel" loading="lazy"></div><button class="car-b car-prev" type="button" aria-label="Slide anterior" hidden><svg viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6"/></svg></button><button class="car-b car-next" type="button" aria-label="Próximo slide"><svg viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"/></svg></button><span class="car-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="13" height="13" rx="2"/><path d="M4 7v12a2 2 0 0 0 2 2h12"/></svg></span><div class="car-dots" aria-hidden="true"><i class="on"></i><i></i></div></div>
-    <a class="hit lnk" href="#ca4d" aria-label="Voltar para os posts do CA4D" style="left:80px;top:50px;width:134px;height:32px"></a>
+<main class="view" data-view="semana" data-h="1716" aria-label="Semana Cultural" hidden>
+  <div class="stage" style="height:1716px">
+    <img class="bg" src="media/bg/semana_nav.jpg" width="1920" height="1462" alt="Semana Cultural" loading="lazy">
+    <div class="car" style="left:83px;top:82px;width:570px;height:761px" data-n="2"><div class="car-track"><span class="car-cover"></span><img src="media/car/semana1_01.jpg" alt="Slide 2 do carrossel" loading="lazy"></div><button class="car-b car-prev" type="button" aria-label="Slide anterior" hidden><svg viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6"/></svg></button><button class="car-b car-next" type="button" aria-label="Próximo slide"><svg viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"/></svg></button><span class="car-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="13" height="13" rx="2"/><path d="M4 7v12a2 2 0 0 0 2 2h12"/></svg></span><div class="car-dots" aria-hidden="true"><i class="on"></i><i></i></div></div>
+    <div class="car" style="left:1267px;top:82px;width:570px;height:761px" data-n="6"><div class="car-track"><span class="car-cover"></span><img src="media/car/semana3_01.jpg" alt="Slide 2 do carrossel" loading="lazy"><img src="media/car/semana3_02.jpg" alt="Slide 3 do carrossel" loading="lazy"><img src="media/car/semana3_03.jpg" alt="Slide 4 do carrossel" loading="lazy"><img src="media/car/semana3_04.jpg" alt="Slide 5 do carrossel" loading="lazy"><img src="media/car/semana3_05.jpg" alt="Slide 6 do carrossel" loading="lazy"></div><button class="car-b car-prev" type="button" aria-label="Slide anterior" hidden><svg viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6"/></svg></button><button class="car-b car-next" type="button" aria-label="Próximo slide"><svg viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"/></svg></button><span class="car-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="13" height="13" rx="2"/><path d="M4 7v12a2 2 0 0 0 2 2h12"/></svg></span><div class="car-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    <a class="homelnk" href="#ca4d" aria-label="Voltar para os posts do CA4D" style="left:82px;top:52px;width:130px;height:28px"><span>V</span><span>O</span><span>L</span><span>T</span><span>A</span><span>R</span></a>
+    <a class="hit lnk" href="#backstage" aria-label="Anterior: Backstage com o Ogro" style="left:78px;top:1343px;width:139px;height:55px"></a>
+    <a class="hit lnk" href="#orgulho" aria-label="Próximo: Mês do Orgulho" style="left:1706px;top:1340px;width:137px;height:58px"></a>
+    <img class="foot" src="media/bg/footer.jpg" alt="" width="1920" height="254" style="position:absolute;left:0;top:1462px;width:1920px;height:254px">
+    <a class="hit lnk dk" href="#sobre" aria-label="Sobre" style="left:1744px;top:1525px;width:102px;height:37px"></a>
+    <a class="hit lnk dk cvlnk" href="media/Curriculo_GabrielaNacif.pdf" aria-label="Ver currículo" style="left:1795px;top:1617px;width:54px;height:37px"></a>
+    <a class="hit lnk dk" href="mailto:gabrielanacif2810@gmail.com" target="_blank" rel="noopener" aria-label="Contato por e-mail" style="left:1710px;top:1571px;width:136px;height:37px"></a>
+    <a class="hit" href="#home" aria-label="Voltar para a home" style="left:84px;top:1518px;width:347px;height:143px"></a>
   </div>
 </main>
-<main class="view" data-view="orgulho" data-h="1375" aria-label="Mês do Orgulho" hidden>
-  <div class="stage" style="height:1375px">
-    <img class="bg" src="media/bg/orgulho.jpg" width="1920" height="1375" alt="Mês do Orgulho" loading="lazy">
-    <div class="car" style="left:84px;top:84px;width:568px;height:758px" data-n="5"><div class="car-track"><span class="car-cover"></span><img src="media/car/orgulho1_01.jpg" alt="Slide 2 do carrossel" loading="lazy"><img src="media/car/orgulho1_02.jpg" alt="Slide 3 do carrossel" loading="lazy"><img src="media/car/orgulho1_03.jpg" alt="Slide 4 do carrossel" loading="lazy"><img src="media/car/orgulho1_04.jpg" alt="Slide 5 do carrossel" loading="lazy"></div><button class="car-b car-prev" type="button" aria-label="Slide anterior" hidden><svg viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6"/></svg></button><button class="car-b car-next" type="button" aria-label="Próximo slide"><svg viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"/></svg></button><span class="car-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="13" height="13" rx="2"/><path d="M4 7v12a2 2 0 0 0 2 2h12"/></svg></span><div class="car-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div></div>
-    <a class="hit lnk" href="#ca4d" aria-label="Voltar para os posts do CA4D" style="left:80px;top:50px;width:134px;height:32px"></a>
+<main class="view" data-view="orgulho" data-h="1716" aria-label="Mês do Orgulho" hidden>
+  <div class="stage" style="height:1716px">
+    <img class="bg" src="media/bg/orgulho_nav.jpg" width="1920" height="1462" alt="Mês do Orgulho" loading="lazy">
+    <div class="car" style="left:83px;top:82px;width:570px;height:761px" data-n="5"><div class="car-track"><span class="car-cover"></span><img src="media/car/orgulho1_01.jpg" alt="Slide 2 do carrossel" loading="lazy"><img src="media/car/orgulho1_02.jpg" alt="Slide 3 do carrossel" loading="lazy"><img src="media/car/orgulho1_03.jpg" alt="Slide 4 do carrossel" loading="lazy"><img src="media/car/orgulho1_04.jpg" alt="Slide 5 do carrossel" loading="lazy"></div><button class="car-b car-prev" type="button" aria-label="Slide anterior" hidden><svg viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6"/></svg></button><button class="car-b car-next" type="button" aria-label="Próximo slide"><svg viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"/></svg></button><span class="car-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="13" height="13" rx="2"/><path d="M4 7v12a2 2 0 0 0 2 2h12"/></svg></span><div class="car-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div></div>
+    <a class="homelnk" href="#ca4d" aria-label="Voltar para os posts do CA4D" style="left:82px;top:52px;width:130px;height:28px"><span>V</span><span>O</span><span>L</span><span>T</span><span>A</span><span>R</span></a>
+    <a class="hit lnk" href="#semana" aria-label="Anterior: Semana Cultural" style="left:78px;top:1343px;width:139px;height:55px"></a>
+    <a class="hit lnk" href="#quintafunk" aria-label="Próximo: Quinta Funk" style="left:1706px;top:1340px;width:137px;height:58px"></a>
+    <img class="foot" src="media/bg/footer.jpg" alt="" width="1920" height="254" style="position:absolute;left:0;top:1462px;width:1920px;height:254px">
+    <a class="hit lnk dk" href="#sobre" aria-label="Sobre" style="left:1744px;top:1525px;width:102px;height:37px"></a>
+    <a class="hit lnk dk cvlnk" href="media/Curriculo_GabrielaNacif.pdf" aria-label="Ver currículo" style="left:1795px;top:1617px;width:54px;height:37px"></a>
+    <a class="hit lnk dk" href="mailto:gabrielanacif2810@gmail.com" target="_blank" rel="noopener" aria-label="Contato por e-mail" style="left:1710px;top:1571px;width:136px;height:37px"></a>
+    <a class="hit" href="#home" aria-label="Voltar para a home" style="left:84px;top:1518px;width:347px;height:143px"></a>
   </div>
 </main>
-<main class="view" data-view="moda1" data-h="1421" aria-label="Moda &amp; o Mundo 1ª edição" hidden>
-  <div class="stage" style="height:1421px">
-    <img class="bg" src="media/bg/moda1.jpg" width="1920" height="1421" alt="Moda &amp; o Mundo 1ª edição" loading="lazy">
-    <div class="car" style="left:1268px;top:85px;width:568px;height:758px" data-n="5"><div class="car-track"><span class="car-cover"></span><img src="media/car/moda1_3_01.jpg" alt="Slide 2 do carrossel" loading="lazy"><img src="media/car/moda1_3_02.jpg" alt="Slide 3 do carrossel" loading="lazy"><img src="media/car/moda1_3_03.jpg" alt="Slide 4 do carrossel" loading="lazy"><img src="media/car/moda1_3_04.jpg" alt="Slide 5 do carrossel" loading="lazy"></div><button class="car-b car-prev" type="button" aria-label="Slide anterior" hidden><svg viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6"/></svg></button><button class="car-b car-next" type="button" aria-label="Próximo slide"><svg viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"/></svg></button><span class="car-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="13" height="13" rx="2"/><path d="M4 7v12a2 2 0 0 0 2 2h12"/></svg></span><div class="car-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div></div>
-    <div class="car" style="left:84px;top:85px;width:568px;height:758px" data-n="5"><div class="car-track"><span class="car-cover"></span><img src="media/car/moda1_1_01.jpg" alt="Slide 2 do carrossel" loading="lazy"><img src="media/car/moda1_1_02.jpg" alt="Slide 3 do carrossel" loading="lazy"><img src="media/car/moda1_1_03.jpg" alt="Slide 4 do carrossel" loading="lazy"><img src="media/car/moda1_1_04.jpg" alt="Slide 5 do carrossel" loading="lazy"></div><button class="car-b car-prev" type="button" aria-label="Slide anterior" hidden><svg viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6"/></svg></button><button class="car-b car-next" type="button" aria-label="Próximo slide"><svg viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"/></svg></button><span class="car-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="13" height="13" rx="2"/><path d="M4 7v12a2 2 0 0 0 2 2h12"/></svg></span><div class="car-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div></div>
-    <a class="hit lnk" href="#ca4d" aria-label="Voltar para os posts do CA4D" style="left:80px;top:51px;width:134px;height:32px"></a>
+<main class="view" data-view="moda1" data-h="1763" aria-label="Moda &amp; o Mundo 1ª edição" hidden>
+  <div class="stage" style="height:1763px">
+    <img class="bg" src="media/bg/moda1_nav.jpg" width="1920" height="1509" alt="Moda &amp; o Mundo 1ª edição" loading="lazy">
+    <div class="car" style="left:82px;top:84px;width:571px;height:760px" data-n="2"><div class="car-track"><span class="car-cover"></span><img src="media/car/moda1_1_01.jpg" alt="Slide 2 do carrossel" loading="lazy"></div><button class="car-b car-prev" type="button" aria-label="Slide anterior" hidden><svg viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6"/></svg></button><button class="car-b car-next" type="button" aria-label="Próximo slide"><svg viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"/></svg></button><span class="car-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="13" height="13" rx="2"/><path d="M4 7v12a2 2 0 0 0 2 2h12"/></svg></span><div class="car-dots" aria-hidden="true"><i class="on"></i><i></i></div></div>
+    <div class="car" style="left:1267px;top:84px;width:570px;height:760px" data-n="5"><div class="car-track"><span class="car-cover"></span><img src="media/car/moda1_3_01.jpg" alt="Slide 2 do carrossel" loading="lazy"><img src="media/car/moda1_3_02.jpg" alt="Slide 3 do carrossel" loading="lazy"><img src="media/car/moda1_3_03.jpg" alt="Slide 4 do carrossel" loading="lazy"><img src="media/car/moda1_3_04.jpg" alt="Slide 5 do carrossel" loading="lazy"></div><button class="car-b car-prev" type="button" aria-label="Slide anterior" hidden><svg viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6"/></svg></button><button class="car-b car-next" type="button" aria-label="Próximo slide"><svg viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"/></svg></button><span class="car-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="13" height="13" rx="2"/><path d="M4 7v12a2 2 0 0 0 2 2h12"/></svg></span><div class="car-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div></div>
+    <a class="homelnk" href="#ca4d" aria-label="Voltar para os posts do CA4D" style="left:82px;top:53px;width:130px;height:28px"><span>V</span><span>O</span><span>L</span><span>T</span><span>A</span><span>R</span></a>
+    <a class="hit lnk" href="#quintafunk" aria-label="Anterior: Quinta Funk" style="left:78px;top:1390px;width:139px;height:55px"></a>
+    <a class="hit lnk" href="#moda2" aria-label="Próximo: Moda &amp; o Mundo 2ª edição" style="left:1706px;top:1387px;width:137px;height:58px"></a>
+    <img class="foot" src="media/bg/footer.jpg" alt="" width="1920" height="254" style="position:absolute;left:0;top:1509px;width:1920px;height:254px">
+    <a class="hit lnk dk" href="#sobre" aria-label="Sobre" style="left:1744px;top:1572px;width:102px;height:37px"></a>
+    <a class="hit lnk dk cvlnk" href="media/Curriculo_GabrielaNacif.pdf" aria-label="Ver currículo" style="left:1795px;top:1664px;width:54px;height:37px"></a>
+    <a class="hit lnk dk" href="mailto:gabrielanacif2810@gmail.com" target="_blank" rel="noopener" aria-label="Contato por e-mail" style="left:1710px;top:1618px;width:136px;height:37px"></a>
+    <a class="hit" href="#home" aria-label="Voltar para a home" style="left:84px;top:1565px;width:347px;height:143px"></a>
   </div>
 </main>
-<main class="view" data-view="moda2" data-h="1649" aria-label="Moda &amp; o Mundo 2ª edição" hidden>
-  <div class="stage" style="height:1649px">
-    <img class="bg" src="media/bg/moda2.jpg" width="1920" height="1649" alt="Moda &amp; o Mundo 2ª edição" loading="lazy">
-    <div class="clip vbox" style="left:676px;top:84px;width:568px;height:1010px;background:#fff"><video src="media/v/moda2_palestrantes.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Reel animado 2 da trinca" style="width:100%;height:100%;object-fit:contain"></video></div>
-    <div class="clip vbox" style="left:84px;top:84px;width:568px;height:1010px;background:#fff"><video src="media/v/moda2_oque.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Reel animado 1 da trinca" style="width:100%;height:100%;object-fit:contain"></video></div>
-    <a class="hit lnk" href="#ca4d" aria-label="Voltar para os posts do CA4D" style="left:80px;top:50px;width:134px;height:32px"></a>
+<main class="view" data-view="moda2" data-h="1991" aria-label="Moda &amp; o Mundo 2ª edição" hidden>
+  <div class="stage" style="height:1991px">
+    <img class="bg" src="media/bg/moda2_nav.jpg" width="1920" height="1737" alt="Moda &amp; o Mundo 2ª edição" loading="lazy">
+    <div class="car" style="left:83px;top:83px;width:570px;height:1013px" data-n="2"><div class="car-track"><span class="car-cover"></span><video src="media/v/moda2_oque.mp4" muted loop playsinline autoplay preload="metadata" aria-label="Slide 2 do carrossel" style="object-fit:contain;background:#fff;max-width:none"></video></div><button class="car-b car-prev" type="button" aria-label="Slide anterior" hidden><svg viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6"/></svg></button><button class="car-b car-next" type="button" aria-label="Próximo slide"><svg viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"/></svg></button><span class="car-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="13" height="13" rx="2"/><path d="M4 7v12a2 2 0 0 0 2 2h12"/></svg></span><div class="car-dots" aria-hidden="true"><i class="on"></i><i></i></div></div>
+    <div class="car" style="left:1267px;top:83px;width:570px;height:1013px" data-n="6"><div class="car-track"><span class="car-cover"></span><video src="media/v/moda2_palestrantes.mp4" muted loop playsinline autoplay preload="metadata" aria-label="Slide 2 do carrossel" style="object-fit:contain;background:#fff;max-width:none"></video><video src="media/v/moda2_Edu.mp4" muted loop playsinline autoplay preload="metadata" aria-label="Slide 3 do carrossel" style="object-fit:contain;background:#fff;max-width:none"></video><video src="media/v/moda2_Jean.mp4" muted loop playsinline autoplay preload="metadata" aria-label="Slide 4 do carrossel" style="object-fit:contain;background:#fff;max-width:none"></video><video src="media/v/moda2_Marina.mp4" muted loop playsinline autoplay preload="metadata" aria-label="Slide 5 do carrossel" style="object-fit:contain;background:#fff;max-width:none"></video><video src="media/v/moda2_Sarina.mp4" muted loop playsinline autoplay preload="metadata" aria-label="Slide 6 do carrossel" style="object-fit:contain;background:#fff;max-width:none"></video></div><button class="car-b car-prev" type="button" aria-label="Slide anterior" hidden><svg viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6"/></svg></button><button class="car-b car-next" type="button" aria-label="Próximo slide"><svg viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"/></svg></button><span class="car-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="13" height="13" rx="2"/><path d="M4 7v12a2 2 0 0 0 2 2h12"/></svg></span><div class="car-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    <a class="homelnk" href="#ca4d" aria-label="Voltar para os posts do CA4D" style="left:82px;top:52px;width:130px;height:28px"><span>V</span><span>O</span><span>L</span><span>T</span><span>A</span><span>R</span></a>
+    <a class="hit lnk" href="#moda1" aria-label="Anterior: Moda &amp; o Mundo 1ª edição" style="left:78px;top:1618px;width:139px;height:55px"></a>
+    <a class="hit lnk" href="#gestao" aria-label="Próximo: Gestão 2025" style="left:1706px;top:1615px;width:137px;height:58px"></a>
+    <img class="foot" src="media/bg/footer.jpg" alt="" width="1920" height="254" style="position:absolute;left:0;top:1737px;width:1920px;height:254px">
+    <a class="hit lnk dk" href="#sobre" aria-label="Sobre" style="left:1744px;top:1800px;width:102px;height:37px"></a>
+    <a class="hit lnk dk cvlnk" href="media/Curriculo_GabrielaNacif.pdf" aria-label="Ver currículo" style="left:1795px;top:1892px;width:54px;height:37px"></a>
+    <a class="hit lnk dk" href="mailto:gabrielanacif2810@gmail.com" target="_blank" rel="noopener" aria-label="Contato por e-mail" style="left:1710px;top:1846px;width:136px;height:37px"></a>
+    <a class="hit" href="#home" aria-label="Voltar para a home" style="left:84px;top:1793px;width:347px;height:143px"></a>
   </div>
 </main>
-<main class="view" data-view="backstage" data-h="1969" aria-label="Backstage com o Ogro" hidden>
-  <div class="stage" style="height:1969px">
-    <img class="bg" src="media/bg/backstage.jpg" width="1920" height="1969" alt="Backstage com o Ogro" loading="lazy">
-    <div class="car" style="left:1268px;top:84px;width:568px;height:758px" data-n="4"><div class="car-track"><span class="car-cover"></span><img src="media/car/backstage3_01.jpg" alt="Slide 2 do carrossel" loading="lazy"><img src="media/car/backstage3_02.jpg" alt="Slide 3 do carrossel" loading="lazy"><img src="media/car/backstage3_03.jpg" alt="Slide 4 do carrossel" loading="lazy"></div><button class="car-b car-prev" type="button" aria-label="Slide anterior" hidden><svg viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6"/></svg></button><button class="car-b car-next" type="button" aria-label="Próximo slide"><svg viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"/></svg></button><span class="car-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="13" height="13" rx="2"/><path d="M4 7v12a2 2 0 0 0 2 2h12"/></svg></span><div class="car-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div></div>
-    <div class="clip vbox" style="left:84px;top:1385px;width:863px;height:485px"><video src="media/v/backstage_tv.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Vídeo da TV do Backstage com o Ogro" style="width:100%;height:100%;object-fit:cover"></video></div>
+<main class="view" data-view="backstage" data-h="2296" aria-label="Backstage com o Ogro" hidden>
+  <div class="stage" style="height:2296px">
+    <img class="bg" src="media/bg/backstage_nav.jpg" width="1920" height="2042" alt="Backstage com o Ogro" loading="lazy">
+    <div class="car" style="left:83px;top:83px;width:570px;height:760px" data-n="4"><div class="car-track"><span class="car-cover"></span><img src="media/car/backstage3_01.jpg" alt="Slide 2 do carrossel" loading="lazy"><img src="media/car/backstage3_02.jpg" alt="Slide 3 do carrossel" loading="lazy"><img src="media/car/backstage3_03.jpg" alt="Slide 4 do carrossel" loading="lazy"></div><button class="car-b car-prev" type="button" aria-label="Slide anterior" hidden><svg viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6"/></svg></button><button class="car-b car-next" type="button" aria-label="Próximo slide"><svg viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"/></svg></button><span class="car-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="13" height="13" rx="2"/><path d="M4 7v12a2 2 0 0 0 2 2h12"/></svg></span><div class="car-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div></div>
+    <div class="car" style="left:1267px;top:83px;width:570px;height:760px" data-n="2"><div class="car-track"><span class="car-cover"></span><img src="media/car/backstage_oque.jpg" alt="Slide 2 do carrossel" loading="lazy"></div><button class="car-b car-prev" type="button" aria-label="Slide anterior" hidden><svg viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6"/></svg></button><button class="car-b car-next" type="button" aria-label="Próximo slide"><svg viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"/></svg></button><span class="car-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="13" height="13" rx="2"/><path d="M4 7v12a2 2 0 0 0 2 2h12"/></svg></span><div class="car-dots" aria-hidden="true"><i class="on"></i><i></i></div></div>
+    <div class="clip vbox" style="left:84px;top:1385px;width:863px;height:485px"><video src="media/v/backstage_tv.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Vídeo da TV do Backstage com o Ogro" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none"></video></div>
+    <a class="homelnk" href="#ca4d" aria-label="Voltar para os posts do CA4D" style="left:82px;top:52px;width:130px;height:28px"><span>V</span><span>O</span><span>L</span><span>T</span><span>A</span><span>R</span></a>
+    <a class="hit lnk" href="#arraial" aria-label="Anterior: Arraial ESPM" style="left:78px;top:1923px;width:139px;height:55px"></a>
+    <a class="hit lnk" href="#semana" aria-label="Próximo: Semana Cultural" style="left:1706px;top:1920px;width:137px;height:58px"></a>
+    <a class="hit lnk totop" href="#backstage" aria-label="Voltar ao topo" style="left:890px;top:1925px;width:139px;height:55px"></a>
+    <img class="foot" src="media/bg/footer.jpg" alt="" width="1920" height="254" style="position:absolute;left:0;top:2042px;width:1920px;height:254px">
+    <a class="hit lnk dk" href="#sobre" aria-label="Sobre" style="left:1744px;top:2105px;width:102px;height:37px"></a>
+    <a class="hit lnk dk cvlnk" href="media/Curriculo_GabrielaNacif.pdf" aria-label="Ver currículo" style="left:1795px;top:2197px;width:54px;height:37px"></a>
+    <a class="hit lnk dk" href="mailto:gabrielanacif2810@gmail.com" target="_blank" rel="noopener" aria-label="Contato por e-mail" style="left:1710px;top:2151px;width:136px;height:37px"></a>
+    <a class="hit" href="#home" aria-label="Voltar para a home" style="left:84px;top:2098px;width:347px;height:143px"></a>
   </div>
 </main>
-<main class="view" data-view="arraial" data-h="1460" aria-label="Arraial ESPM" hidden>
-  <div class="stage" style="height:1460px">
-    <img class="bg" src="media/bg/arraial.jpg" width="1920" height="1460" alt="Arraial ESPM" loading="lazy">
-    <video class="free alfa" src="media/v/arraial_stories_3d_alpha.webm" poster="media/v/arraial_stories_poster.webp" autoplay muted loop playsinline preload="metadata" aria-label="Stories do Arraial num celular 3D" style="left:994.0px;top:639.6px;width:600.6px;height:750.8px"></video>
-    <a class="hit lnk" href="#ca4d" aria-label="Voltar para os posts do CA4D" style="left:80px;top:50px;width:134px;height:32px"></a>
+<main class="view" data-view="arraial" data-h="1826" aria-label="Arraial ESPM" hidden>
+  <div class="stage" style="height:1826px">
+    <img class="bg" src="media/bg/arraial_nav.jpg" width="1920" height="1572" alt="Arraial ESPM" loading="lazy">
+    <div class="feedsway" style="left:1442px;top:661px;width:420px;height:724px"><img src="media/hov/arraial_feed.webp" alt="Feed do Instagram do CA4D com os posts do Arraial num celular"></div>
+    <video class="free alfa alfa-in" src="media/v/arraial_stories_3d_alpha.webm" poster="media/v/arraial_stories_poster.webp" autoplay muted loop playsinline preload="metadata" aria-label="Stories do Arraial num celular 3D" style="left:957.7px;top:634.8px;width:621.2px;height:776.5px"></video>
+    <a class="homelnk" href="#ca4d" aria-label="Voltar para os posts do CA4D" style="left:82px;top:52px;width:130px;height:28px"><span>V</span><span>O</span><span>L</span><span>T</span><span>A</span><span>R</span></a>
+    <a class="hit lnk" href="#gestao" aria-label="Anterior: Gestão 2025" style="left:78px;top:1453px;width:139px;height:55px"></a>
+    <a class="hit lnk" href="#backstage" aria-label="Próximo: Backstage com o Ogro" style="left:1706px;top:1450px;width:137px;height:58px"></a>
+    <img class="foot" src="media/bg/footer.jpg" alt="" width="1920" height="254" style="position:absolute;left:0;top:1572px;width:1920px;height:254px">
+    <a class="hit lnk dk" href="#sobre" aria-label="Sobre" style="left:1744px;top:1635px;width:102px;height:37px"></a>
+    <a class="hit lnk dk cvlnk" href="media/Curriculo_GabrielaNacif.pdf" aria-label="Ver currículo" style="left:1795px;top:1727px;width:54px;height:37px"></a>
+    <a class="hit lnk dk" href="mailto:gabrielanacif2810@gmail.com" target="_blank" rel="noopener" aria-label="Contato por e-mail" style="left:1710px;top:1681px;width:136px;height:37px"></a>
+    <a class="hit" href="#home" aria-label="Voltar para a home" style="left:84px;top:1628px;width:347px;height:143px"></a>
   </div>
 </main>
-<main class="view" data-view="quintafunk" data-h="1460" aria-label="Quinta Funk" hidden>
-  <div class="stage" style="height:1460px">
-    <img class="bg" src="media/bg/quintafunk.jpg" width="1920" height="1460" alt="Quinta Funk" loading="lazy">
-    <video class="free alfa" src="media/v/quintafunk_stories_3d_alpha.webm" poster="media/v/quintafunk_stories_poster.webp" autoplay muted loop playsinline preload="metadata" aria-label="Stories da Quinta Funk num celular 3D" style="left:1134.5px;top:95.7px;width:859.7px;height:1074.7px"></video>
-    <a class="hit lnk" href="#ca4d" aria-label="Voltar para os posts do CA4D" style="left:80px;top:50px;width:134px;height:32px"></a>
+<main class="view" data-view="quintafunk" data-h="1497" aria-label="Quinta Funk" hidden>
+  <div class="stage" style="height:1497px">
+    <img class="bg" src="media/bg/quintafunk_nav.jpg" width="1920" height="1243" alt="Quinta Funk" loading="lazy">
+    <video class="free alfa alfa-in" src="media/v/quintafunk_stories_3d_alpha.webm" poster="media/v/quintafunk_stories_poster.webp" autoplay muted loop playsinline preload="metadata" aria-label="Stories da Quinta Funk num celular 3D" style="left:1134.5px;top:95.7px;width:859.7px;height:1074.7px"></video>
+    <a class="homelnk" href="#ca4d" aria-label="Voltar para os posts do CA4D" style="left:82px;top:52px;width:130px;height:28px"><span>V</span><span>O</span><span>L</span><span>T</span><span>A</span><span>R</span></a>
+    <a class="hit lnk" href="#orgulho" aria-label="Anterior: Mês do Orgulho" style="left:78px;top:1124px;width:139px;height:55px"></a>
+    <a class="hit lnk" href="#moda1" aria-label="Próximo: Moda &amp; o Mundo 1ª edição" style="left:1706px;top:1121px;width:137px;height:58px"></a>
+    <img class="foot" src="media/bg/footer.jpg" alt="" width="1920" height="254" style="position:absolute;left:0;top:1243px;width:1920px;height:254px">
+    <a class="hit lnk dk" href="#sobre" aria-label="Sobre" style="left:1744px;top:1306px;width:102px;height:37px"></a>
+    <a class="hit lnk dk cvlnk" href="media/Curriculo_GabrielaNacif.pdf" aria-label="Ver currículo" style="left:1795px;top:1398px;width:54px;height:37px"></a>
+    <a class="hit lnk dk" href="mailto:gabrielanacif2810@gmail.com" target="_blank" rel="noopener" aria-label="Contato por e-mail" style="left:1710px;top:1352px;width:136px;height:37px"></a>
+    <a class="hit" href="#home" aria-label="Voltar para a home" style="left:84px;top:1299px;width:347px;height:143px"></a>
   </div>
 </main>
+<div class="cvm" id="cvm" role="dialog" aria-modal="true" aria-label="Currículo de Gabriela Nacif" aria-hidden="true"><div class="cvm-bar"><a href="media/Curriculo_GabrielaNacif.pdf" download="Curriculo_GabrielaNacif.pdf"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Baixar PDF</a><button class="cvm-x" type="button" aria-label="Fechar currículo">&times;</button></div><div class="cvm-sheet"><img src="media/cv.webp" alt="Currículo de Gabriela Gonçalves Nacif" loading="lazy"></div></div>
 <script>
 (function () {
   var cv = document.createElement('canvas'), ctx = cv.getContext('2d');
@@ -482,6 +644,49 @@ a.t:hover, a.t:focus-visible { opacity: .55; outline: none; }
       im.style.cssText = v.style.cssText; v.replaceWith(im);
     });
   }
+
+  // currículo: folha por cima de tudo
+  (function () {
+    var m = document.getElementById('cvm'); if (!m) return;
+    function open(e) { e.preventDefault(); m.classList.add('on'); m.setAttribute('aria-hidden', 'false'); document.body.classList.add('cv-open'); m.scrollTop = 0; m.querySelector('.cvm-x').focus(); }
+    function close() { m.classList.remove('on'); m.setAttribute('aria-hidden', 'true'); document.body.classList.remove('cv-open'); }
+    document.querySelectorAll('a.cvlnk').forEach(function (a) { a.addEventListener('click', open); });
+    m.querySelector('.cvm-x').addEventListener('click', close);
+    m.addEventListener('click', function (e) { if (e.target === m) close(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && m.classList.contains('on')) close(); });
+  })();
+
+  // animações de hover nos quadrados da home
+  (function () {
+    var timers = {};
+    function spStart(h) {
+      var box = h.querySelector('.sp'), list = h.dataset.sp.split(','), i = Math.floor(Math.random() * list.length);
+      function add() {
+        var im = new Image(); im.src = 'media/hov/' + list[i % list.length] + '.webp'; im.alt = ''; i++;
+        var w = 24 + Math.random() * 16; im.style.width = w + '%';
+        im.style.left = (Math.random() * (100 - w)) + '%'; im.style.top = '0'; im.onload = function () { var hh = im.offsetHeight / box.offsetHeight * 100; im.style.top = (Math.random() * Math.max(0, 100 - hh)) + '%'; };
+        im.style.setProperty('--r', (Math.random() * 30 - 15).toFixed(1) + 'deg');
+        box.appendChild(im); if (box.children.length > 7) box.removeChild(box.firstChild);
+      }
+      add(); timers.sn = setInterval(add, 140);
+    }
+    function set(name, on) {
+      var h = document.querySelector('.hov[data-t="' + name + '"]'); if (!h) return;
+      h.classList.toggle('on', on);
+      if (name === 'sinapse') { clearInterval(timers.sn); if (on) spStart(h); else h.querySelector('.sp').innerHTML = ''; }
+    }
+    document.querySelectorAll('a.tile').forEach(function (a) {
+      var n = a.getAttribute('href').slice(1);
+      a.addEventListener('mouseenter', function () { set(n, true); });
+      a.addEventListener('mouseleave', function () { set(n, false); });
+      a.addEventListener('focus', function () { set(n, true); });
+      a.addEventListener('blur', function () { set(n, false); });
+    });
+    ['passaro','semaforo','pombo','cadeira','moto','operarios'].forEach(function (n) { var i = new Image(); i.src = 'media/hov/' + n + '.webp'; });
+  })();
+
+  // voltar ao topo
+  document.querySelectorAll('a.totop').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }); });
 
   window.addEventListener('hashchange', show);
   window.addEventListener('resize', layout);
