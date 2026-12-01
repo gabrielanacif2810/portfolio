@@ -109,6 +109,34 @@ a.t:hover, a.t:focus-visible { opacity: .55; outline: none; }
 .hov-ca{background:#fff}.hov-ca img{width:100%;height:100%;display:block;max-width:none;transform-origin:50% 45%;transition:transform .45s cubic-bezier(.3,1.5,.5,1),filter .3s}.hov-ca.on img{transform:translateY(-6px) scale(1.04);filter:drop-shadow(0 10px 12px rgba(0,0,0,.18));animation:cawig 1.6s ease-in-out .15s infinite}@keyframes cawig{0%,100%{rotate:0deg}25%{rotate:-3deg}75%{rotate:3deg}}
 .hov-ms{overflow:hidden;background:#fe007c}.hov-ms .lb{position:absolute;inset:0;width:100%;height:100%;max-width:none;transition:opacity .3s,transform .45s}.hov-ms.on .lb{opacity:0;transform:translateY(-12%) scale(.92)}.hov-ms .tx{position:absolute;inset:0;width:100%;height:100%}
 .hov-gm{z-index:6}.hov-gm img{position:absolute;left:118px;top:-4px;width:104px;max-width:none;opacity:0;transform:scale(.3) rotate(-12deg);transform-origin:10% 90%;transition:opacity .15s,transform .35s cubic-bezier(.3,1.7,.5,1)}.hov-gm.on img{opacity:1;transform:scale(1) rotate(0);animation:gmw .5s steps(1) .35s infinite}@keyframes gmw{0%{translate:0 0;rotate:0deg}25%{translate:1px -1px;rotate:-1.5deg}50%{translate:-1px 0;rotate:1deg}75%{translate:0 1px;rotate:-.5deg}}
+.home-l{position:absolute;inset:0 auto 0 0;z-index:5}.home-sc{scrollbar-width:thin}.home-sc .stage{top:0}
+
+.mob{display:none}
+.mob-on .stage,.mob-on .home-sc,.mob-on .home-l{display:none!important}
+.mob-on .mob{display:block}
+.mob-on.view{height:auto!important;overflow:visible}
+.mob{font-family:Montserrat,Arial,sans-serif;color:#0a0a0a;padding:0 0 28px}
+.mb-top{display:flex;justify-content:space-between;padding:18px 16px 14px}
+.mb-top a,.mb-nav a,.mb-foot a{color:#0a0a0a;text-decoration:none;font-size:12px;font-weight:500;letter-spacing:.18em;text-transform:uppercase}
+.mb-blk{position:relative;overflow:hidden;margin:0 16px 12px}
+.mb-in{position:absolute;left:0;top:0;width:1920px;transform-origin:0 0;background-repeat:no-repeat;background-size:1920px auto}
+.mb-txt{margin:22px 16px 26px}
+.mb-yr{font-size:11px;letter-spacing:.3em;font-weight:500;margin-bottom:4px}
+.mb-ti{font-size:26px;font-weight:600;text-transform:uppercase;line-height:1.1;margin:0 0 14px}
+.mb-case{font-size:13px;line-height:1.55;text-transform:uppercase;text-align:justify;margin:0 0 16px}
+.mb-info{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;line-height:1.5}
+.mb-info div{flex:1 1 40%}
+.mb-nav{display:flex;justify-content:space-between;margin:26px 16px 8px}
+.mb-foot{background:#0a0a0a;margin-top:26px;padding:26px 16px;display:flex;flex-direction:column;gap:14px}
+.mb-foot a{color:#fff}
+.mb-foot img{width:120px;filter:invert(1)}
+.mb-hero{position:relative;overflow:hidden}
+.mb-hero .hl{position:absolute;left:0;width:100%;background:url(media/bg/home.jpg) no-repeat}
+.mb-sobre{margin:22px 16px}
+.mb-sobre h1{font-size:26px;font-weight:600;text-transform:uppercase;line-height:1.1;margin:0 0 14px}
+.mb-sobre p{font-size:13px;line-height:1.55;white-space:pre-line;margin:0 0 18px}
+.mb-sobre .mb-links{display:flex;gap:22px}
+
 </style>
 </head><body>
 <main class="view" data-view="home" data-h="1080" aria-label="Portfólio">
@@ -490,10 +518,134 @@ a.t:hover, a.t:focus-visible { opacity: .55; outline: none; }
     el.innerHTML = html;
   }
 
+  // home: coluna da esquerda presa na tela (texto em cima, logo embaixo) e só os projetos rolam
+  var CUT = 664, TOPH = 250, BOT0 = 770;
+  function homeLayout(v, s) {
+    var st = v.querySelector('.stage');
+    if (!v._h) {
+      var sc = document.createElement('div'); sc.className = 'home-sc';
+      var sp = document.createElement('div'); sp.className = 'home-sp';
+      v.insertBefore(sc, st); sc.appendChild(sp); sc.appendChild(st);
+      var L = document.createElement('div'); L.className = 'home-l';
+      L.innerHTML = '<div class="hl hl-top"></div><div class="hl hl-bot"><div class="hl-in"></div></div>';
+      v.appendChild(L);
+      var so = st.querySelector('a[href="#sobre"]');
+      if (so) { so.style.top = (794 - BOT0) + 'px'; L.querySelector('.hl-in').appendChild(so); }
+      L.addEventListener('wheel', function (e) { sc.scrollTop += e.deltaY; e.preventDefault(); }, { passive: false });
+      v._h = { sc: sc, sp: sp, L: L };
+    }
+    var H = v._h, vh = window.innerHeight, bh = (1080 - BOT0) * s;
+    v.style.height = vh + 'px';
+    H.sc.style.cssText = 'position:absolute;top:0;right:0;left:' + (CUT * s) + 'px;height:' + vh + 'px;overflow-y:auto;overflow-x:hidden;';
+    H.sp.style.height = (1080 * s) + 'px';
+    st.style.transform = 'scale(' + s + ')'; st.style.left = (-CUT * s) + 'px';
+    var bg = 'url(media/bg/home.jpg) no-repeat', bs = (1920 * s) + 'px auto';
+    var t = H.L.querySelector('.hl-top'), b = H.L.querySelector('.hl-bot'), inn = H.L.querySelector('.hl-in');
+    t.style.cssText = 'position:absolute;left:0;top:0;width:' + (CUT * s) + 'px;height:' + (TOPH * s) + 'px;background:' + bg + ' 0 0/' + bs;
+    b.style.cssText = 'position:absolute;left:0;top:' + Math.max(TOPH * s, vh - bh) + 'px;width:' + (CUT * s) + 'px;height:' + bh + 'px;';
+    inn.style.cssText = 'position:absolute;left:0;top:0;width:' + CUT + 'px;height:' + (1080 - BOT0) + 'px;transform-origin:0 0;transform:scale(' + s + ');background:url(media/bg/home.jpg) no-repeat 0 ' + (-BOT0) + 'px/1920px auto';
+  }
+
+
+  // ===== versão mobile =====
+  var MOB = {"tanamesa": {"h": 3646, "head": [83, 82, 1837, 531], "blocks": [[970, 550, 1838, 1278], [48, 1298, 1840, 2744], [1200.0, 2599.0, 1837.0, 3650.0, 1], [83, 2770, 1156, 3587]], "year": "2025", "title": "tá na mesa!", "case": "Case: O briefing propunha a criação de um jogo analógico para solucionar uma dor no mundo. Mesmo sendo a alimentação um dos primeiros espaços de aprendizado cultural, a relação das crianças com a comida tem sido cada vez mais mediada por narrativas estereotipadas da mídia infantil, que associam ultraprocessados à diversão e preparos tradicionais a algo indesejável, moldando a neofobia alimentar, o medo de experimentar novos sabores. Tá na Mesa! surge como resposta a esse cenário, transformando o preparo de pratos em gesto lúdico. O jogo traz o universo da cozinha para o brincar, agrupando ingredientes em categorias já familiares às crianças para reduzir o estranhamento com o novo. Cada prato carrega histórias e influências culturais: foram selecionadas 12 culturas imigrantes que mais formaram a identidade brasileira, representadas por pratos menos conhecidos que ampliam esse olhar para além de estereótipos. O resultado é um jogo de tabuleiro com identidade visual apetitosa e acessível, complementado por um app que, via QR Code, leva a criança ao preparo real das receitas, conectando o brincar à cozinha de verdade. Projeto indicado ao BDA pela ESPM.", "info": ["projeto orientado por Professora: Claudia Weber", "Categoria: jogo analógico", "Modelo: Grupo"]}, "ba28": {"h": 2640, "head": [81, 80, 1839, 530], "blocks": [[1116, 549, 1839, 1451], [1116, 1486, 1839, 1780], [81, 1329, 1097, 1778], [80, 1799, 1840, 2559]], "year": "2026", "title": "licitação ba28", "case": "Case: O projeto nasce do desafio de criar a identidade visual da comissão de formatura de Belas Artes 2028. A comissão não queria uma festa tradicional com elementos aplicados sobre a decoração. Buscava um sistema visual capaz de se transformar conforme o contexto e de ser reconhecido mesmo sem o nome ou o logotipo.  O ponto de partida foi a ideia de complementaridade, em que duas coisas diferentes juntas criam uma terceira. Guiado pelas ideias de sinestesia, sonho e movimento, o projeto propõe um surrealismo contemporâneo e abstrato. Ele se traduz em gradientes vibrantes de cores neon, texturas que distorcem imagens e fotografias. Cada post muda de imagem e de cor, mas todos mantêm o mesmo DNA visual.", "info": ["trabalho feito para toy formaturas", "Categoria: identidade visual"]}, "revista": {"h": 4130, "head": [84.0, 84.0, 1837.0, 841.0], "blocks": [[972, 864, 1837, 1310], [971, 1330, 1836, 1621], [84, 1644, 948, 2245], [970, 1642, 1838, 1936], [1097.0, 1746.0, 2037.0, 2275.0, 1], [971, 1953, 1393, 2246], [81, 2273, 770, 2878], [800, 2272, 1838, 2877], [84, 2902, 1836, 4002]], "year": "2025", "title": "revista ++", "case": "Case: A ++ (maismais) nasce do desafio de criar uma revista impressa a partir do macrotema consumo, questionando o valor e o modo como a geração Z consome informação digitalmente. Em um contexto de acúmulo constante de conteúdo, movido por algoritmo, dopamina e FOMO, o projeto propõe o oposto do feed: desacelerar, e repensar o que consumimos digitalemente. O nome parte da repetição para provocar, e o símbolo \"++\" evoca o excesso da era digital ao mesmo tempo em que propõe uma ruptura, não só mais um conteúdo, um conteúdo a mais. A estrutura editorial se organiza em dois eixos, explore (sociedade) e for you (indivíduo), com seções nomeadas em linguagem digital, como dm, fav, trends, p.o.v., how to, quiz e on/off, além de páginas excepcionais como quizzes, recomendações e outros que variam o ritmo de leitura. Por ser impressa, a revista existe como objeto desejado por si só, um investimento de tempo e atenção em um contexto em que a leitura virou distração.", "info": ["projeto orientado  por  professora: marise de chirico", "Categoria: projeto editorial", "Modelo: Grupo"]}, "glu": {"h": 2640, "head": [83, 83, 1402, 528], "blocks": [[1517, 83, 1836, 529], [973, 552, 1837, 1152], [83, 1176, 653, 1776], [676, 1175, 1246, 1776], [1264, 1176, 1836, 1776], [1267, 1799, 1837, 2089], [84, 1800, 1244, 2556]], "year": "2025", "title": "glu", "case": "Case: O desafio propunha a compreensão aprofundada dos processos de construção tipográfica por meio da criação de uma tipografia com 89 caracteres originais, abrangendo todas as etapas do processo da concepção e desenho manual dos caracteres até sua digitalização e refinamento em ambiente digital. Nasce assim a GLU, nome pensado para transmitir uma sensação fresh e fluida, vindo da junção de \"glue\" (cola, em inglês) com a onomatopeia \"gloup gloup\", associada a algo líquido e refrescante. Esse conceito se traduz visualmente em bordas suavizadas, desenvolvidas para criar uma sensação de blur quando aplicadas na composição tipográfica.", "info": ["PROJETO ORIENTADO POR Professor: Leopoldo Leal", "Categoria: Tipografia", "Modelo: Grupo"]}, "sinapse": {"h": 2611, "head": [82, 83, 1838, 530], "blocks": [[971, 551, 1838, 1186], [80, 1204, 678, 1807], [737, 1204, 1838, 1807], [86, 1835, 510, 2435], [543, 1835, 967, 2435], [1000, 1831, 1584, 2442], [1380, 1686, 1880, 2378, 1]], "year": "2026", "title": "sinapse", "case": "Case: O desafio proposto era transformar um recorte da cidade de São Paulo em design digital, dando origem a uma narrativa contada por meio de um site e peças de comunicação. O Sinapse nasce dessa proposta, a partir da ideia de experimentar São Paulo através dos cinco sentidos humanos: tato, visão, olfato, audição e paladar. O nome remete à interação entre os neurônios, responsável pela transmissão dos sentidos pelo corpo. O projeto propõe uma reflexão sobre a mistura de estímulos sentidos em São Paulo, por meio de páginas interativas com imagens sobrepostas e jogos que convidam a misturar os sentidos, como no dia a dia da cidade. Embora organizados em cinco categorias, os sentidos não atuam de forma isolada: um café, por exemplo, pode ser reconhecido pelo aroma, pelo sabor e pela aparência. Por isso, os tratamentos visuais foram misturados ao longo do projeto, com efeitos desenvolvidos a partir das características de cada percepção.", "info": ["projeto orientado por Professor: Danilo Cid", "Categoria: site", "Modelo: Grupo"]}, "miniskirts": {"h": 3438, "head": [83, 82, 1839, 530], "blocks": [[1188.5, 182.6, 2048.5, 1257.6, 1], [81, 1175, 655, 1888], [673, 1175, 1244, 1888], [1267, 1174, 1838, 1888], [83, 1908, 655, 2623], [672, 1905, 1247, 2622], [1285, 1909, 1819, 2620], [82, 2642, 654, 3355], [675, 2672, 1245, 3286], [1268, 2641, 1839, 3355]], "year": "2026", "title": "miniskirts", "case": "Case: O projeto nasce do desafio de transformar uma paixão pessoal em linguagem visual que se comunicasse dentro das redes sociais, sendo compreendida, aprendida e gerando engajamento em quem entrasse em contato com o conteúdo. A escolha foi a minissaia, ícone da juventude londrina dos anos 1960 e ato de libertação contra uma geração conservadora, peça que acompanhou marcos como a chegada do homem à Lua e o surgimento dos anticoncepcionais nas farmácias. Nas mãos de Mary Quant e nas pernas de Twiggy, tornou-se obsessão. A partir dessa pesquisa histórica, o conceito se traduz no perfil “mini.skirts2”, com identidade em rosa, preto e azul, tipografia condensada e bold, e uma estética que mistura referências de moda, fotografias e frases provocativas, reforçando o caráter rebelde, sexy e atemporal da peça.", "info": ["projeto orientado por Professor: Danilo Cid", "Categoria: social media", "Modelo: individual"]}, "gatomia": {"h": 1230, "head": [87, 144, 1833, 457], "blocks": [[1341, 618, 1757, 1138]], "year": "2025", "title": "gato mia", "case": "Case: O projeto nasce do desafio de resgatar uma brincadeira ou jogo tradicional, pesquisar sua origem e traduzir suas regras em um formato visual pensado para o Instagram, ensinando adultos a repassá-lo para crianças. A escolha foi o Gato Mia, brincadeira de esconde-esconde no escuro sem origem documentada, com hipóteses que apontam para uma variação de jogos antigos de esconder somada ao comportamento de gatos quando pegos de surpresa. O resultado é um carrossel no Instagram que reconstrói a lógica do jogo passo a passo, seguindo a metáfora do próprio Gato Mia sendo jogado pelos gatos, com o uso do escuro e de texturas que remetem à pelagem do animal, reforçando a atmosfera da brincadeira.", "info": ["projeto orientado por Professora: Claudia Weber", "Categoria: social media", "Modelo: individual"]}, "kitkat": {"h": 2644, "head": [81, 83, 1837, 529], "blocks": [[972, 552, 1836, 1152], [83, 1176, 504, 1736], [528, 1175, 949, 1736], [970, 1176, 1838, 1736], [81, 1760, 1097, 2472], [1120, 1762, 1837, 2276]], "year": "2025", "title": "kitkat desserts", "case": "Case: O projeto, desenvolvido em parceria com a KitKat, propunha a criação de uma linha value up para o mercado brasileiro, voltada a jovens adultos. A solução foi a linha KitKat Desserts, inspirada no universo da confeitaria clássica para trazer a ideia de algo mais artesanal. As barras de KitKat ganham os sabores pudim, lava cake e cheesecake, transformando sobremesas em algo que pode ser levado no bolso e permitindo que o consumidor tenha sua sobremesa preferida sempre ao alcance. O resultado é um produto que deixa de ser apenas um “break funcional” e passa a representar também um momento de prazer e conexão emocional no cotidiano.", "info": ["projeto orientado por Professora: Claudia Weber", "categoria: produto", "Modelo: Grupo"]}, "seposicione": {"h": 1779, "head": [99, 82, 1839, 531], "blocks": [[1020, 568, 1829, 1249], [139, 1303, 748, 1649], [846, 1373, 1837, 1619]], "year": "2025", "title": "sePosicione", "case": "Case: O Minhocão carrega questões complexas sobre seu futuro, como demolição, transformação em parque, insalubridade e gentrificação, e quem o ocupa, mesmo que indiretamente, está inserido nessa discussão. O desafio era criar uma experiência que despertasse nos pedestres a consciência de que sua presença impacta o espaço e de que, em uma democracia, a participação dos cidadãos também influencia os rumos da cidade. A proposta consiste na instalação de placas de LED nas paredes de prédios estrategicamente posicionados ao longo do Elevado, exibindo dados sobre a questão do Minhocão, conectadas a um tapete interativo no chão. À medida que os passantes caminham, seus passos são traduzidos em pegadas coloridas sobre as palavras exibidas nas telas, tangibilizando a presença de cada indivíduo naquele espaço. As cores permanecem por cerca de cinco minutos antes de dar lugar a uma nova frase, cada uma com um dado diferente sobre o Minhocão. O resultado é uma intervenção urbana que conecta dados, corpo e espaço público, convidando o pedestre a reconhecer sua própria participação nos conflitos e decisões que moldam a cidade.", "info": ["projeto orientado por Professor: Daniel Crente", "Categoria: design ambiental", "Modelo: Grupo"]}, "gestao": {"h": 1375, "head": null, "blocks": [[82, 82, 653, 843], [674, 82, 1245, 843], [1267, 82, 1837, 843]], "year": "2025", "title": "gestão 2025", "case": "Case: Trinca de posts em carrossel que apresenta os gestores do CA4D, seus respectivos cargos e as responsabilidades de cada função. O projeto foi pensado para organizar e comunicar de forma clara a estrutura do centro acadêmico, facilitando a identificação de cada área e aproximando os alunos da gestão.", "info": ["trabalho feito para CA4D", "Categoria: social media", "Modelo: individual"]}, "semana": {"h": 1375, "head": null, "blocks": [[83, 82, 653, 843], [675, 82, 1245, 843], [1267, 82, 1837, 843]], "year": "2025", "title": "semana cultural", "case": "Case: A Semana Cultural, organizada pela área cultural do CA4D em conjunto com o DAGR, é um projeto pensado para valorizar e explorar a diversidade cultural em suas múltiplas formas. Nesta edição, com o tema “Brasilidade”, a proposta foi destacar aquilo que há de mais autêntico na cultura brasileira.", "info": ["trabalho feito para CA4D", "Categoria: identidade visual", "Modelo: individual"]}, "orgulho": {"h": 1375, "head": null, "blocks": [[83, 82, 653, 843], [675, 82, 1245, 843], [1267, 82, 1837, 843]], "year": "2025", "title": "mês do orgulho", "case": "Case: Trinca de posts em carrossel desenvolvida para a celebração do Mês do Orgulho, idealizada pela área política. A proposta parte da valorização de uma data significativa, combinando conteúdo visual com uma abordagem informativa nas legendas, que trazem questionamentos e reflexões sobre o movimento, ampliando o diálogo e a conscientização.", "info": ["trabalho feito para CA4D", "Categoria: social media", "Modelo: individual"]}, "moda1": {"h": 1421, "head": null, "blocks": [[82, 84, 653, 844], [674, 84, 1245, 844], [1267, 84, 1837, 844]], "year": "2025", "title": "moda & o mundo 1ª edição", "case": "Case: O projeto A Moda e o Mundo, idealizado pela área cultural do CA, acontece ao longo de três dias de palestras, cada uma com duração de aproximadamente 1h a 1h30. A iniciativa busca explorar o universo da moda e sua profunda conexão com a cultura, proporcionando uma experiência enriquecedora para os participantes. Nesta primeira edição, foram desenvolvidos os posts de divulgação, os stories do evento presencial na quadra e o banner do projeto, no tamanho 3x5 metros.", "info": ["trabalho feito para CA4D", "Categoria: identidade visual", "Modelo: individual"]}, "moda2": {"h": 1649, "head": null, "blocks": [[83, 83, 653, 1096], [674, 83, 1245, 1096], [1267, 83, 1837, 1096]], "year": "2025", "title": "moda & o mundo 2ª edição", "case": "Case: O Moda e o Mundo é um projeto que ocorre ao longo de 3 dias com palestras sobre o universo da moda. O intuito é aproximar os alunos desse mundo, com palestrantes que compartilham suas trajetórias, experiências e visões sobre a área. Nesta segunda edição, o projeto teve um foco ainda maior em profissionais do ramo, trazendo histórias reais e aprendizados de quem vive a moda no dia a dia.", "info": ["trabalho feito para CA4D", "Categoria: identidade visual", "Modelo: individual"]}, "backstage": {"h": 1969, "head": null, "blocks": [[83, 83, 653, 843], [675, 83, 1245, 843], [1267, 83, 1837, 843], [1122, 865, 1836, 1870], [84, 1385, 951, 1870]], "year": "2025", "title": "backstage com o ogro", "case": "Case: O Backstage com o Ogro é um projeto voltado para alunos interessados em entender o universo de eventos para além da experiência do público. A iniciativa acontece por meio de palestras, trazendo uma abordagem mais direta sobre os bastidores, os desafios da produção e o impacto de cada detalhe na experiência final.", "info": ["Categoria: identidade visual", "Modelo: individual"]}, "arraial": {"h": 1460, "head": null, "blocks": [[82, 82, 654, 843], [674, 82, 1246, 843], [1266, 82, 1838, 843], [957.7, 634.8, 1578.9, 1411.3, 1], [1442.0, 661.0, 1862.0, 1385.0, 1]], "year": "2025", "title": "arraial espm", "case": "Case: O Arraial ESPM é uma festa junina organizada pelo Centro Acadêmico. Além da celebração, o evento tem um importante caráter social: todo o lucro arrecadado é destinado a uma instituição beneficente. Assim, o Arraial não se limita à festa.", "info": ["trabalho feito para CA4D", "Categoria: identidade visual", "Modelo: individual"]}, "quintafunk": {"h": 1460, "head": null, "blocks": [[83, 82, 492, 628], [506, 82, 916, 628], [930, 82, 1340, 628], [1134.5, 95.7, 1994.2, 1170.4, 1]], "year": "2025", "title": "quinta funk", "case": "Case: A Quinta Funk ESPM é uma das festas mais tradicionais da faculdade, organizada pelo Centro Acadêmico 4 de Dezembro. Realizada normalmente em casas noturnas de São Paulo, a festa acontece às quintas-feiras e é marcada pelo foco no funk, com line-ups que incluem DJs e artistas do cenário, além de formato open bar e grande público.", "info": ["trabalho feito para CA4D", "Categoria: identidade visual", "Modelo: individual"]}, "sobre": {"text": "Sou estudante de Design Visual com enfase em marketing na ESPM, em São Paulo, gosto de explorar todas as areas do design como tipografia, branding, editorial, produto, motion, entre outros. Na faculdade, encontrei o espaço pra experimentar e entender o design além da estética: como sistema, como linguagem e como forma de comunicação.\n\nAcredito que design é mais do que só algo bonito: é algo pensado, tem propósito e carrega uma intenção. para mim um projeto só está pronto quando essa intenção é ouvida por quem ela foi feita pra alcançar. Meu trabalho é encontrar a forma certa de traduzir essa ideia, em uma solução que parece inevitável e surpreendente."}};
+  var MOBW = 760;
+  function isMob() { return window.innerWidth < MOBW; }
+  function rectOf(el) {
+    var st = el.style, x = parseFloat(st.left), y = parseFloat(st.top), w = parseFloat(st.width), h = parseFloat(st.height);
+    if (isNaN(x) || isNaN(y)) {
+      var kids = el.querySelectorAll('[style*="left"]'); if (!kids.length) return null;
+      var r = [1e9, 1e9, -1e9, -1e9];
+      kids.forEach(function (k) { var q = rectOf(k); if (q) { r[0] = Math.min(r[0], q[0]); r[1] = Math.min(r[1], q[1]); r[2] = Math.max(r[2], q[2]); r[3] = Math.max(r[3], q[3]); } });
+      return r[0] < 1e9 ? r : null;
+    }
+    return [x, y, x + (w || 0), y + (h || 0)];
+  }
+  function mkBlock(st, bg, r, W, dw) {
+    var d = document.createElement('div'); d.className = 'mb-blk';
+    var k = (dw || (W - 32)) / (r[2] - r[0]);
+    if (dw) { d.style.width = dw + 'px'; d.style.margin = '0 auto 28px'; }
+    d.style.height = ((r[3] - r[1]) * k) + 'px';
+    var inn = document.createElement('div'); inn.className = 'mb-in';
+    inn.style.height = st.style.height || '1080px';
+    inn.style.backgroundImage = r[4] ? 'none' : 'url(' + bg + ')';
+    inn.style.transform = 'translate(' + (-r[0] * k) + 'px,' + (-r[1] * k) + 'px) scale(' + k + ')';
+    d.appendChild(inn);
+    Array.prototype.slice.call(st.children).forEach(function (el) {
+      if (el.classList.contains('bg') || el.classList.contains('foot')) return;
+      var q = rectOf(el); if (!q) return;
+      var cx = (q[0] + q[2]) / 2, cy = (q[1] + q[3]) / 2;
+      if (cx >= r[0] && cx <= r[2] && cy >= r[1] && cy <= r[3]) inn.appendChild(el);
+    });
+    return d;
+  }
+  function esc(t) { var d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
+  function footHTML(v) {
+    var mail = document.querySelector('a[href^="mailto:"]');
+    return '<div class="mb-foot"><a href="#home"><img src="media/bg/footer.jpg" alt="nacif" style="display:none"></a>' +
+      '<a href="#sobre">Sobre</a>' + (mail ? '<a href="' + mail.getAttribute('href') + '">Contato</a>' : '') +
+      '<a href="media/Curriculo_GabrielaNacif.pdf" class="mb-cv">CV</a></div>';
+  }
+  function wireCv(root) {
+    root.querySelectorAll('.mb-cv').forEach(function (a) {
+      a.addEventListener('click', function (e) { var c = document.querySelector('a.cvlnk'); if (c) { e.preventDefault(); c.click(); } });
+    });
+  }
+  function buildMob(v) {
+    if (v._m) return;
+    var name = v.dataset.view, st = v.querySelector('.stage'); if (!st) return;
+    var bgEl = st.querySelector('img.bg'), bg = bgEl ? bgEl.getAttribute('src') : '';
+    var W = window.innerWidth, wrap = document.createElement('div'); wrap.className = 'mob';
+    var CA = ['gestao','semana','orgulho','moda1','moda2','backstage','arraial','quintafunk'];
+    if (name === 'home') {
+      var vh = window.innerHeight, k = (W - 48) / 565, ox = 24 - 85 * k;
+      var hero = document.createElement('div'); hero.className = 'mb-hero'; hero.style.height = vh + 'px';
+      hero.innerHTML = '<div class="hl" style="top:24px;height:' + (190 * k) + 'px;background-size:' + (1920 * k) + 'px auto;background-position:' + ox + 'px ' + (-60 * k) + 'px"></div>' +
+        '<div class="hl" style="bottom:24px;height:' + (290 * k) + 'px;background-size:' + (1920 * k) + 'px auto;background-position:' + ox + 'px ' + (-780 * k) + 'px"><a href="#sobre" aria-label="Sobre" style="position:absolute;left:' + (ox + 77 * k) + 'px;top:' + (14 * k) + 'px;width:' + (183 * k) + 'px;height:' + (56 * k) + 'px"></a></div>';
+      wrap.appendChild(hero);
+      var tw = Math.min(W * 0.78, 340);
+      Array.prototype.slice.call(st.querySelectorAll('a.tile')).forEach(function (a) {
+        var q = rectOf(a); if (!q) return;
+        wrap.appendChild(mkBlock(st, bg, [q[0] - 10, q[1] - 10, q[2] + 10, q[3] + 10], W, tw));
+      });
+    } else if (name === 'ca4d') {
+      wrap.innerHTML = '<div class="mb-top"><a href="#home">Home</a></div>';
+      var cw = Math.min(W * 0.78, 340);
+      Array.prototype.slice.call(st.querySelectorAll('a.tile')).forEach(function (a) {
+        var q = rectOf(a); if (!q) return;
+        wrap.appendChild(mkBlock(st, bg, [q[0] - 6, q[1] - 6, q[2] + 6, q[3] + 6], W, cw));
+      });
+      wrap.insertAdjacentHTML('beforeend', footHTML(v));
+    } else if (name === 'sobre') {
+      var S = MOB.sobre || {}, oi = st.querySelector('canvas');
+      wrap.innerHTML = '<div class="mb-top"><a href="#home">Voltar</a></div><div class="mb-sobre"><h1>Gabriela<br>Gonçalves<br>Nacif</h1><p>' + esc(S.text || '') + '</p><div class="mb-links mb-nav" style="margin:0"></div></div>';
+      var ml = document.querySelector('a[href^="mailto:"]');
+      wrap.querySelector('.mb-links').innerHTML = (ml ? '<a href="' + ml.getAttribute('href') + '">Contato</a>' : '') + '<a href="media/Curriculo_GabrielaNacif.pdf" class="mb-cv">CV</a>';
+      wrap.appendChild(mkBlock(st, bg, [1000, 0, 1920, 1080], W));
+    } else {
+      var M = MOB[name]; if (!M) return;
+      wrap.innerHTML = '<div class="mb-top"><a href="' + (CA.indexOf(name) >= 0 ? '#ca4d">Voltar' : '#home">Home') + '</a></div>';
+      if (M.head) wrap.appendChild(mkBlock(st, bg, M.head, W));
+      var t = '<div class="mb-txt">' + (M.year ? '<div class="mb-yr">' + M.year + '</div>' : '') + '<h1 class="mb-ti">' + esc(M.title) + '</h1>' +
+        '<p class="mb-case">' + esc(M.case) + '</p><div class="mb-info">' + M.info.map(function (i) { return '<div>' + esc(i) + '</div>'; }).join('') + '</div></div>';
+      wrap.insertAdjacentHTML('beforeend', t);
+      M.blocks.forEach(function (r) { wrap.appendChild(mkBlock(st, bg, r, W)); });
+      var pv = st.querySelector('a[aria-label^="Anterior"],a[aria-label^="Projeto anterior"]'), nx = st.querySelector('a[aria-label^="Próximo"]');
+      wrap.insertAdjacentHTML('beforeend', '<div class="mb-nav">' + (pv ? '<a href="' + pv.getAttribute('href') + '">← Anterior</a>' : '<span></span>') + '<a href="#" class="mb-up">Topo</a>' + (nx ? '<a href="' + nx.getAttribute('href') + '">Próximo →</a>' : '') + '</div>');
+      wrap.insertAdjacentHTML('beforeend', footHTML(v));
+      var up = wrap.querySelector('.mb-up'); up.addEventListener('click', function (e) { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+    }
+    wireCv(wrap);
+    v.appendChild(wrap); v._m = 1;
+  }
+  var mobStart = isMob();
+  window.addEventListener('resize', function () { if (isMob() !== mobStart) location.reload(); });
   function layout() {
     document.querySelectorAll('.view').forEach(function (v) {
       if (v.hidden) return;
       var s = v.clientWidth / 1920;
+      if (isMob()) { buildMob(v); v.classList.add('mob-on'); v.style.height = 'auto'; return; }
+      if (v.dataset.view === 'home') { homeLayout(v, s); return; }
       v.querySelector('.stage').style.transform = 'scale(' + s + ')';
       v.style.height = (parseFloat(v.dataset.h) * s) + 'px';
     });
@@ -653,13 +805,66 @@ a.t:hover, a.t:focus-visible { opacity: .55; outline: none; }
     setTimeout(cycle, 3000);
   })();
 
-  // Safari não mostra transparência em WebM: troca pelos quadros parados
-  if (/^((?!chrome|android|crios|fxios).)*safari/i.test(navigator.userAgent)) {
-    document.querySelectorAll('video.alfa-in').forEach(function (v) {
-      var im = document.createElement('img'); im.src = v.getAttribute('poster'); im.alt = v.getAttribute('aria-label');
-      im.style.cssText = v.style.cssText; v.replaceWith(im);
+  // Safari/iPhone não mostram transparência em WebM: toca um MP4 com a máscara embaixo e recorta num canvas
+  (function () {
+    var ua = navigator.userAgent;
+    var webkit = /AppleWebKit/.test(ua) && !/Chrome\/|Chromium|Android|Edg\//.test(ua);
+    if (!webkit) return;
+    var VS = 'attribute vec2 p;varying vec2 uv;void main(){uv=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}';
+    var FS = 'precision mediump float;varying vec2 uv;uniform sampler2D T;void main(){vec3 c=texture2D(T,vec2(uv.x,uv.y*.5)).rgb;float a=texture2D(T,vec2(uv.x,uv.y*.5+.5)).g;a=clamp((a-.03)/.94,0.,1.);gl_FragColor=vec4(c*a,a);}';
+    document.querySelectorAll('video.alfa-in, video.alfa').forEach(function (v) {
+      var src = v.getAttribute('src').replace(/\.webm$/, '_stk.mp4');
+      var hold = document.createElement('div');
+      hold.className = v.className; hold.style.cssText = v.style.cssText;
+      if (!hold.style.position && !/\b(main|free)\b/.test(hold.className)) hold.style.position = 'relative';
+      var c = document.createElement('canvas');
+      c.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;display:block';
+      c.setAttribute('role', 'img'); c.setAttribute('aria-label', v.getAttribute('aria-label') || '');
+      var hv = document.createElement('video');
+      hv.muted = true; hv.loop = true; hv.autoplay = true; hv.playsInline = true;
+      hv.setAttribute('muted', ''); hv.setAttribute('playsinline', ''); hv.setAttribute('webkit-playsinline', ''); hv.setAttribute('preload', 'auto');
+      hv.src = src;
+      hv.style.cssText = 'position:absolute;left:0;top:0;width:4px;height:4px;opacity:.01;pointer-events:none';
+      hold.appendChild(hv); hold.appendChild(c); v.replaceWith(hold);
+      var gl = c.getContext('webgl', { premultipliedAlpha: true, alpha: true });
+      if (!gl) { var im = document.createElement('img'); im.src = v.getAttribute('poster'); im.style.cssText = c.style.cssText; c.replaceWith(im); hv.remove(); return; }
+      function sh(t, x) { var o = gl.createShader(t); gl.shaderSource(o, x); gl.compileShader(o); return o; }
+      var pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr); gl.useProgram(pr);
+      var bf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, bf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,1,1]), gl.STATIC_DRAW);
+      var loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+      var tx = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tx);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      hv.addEventListener('loadedmetadata', function () { c.width = hv.videoWidth; c.height = hv.videoHeight / 2; });
+      function frame() {
+        if (hv.readyState >= 2 && c.width > 2 && c.offsetParent !== null) {
+          gl.viewport(0, 0, c.width, c.height);
+          try { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, hv); } catch (e) {}
+          gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+        }
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+      var p = hv.play(); if (p && p.catch) p.catch(function () {});
     });
-  }
+  })();
+
+  // sePosicione (home): com o mouse em cima os retângulos aceleram, suavemente
+  (function () {
+    var a = document.querySelector('[data-view="home"] a.tile[href="#seposicione"]');
+    var v = document.querySelector('[data-view="home"] video[src*="seposicione_retangulos"]');
+    if (!a || !v) return;
+    var target = 1, cur = 1, raf = 0;
+    function step() {
+      cur += (target - cur) * 0.15;
+      if (Math.abs(target - cur) < 0.02) cur = target;
+      try { v.playbackRate = cur; } catch (e) {}
+      raf = cur === target ? 0 : requestAnimationFrame(step);
+    }
+    function go(t) { target = t; if (!raf) raf = requestAnimationFrame(step); }
+    a.addEventListener('mouseenter', function () { go(3); });
+    a.addEventListener('mouseleave', function () { go(1); });
+  })();
 
   // vídeos sempre do começo ao entrar numa página
   window.addEventListener('viewchange', function () {
@@ -847,7 +1052,7 @@ a.t:hover, a.t:focus-visible { opacity: .55; outline: none; }
       LINES.forEach(function (txt, i) {
         var m = c.measureText(txt), asc = m.actualBoundingBoxAscent, des = m.actualBoundingBoxDescent;
         var sx = (W - PAD * 2) / (m.actualBoundingBoxRight + m.actualBoundingBoxLeft), sy = lh / (asc + des);
-        var k = dir > 0 ? ease((t - i * 0.09) / 0.42) : 1 - ease((0.42 - t + (3 - i) * 0.05) / 0.42);
+        var k = dir > 0 ? ease((t - i * 0.09) / 0.42) : 1 - ease((t - (3 - i) * 0.04) / 0.3);
         var y0 = PAD + i * (lh + GAP), off = (1 - k) * (H - y0 + 20);
         c.save(); c.beginPath(); c.rect(0, 0, W, H); c.clip();
         c.translate(PAD + m.actualBoundingBoxLeft * sx, y0 + asc * sy + off); c.scale(sx, sy); c.fillText(txt, 0, 0); c.restore();
@@ -1027,14 +1232,6 @@ a.t:hover, a.t:focus-visible { opacity: .55; outline: none; }
     strip.addEventListener('mouseleave', rest);
     strip.addEventListener('focusout', function (e) { if (!strip.contains(e.relatedTarget)) rest(); });
     rest();
-  }
-
-  // Safari não mostra transparência em WebM: lá fica a imagem parada (sem fundo)
-  if (/^((?!chrome|android|crios|fxios).)*safari/i.test(navigator.userAgent)) {
-    document.querySelectorAll('video.alfa').forEach(function (v) {
-      var im = document.createElement('img'); im.src = v.getAttribute('poster'); im.alt = v.getAttribute('aria-label');
-      im.className = 'free'; im.style.cssText = v.style.cssText; v.replaceWith(im);
-    });
   }
 
   // Revista 3D (home e página da revista): gira devagar; com o mouse em cima dá uma volta rápida
