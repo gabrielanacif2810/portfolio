@@ -93,7 +93,7 @@ a.t:hover, a.t:focus-visible { opacity: .55; outline: none; }
 @media (prefers-reduced-motion: reduce) { .car-track, .tc { transition: none; } }
 
 .stage,.stage *,.car,.car *{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}.car img{-webkit-user-drag:none;pointer-events:none}.car-b{touch-action:manipulation}.feedsway{position:absolute;perspective:900px}.feedsway img{width:100%;height:100%;display:block;max-width:none;transform-origin:50% 60%;animation:fsw 7s ease-in-out infinite}@keyframes fsw{0%,100%{transform:rotateY(-9deg) rotateZ(-1.5deg) translateY(0)}50%{transform:rotateY(8deg) rotateZ(1.5deg) translateY(-14px)}}.hov{position:absolute;overflow:visible;pointer-events:none}.hov .main{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;max-width:none;z-index:2;transition:transform .55s cubic-bezier(.2,.8,.2,1)}
-.hov-tnm{overflow:hidden}.hov-tnm.on .main{transform:translateY(13%) scale(.72)}
+.hov-tnm{overflow:hidden}.hov-ba{overflow:hidden}.hov-ba .main{opacity:0}.hov-ba.gl .main{opacity:1}.hov-tnm.on .main{transform:translateY(13%) scale(.72)}
 .hov-tnm .pc{position:absolute;top:2%;z-index:1;height:auto;opacity:0;transform:translateY(70%) rotate(var(--r)) scale(.7);transition:transform .5s cubic-bezier(.3,1.5,.5,1),opacity .25s;transition-delay:0s}
 .hov-tnm.on .pc{opacity:1;transform:translateY(0) rotate(var(--r)) scale(1);transition-delay:var(--d)}
 .hov-kk{overflow:hidden}.hov-kk.on .main{transform:scale(.74)}
@@ -105,6 +105,10 @@ a.t:hover, a.t:focus-visible { opacity: .55; outline: none; }
 @media (prefers-reduced-motion:reduce){.hov *{transition:none!important;animation:none!important}}
 .cvm{position:fixed;inset:0;z-index:100;display:none;background:rgba(20,20,20,.55);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);overflow:auto;padding:56px 16px 48px}.cvm.on{display:block;animation:cvf .25s ease}.cvm-sheet{position:relative;margin:0 auto;width:min(820px,94vw);background:#fff;box-shadow:0 30px 80px rgba(0,0,0,.45),0 6px 18px rgba(0,0,0,.25);animation:cvu .35s cubic-bezier(.2,.8,.2,1)}.cvm-sheet img{display:block;width:100%;height:auto}.cvm-bar{position:fixed;top:14px;right:18px;display:flex;gap:10px;z-index:101}.cvm-bar a,.cvm-bar button{display:flex;align-items:center;gap:8px;height:42px;padding:0 18px;border:0;border-radius:21px;background:#fff;color:#000;font:600 14px/1 Montserrat,Arial,sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3);transition:background .2s,color .2s}.cvm-bar button{width:42px;padding:0;justify-content:center;font-size:22px;font-weight:400}.cvm-bar a:hover,.cvm-bar button:hover{background:#ffc6df}.cvm-bar svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}@keyframes cvf{from{opacity:0}}@keyframes cvu{from{transform:translateY(40px);opacity:0}}body.cv-open{overflow:hidden}
 .homelnk{position:absolute;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:0 4px;background:#fff;color:#000;text-decoration:none;font:500 15px/1 Montserrat,Arial,sans-serif}.homelnk:hover,.voltar:hover{color:#ffc6df!important}.hit.lnk::after{background:#ffc6df;mix-blend-mode:lighten;transition:opacity .2s}.hit.lnk:hover::after{opacity:1}.hit.lnk.dk::after{mix-blend-mode:darken}
+.hov-glu svg{display:block;overflow:visible}.hov-glu .gl-fill path{transition:fill-opacity .5s ease}.hov-glu.on .gl-fill path{fill-opacity:.07}.hov-glu .gl-sk{opacity:0;transition:opacity .35s ease}.hov-glu.on .gl-sk{opacity:1}
+.hov-ca{background:#fff}.hov-ca img{width:100%;height:100%;display:block;max-width:none;transform-origin:50% 45%;transition:transform .45s cubic-bezier(.3,1.5,.5,1),filter .3s}.hov-ca.on img{transform:translateY(-6px) scale(1.04);filter:drop-shadow(0 10px 12px rgba(0,0,0,.18));animation:cawig 1.6s ease-in-out .15s infinite}@keyframes cawig{0%,100%{rotate:0deg}25%{rotate:-3deg}75%{rotate:3deg}}
+.hov-ms{overflow:hidden;background:#fe007c}.hov-ms .lb{position:absolute;inset:0;width:100%;height:100%;max-width:none;transition:opacity .3s,transform .45s}.hov-ms.on .lb{opacity:0;transform:translateY(-12%) scale(.92)}.hov-ms .tx{position:absolute;inset:0;width:100%;height:100%}
+.hov-gm{z-index:6}.hov-gm img{position:absolute;left:118px;top:-4px;width:104px;max-width:none;opacity:0;transform:scale(.3) rotate(-12deg);transform-origin:10% 90%;transition:opacity .15s,transform .35s cubic-bezier(.3,1.7,.5,1)}.hov-gm.on img{opacity:1;transform:scale(1) rotate(0);animation:gmw .5s steps(1) .35s infinite}@keyframes gmw{0%{translate:0 0;rotate:0deg}25%{translate:1px -1px;rotate:-1.5deg}50%{translate:-1px 0;rotate:1deg}75%{translate:0 1px;rotate:-.5deg}}
 </style>
 </head><body>
 <main class="view" data-view="home" data-h="1080" aria-label="Portfólio">
@@ -113,6 +117,11 @@ a.t:hover, a.t:focus-visible { opacity: .55; outline: none; }
     <div class="mag3d" style="left:1195px;top:9px;width:420px;height:440px"><canvas id="mag3d" aria-label="Revista ++ em 3D girando" role="img"></canvas></div>
     <div class="hov hov-tnm" data-t="tanamesa" style="left:676px;top:84px;width:274px;height:290px"><img class="pc" src="media/cards/carta_10_empanadas.webp" alt="" style="left:0%;width:22%;--r:-16deg;--d:0ms"><img class="pc" src="media/hov/chef_1.webp" alt="" style="left:17%;width:21%;--r:-6deg;--d:60ms"><img class="pc" src="media/hov/chef_3.webp" alt="" style="left:39%;width:21%;--r:0deg;--d:120ms"><img class="pc" src="media/hov/chef_5.webp" alt="" style="left:61%;width:21%;--r:6deg;--d:180ms"><img class="pc" src="media/cards/carta_06_charuto.webp" alt="" style="left:78%;width:22%;--r:15deg;--d:240ms"><video class="main alfa-in" src="media/v/tanamesa_caixa_3d_alpha.webm" poster="media/v/tanamesa_caixa_poster.webp" autoplay muted loop playsinline preload="metadata" aria-label="Caixa do jogo Tá na Mesa! em 3D"></video></div>
     <div class="hov hov-kk" data-t="kitkat" style="left:676px;top:708px;width:274px;height:290px"><img class="dc" src="media/hov/doce_tiramisu.webp" alt="" style="left:2%;top:18%;--r:-14deg;--d:0ms;--x:120%"><img class="dc" src="media/hov/doce_morango.webp" alt="" style="left:0%;top:58%;--r:10deg;--d:90ms;--x:120%"><img class="dc" src="media/hov/doce_pudim.webp" alt="" style="left:70%;top:14%;--r:12deg;--d:45ms;--x:-120%"><img class="dc" src="media/hov/doce_tiramisu2.webp" alt="" style="left:72%;top:56%;--r:-8deg;--d:135ms;--x:-120%"><video class="main alfa-in" src="media/v/kitkat_pacote_3d_alpha.webm" poster="media/v/kitkat_pacote_poster.webp" autoplay muted loop playsinline preload="metadata" aria-label="Pacote KitKat Desserts em 3D"></video></div>
+    <div class="hov hov-ba" data-t="ba28" style="left:975px;top:85px;width:270px;height:286px"><canvas class="main" width="540" height="572" aria-hidden="true"></canvas></div>
+    <div class="hov hov-glu" data-t="glu" style="left:1540px;top:100px;width:320px;height:270px"><svg viewBox="0 0 320 270" width="320" height="270" aria-hidden="true"><rect width="320" height="270" fill="#fff"/><g class="gl-fill"></g><g class="gl-sk"></g></svg></div>
+    <div class="hov hov-ca" data-t="ca4d" style="left:665px;top:425px;width:295px;height:235px"><img src="media/hov/ca_tag.png" alt=""></div>
+    <div class="hov hov-ms" data-t="miniskirts" style="left:1267px;top:395px;width:272px;height:288px"><img class="lb" src="media/hov/ms_label.png" alt=""><canvas class="tx" width="544" height="576" aria-hidden="true"></canvas></div>
+    <div class="hov hov-gm" data-t="gatomia" style="left:1564px;top:396px;width:274px;height:290px"><img src="media/hov/gm_miau.png" alt=""></div>
     <div class="hov hov-sn" data-t="sinapse" data-sp="passaro,semaforo,pombo,cadeira,moto,operarios,cafe,cone,banco,relogio,placa,carro,escorregador,ovo,planta,peixe,sorvete,saco,bandeira,caixa_som" style="left:972px;top:396px;width:274px;height:290px"><video class="main alfa-in" src="media/v/sinapse_notebook_tile_alpha.webm" poster="media/v/sinapse_notebook_tile_poster.webp" autoplay muted loop playsinline preload="metadata" aria-label="Notebook 3D com o site Sinapse"></video><div class="sp"></div></div>
     <div class="clip" style="left:1564px;top:396px;width:274px;height:290px;background:#fff"><video class="alfa-in" src="media/v/gato_animado_alpha.webm" poster="media/v/gato_poster.png" autoplay muted loop playsinline preload="metadata" aria-label="Gato Mia animado" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;max-width:none"></video></div>
     <div class="clip" style="left:972px;top:708px;width:274px;height:290px"><video src="media/v/seposicione_retangulos.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Retângulos animados do sePosicione" style="position:absolute;left:-14px;top:84px;width:298px;height:165px;max-width:none"></video></div>
@@ -241,6 +250,7 @@ a.t:hover, a.t:focus-visible { opacity: .55; outline: none; }
 <main class="view" data-view="gatomia" data-h="1564" aria-label="Gato Mia" hidden>
   <div class="stage" style="height:1564px">
     <img class="bg" src="media/bg/gatomia_nav.jpg" width="1920" height="1310" alt="Gato Mia" loading="lazy">
+    <div class="car" style="left:1311px;top:550px;width:482px;height:603px" data-n="10"><div class="car-track"><span class="car-cover"></span><img src="media/car/gatomia_2.jpg" alt="Slide 2 do carrossel" loading="lazy"><video src="media/v/gatomia_3.mp4" muted loop playsinline autoplay preload="metadata" aria-label="Slide 3 do carrossel" style="object-fit:contain;background:#fff;max-width:none"></video><video src="media/v/gatomia_4.mp4" muted loop playsinline autoplay preload="metadata" aria-label="Slide 4 do carrossel" style="object-fit:contain;background:#fff;max-width:none"></video><video src="media/v/gatomia_5.mp4" muted loop playsinline autoplay preload="metadata" aria-label="Slide 5 do carrossel" style="object-fit:contain;background:#fff;max-width:none"></video><video src="media/v/gatomia_6.mp4" muted loop playsinline autoplay preload="metadata" aria-label="Slide 6 do carrossel" style="object-fit:contain;background:#fff;max-width:none"></video><video src="media/v/gatomia_7.mp4" muted loop playsinline autoplay preload="metadata" aria-label="Slide 7 do carrossel" style="object-fit:contain;background:#fff;max-width:none"></video><video src="media/v/gatomia_8.mp4" muted loop playsinline autoplay preload="metadata" aria-label="Slide 8 do carrossel" style="object-fit:contain;background:#fff;max-width:none"></video><video src="media/v/gatomia_9.mp4" muted loop playsinline autoplay preload="metadata" aria-label="Slide 9 do carrossel" style="object-fit:contain;background:#fff;max-width:none"></video><img src="media/car/gatomia_10.jpg" alt="Slide 10 do carrossel" loading="lazy"></div><button class="car-b car-prev" type="button" aria-label="Slide anterior" hidden><svg viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6"/></svg></button><button class="car-b car-next" type="button" aria-label="Próximo slide"><svg viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"/></svg></button><span class="car-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="13" height="13" rx="2"/><path d="M4 7v12a2 2 0 0 0 2 2h12"/></svg></span><div class="car-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
     <a class="homelnk" href="#home" aria-label="Voltar para a home" style="left:82px;top:52px;width:130px;height:28px"><span>H</span><span>O</span><span>M</span><span>E</span></a>
     <a class="hit lnk" href="#miniskirts" aria-label="Anterior: Miniskirts" style="left:78px;top:1191px;width:139px;height:55px"></a>
     <a class="hit lnk" href="#kitkat" aria-label="Próximo: KitKat Desserts" style="left:1706px;top:1188px;width:137px;height:58px"></a>
@@ -251,20 +261,20 @@ a.t:hover, a.t:focus-visible { opacity: .55; outline: none; }
     <a class="hit" href="#home" aria-label="Voltar para a home" style="left:84px;top:1366px;width:347px;height:143px"></a>
   </div>
 </main>
-<main class="view" data-view="seposicione" data-h="2074" aria-label="sePosicione" hidden>
-  <div class="stage" style="height:2074px">
-    <img class="bg" src="media/bg/seposicione_nav.jpg" width="1920" height="1820" alt="sePosicione" loading="lazy">
+<main class="view" data-view="seposicione" data-h="2075" aria-label="sePosicione" hidden>
+  <div class="stage" style="height:2075px">
+    <img class="bg" src="media/bg/seposicione_nav.jpg" width="1920" height="1821" alt="sePosicione" loading="lazy">
     <div class="clip" style="left:83px;top:83px;width:1755px;height:447px"><video src="media/v/seposicione_formas.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Formas do sePosicione em movimento" style="position:absolute;left:-221px;top:-350px;width:2224px;height:1412px;max-width:none"></video></div>
     <div class="clip" style="left:83px;top:1276px;width:719px;height:399px"><video src="media/v/seposicione_retangulos.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Retângulos animados do sePosicione" style="position:absolute;left:2px;top:1px;width:717px;height:398px;max-width:none"></video></div>
     <a class="homelnk" href="#home" aria-label="Voltar para a home" style="left:83px;top:52px;width:130px;height:28px"><span>H</span><span>O</span><span>M</span><span>E</span></a>
-    <a class="hit lnk" href="#kitkat" aria-label="Anterior: KitKat Desserts" style="left:78px;top:1701px;width:139px;height:55px"></a>
-    <a class="hit lnk" href="#tanamesa" aria-label="Próximo: Tá na Mesa!" style="left:1706px;top:1698px;width:137px;height:58px"></a>
-    <a class="hit lnk totop" href="#seposicione" aria-label="Voltar ao topo" style="left:890px;top:1703px;width:139px;height:55px"></a>
-    <img class="foot" src="media/bg/footer.jpg" alt="" width="1920" height="254" style="position:absolute;left:0;top:1820px;width:1920px;height:254px">
-    <a class="hit lnk dk" href="#sobre" aria-label="Sobre" style="left:1744px;top:1883px;width:102px;height:37px"></a>
-    <a class="hit lnk dk cvlnk" href="media/Curriculo_GabrielaNacif.pdf" aria-label="Ver currículo" style="left:1795px;top:1975px;width:54px;height:37px"></a>
-    <a class="hit lnk dk" href="mailto:gabrielanacif2810@gmail.com" target="_blank" rel="noopener" aria-label="Contato por e-mail" style="left:1710px;top:1929px;width:136px;height:37px"></a>
-    <a class="hit" href="#home" aria-label="Voltar para a home" style="left:84px;top:1876px;width:347px;height:143px"></a>
+    <a class="hit lnk" href="#kitkat" aria-label="Anterior: KitKat Desserts" style="left:78px;top:1702px;width:139px;height:55px"></a>
+    <a class="hit lnk" href="#tanamesa" aria-label="Próximo: Tá na Mesa!" style="left:1706px;top:1699px;width:137px;height:58px"></a>
+    <a class="hit lnk totop" href="#seposicione" aria-label="Voltar ao topo" style="left:890px;top:1704px;width:139px;height:55px"></a>
+    <img class="foot" src="media/bg/footer.jpg" alt="" width="1920" height="254" style="position:absolute;left:0;top:1821px;width:1920px;height:254px">
+    <a class="hit lnk dk" href="#sobre" aria-label="Sobre" style="left:1744px;top:1884px;width:102px;height:37px"></a>
+    <a class="hit lnk dk cvlnk" href="media/Curriculo_GabrielaNacif.pdf" aria-label="Ver currículo" style="left:1795px;top:1976px;width:54px;height:37px"></a>
+    <a class="hit lnk dk" href="mailto:gabrielanacif2810@gmail.com" target="_blank" rel="noopener" aria-label="Contato por e-mail" style="left:1710px;top:1930px;width:136px;height:37px"></a>
+    <a class="hit" href="#home" aria-label="Voltar para a home" style="left:84px;top:1877px;width:347px;height:143px"></a>
   </div>
 </main>
 <main class="view" data-view="kitkat" data-h="2898" aria-label="KitKat Desserts" hidden>
@@ -599,7 +609,13 @@ a.t:hover, a.t:focus-visible { opacity: .55; outline: none; }
       tr.style.transform = 'translateX(' + (-100 * i) + '%)';
       pv.hidden = i === 0; nx.hidden = i === n - 1;
       dots.forEach(function (d, j) { d.classList.toggle('on', j === i); });
+      Array.prototype.forEach.call(tr.children, function (sl, j) {
+        if (sl.tagName !== 'VIDEO') return;
+        if (j === i) { try { sl.currentTime = 0; } catch (e) {} var p = sl.play(); if (p && p.catch) p.catch(function () {}); }
+        else sl.pause();
+      });
     }
+    go(0);
     pv.addEventListener('click', function () { go(i - 1); });
     nx.addEventListener('click', function () { go(i + 1); });
     var sx = null;
@@ -645,6 +661,79 @@ a.t:hover, a.t:focus-visible { opacity: .55; outline: none; }
     });
   }
 
+  // vídeos sempre do começo ao entrar numa página
+  window.addEventListener('viewchange', function () {
+    document.querySelectorAll('.view:not([hidden]) video').forEach(function (v) {
+      if (v.closest('.car-track')) return;
+      try { v.currentTime = 0; } catch (e) {} var p = v.play(); if (p && p.catch) p.catch(function () {});
+    });
+  });
+
+  // BA28: líquido vivo em WebGL (a pessoa fica parada)
+  (function () {
+    var h = document.querySelector('.hov-ba'); if (!h) return;
+    var cv = h.querySelector('canvas'), gl = cv.getContext('webgl', { premultipliedAlpha: false, preserveDrawingBuffer: false });
+    if (!gl) return;
+    var VS = 'attribute vec2 p;varying vec2 uv;void main(){uv=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}';
+    var FS = ['precision highp float;varying vec2 uv;uniform sampler2D T,M,B;uniform float t,a;',
+      'vec2 flow(vec2 q,float t){',
+      ' float x=sin(q.y*9.+t*.9+1.3)*.6+sin((q.x*6.+q.y*4.)+t*.7)*.4+sin(q.y*15.-q.x*5.-t*1.3)*.35;',
+      ' float y=cos(q.x*8.+t*.8+.4)*.6+sin((q.x*5.-q.y*7.)-t*.6)*.4+cos(q.x*13.+q.y*6.+t*1.1)*.35;',
+      ' return vec2(x,y);}',
+      'vec2 breathe(vec2 q,vec2 c,float r,float ph){vec2 d=q-c;float f=exp(-dot(d,d)/(r*r*1.7));return -d*f*.09*sin(t*1.1+ph);}',
+      'void main(){',
+      ' float m=texture2D(M,uv).r;',
+      ' vec2 d=flow(uv,t)*.026;',
+      ' d+=breathe(uv,vec2(.80,.17),.22,0.)+breathe(uv,vec2(.22,.77),.20,1.7)+breathe(uv,vec2(.93,.80),.13,3.1)+breathe(uv,vec2(.30,.38),.10,4.2);',
+      ' vec2 q=uv+d*a*(1.-m);',
+      ' q=clamp(q,vec2(.002),vec2(.998));',
+      ' vec4 c=texture2D(B,q);',
+      ' float mm=texture2D(M,q).r;',
+      ' vec4 o=texture2D(T,uv);',
+      ' vec3 col=c.rgb;',
+      ' float pk=smoothstep(.25,.6,col.r-col.g)*smoothstep(.2,.5,col.b-col.g*.6);',
+      ' float pulse=.5+.5*sin(t*2.1);',
+      ' col=mix(col,vec3(1.,.25,.8),pk*a*(.25+.35*pulse));',
+      ' col*=1.+.10*a*pk*pulse;',
+      ' col=mix(col,o.rgb,m);',
+      ' gl_FragColor=vec4(col,1.);}'].join(' ');
+    function sh(type, src) { var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; }
+    var pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr);
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return;
+    gl.useProgram(pr);
+    var b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,1,1]), gl.STATIC_DRAW);
+    var lp = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(lp); gl.vertexAttribPointer(lp, 2, gl.FLOAT, false, 0, 0);
+    var uT = gl.getUniformLocation(pr, 't'), uA = gl.getUniformLocation(pr, 'a');
+    var loaded = 0;
+    function tex(unit, url, name) {
+      var tx = gl.createTexture(), im = new Image();
+      im.onload = function () {
+        gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, tx);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        gl.uniform1i(gl.getUniformLocation(pr, name), unit);
+        if (++loaded === 3) { draw(0); h.classList.add('gl'); }
+      };
+      im.src = url;
+    }
+    tex(0, 'media/v/ba28_tile.jpg', 'T'); tex(1, 'media/v/ba28_mask.png', 'M'); tex(2, 'media/v/ba28_bg.jpg', 'B');
+    var amp = 0, target = 0, t0 = performance.now(), raf = 0, last = performance.now();
+    function draw(tt) { gl.uniform1f(uT, tt); gl.uniform1f(uA, amp); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); }
+    function loop(now) {
+      var dt = Math.min(.05, (now - last) / 1000); last = now;
+      amp += (target - amp) * Math.min(1, dt * (target > amp ? 3.2 : 4.5));
+      draw((now - t0) / 1000);
+      if (target === 0 && amp < 0.002) { amp = 0; draw((now - t0) / 1000); raf = 0; return; }
+      raf = requestAnimationFrame(loop);
+    }
+    var tile = document.querySelector('a.tile[href="#ba28"]');
+    function on() { target = 1; if (!raf) { last = performance.now(); raf = requestAnimationFrame(loop); } }
+    function off() { target = 0; if (!raf) { last = performance.now(); raf = requestAnimationFrame(loop); } }
+    tile.addEventListener('mouseenter', on); tile.addEventListener('mouseleave', off);
+    tile.addEventListener('focus', on); tile.addEventListener('blur', off);
+  })();
+
   // currículo: folha por cima de tudo
   (function () {
     var m = document.getElementById('cvm'); if (!m) return;
@@ -654,6 +743,124 @@ a.t:hover, a.t:focus-visible { opacity: .55; outline: none; }
     m.querySelector('.cvm-x').addEventListener('click', close);
     m.addEventListener('click', function (e) { if (e.target === m) close(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && m.classList.contains('on')) close(); });
+  })();
+
+
+  // GLU: esqueleto da fonte (contorno, âncoras e alças respirando)
+  (function () {
+    var h = document.querySelector('.hov-glu'); if (!h) return;
+    var G = {"off":[1540,100],"w":320,"h":270,"paths":[{"s":[95.0,247.74810147828697],"g":[["C",[121.95,246.11,141.43,226.97,145.01,198.62]],["C",[145.34,196.08,145.68,148.99,145.72,102.62]],["C",[145.75,74.12,145.75,74.12,145.14,72.83]],["C",[143.88,70.12,142.49,69.76,133.12,69.77]],["C",[124.63,69.77,124.38,69.85,122.58,72.99]],["C",[120.74,76.2,119.63,76.94,117.03,76.67]],["C",[115.58,76.52,115.41,76.45,108.0,72.56]],["C",[71.92,53.65,32.11,71.58,24.85,110.0]],["C",[24.02,114.4,23.97,126.07,24.76,130.38]],["C",[30.19,159.91,55.77,180.81,86.5,180.84]],["C",[95.84,180.84,99.32,180.11,109.5,175.98]],["C",[115.7,173.47,120.05,175.37,121.53,181.25]],["C",[122.08,183.45,122.01,198.13,121.43,202.38]],["C",[118.42,224.17,109.0,234.45,91.58,234.94]],["C",[71.05,235.51,58.89,223.42,57.74,201.28]],["C",[57.42,195.11,56.89,193.91,54.0,192.73]],["C",[52.36,192.06,37.91,192.22,36.59,192.93]],["C",[30.73,196.07,34.74,214.16,44.05,226.54]],["C",[54.54,240.49,68.92,247.16,90.25,247.95]],["C",[90.73,247.97,92.87,247.88,95.0,247.75]]]},{"s":[230.20601360564956,197.24895870573192],"g":[["C",[238.6,195.99,244.64,193.77,257.5,187.2]],["C",[267.67,182.01,269.7,182.11,270.63,187.85]],["C",[271.03,190.34,271.23,190.77,272.32,191.57]],["C",[273.92,192.75,274.28,192.8,282.67,192.84]],["C",[291.58,192.88,292.07,192.79,293.41,190.8]],["C",[294.54,189.12,294.52,190.15,294.67,131.0]],["C",[294.83,67.17,295.07,72.78,292.13,71.26]],["C",[289.38,69.85,274.86,70.23,272.91,71.77]],["C",[270.98,73.28,271.14,70.12,270.97,110.38]],["C",[270.8,150.71,270.85,149.53,268.99,155.29]],["C",[264.0,170.68,250.51,179.75,232.64,179.75]],["C",[219.89,179.75,210.59,172.8,206.01,159.88]],["C",[203.44,152.61,203.44,152.72,203.54,110.75]],["C",[203.63,72.36,203.68,73.94,202.43,72.16]],["C",[201.21,70.43,200.24,70.25,191.75,70.25]],["C",[182.41,70.25,181.62,70.47,180.33,73.38]],["C",[179.68,74.86,179.26,150.72,179.87,156.62]],["C",[182.11,178.32,197.11,194.23,218.5,197.58]],["C",[220.51,197.9,227.13,197.71,230.21,197.25]]]},{"s":[171.12714436388936,192.28375452386035],"g":[["C",[172.6,191.61,173.66,190.28,173.97,188.7]],["C",[174.24,187.31,174.87,56.9,174.71,35.5]],["C",[174.59,20.15,175.19,20.99,164.25,20.71]],["C",[152.67,20.41,151.3,21.01,151.09,26.37]],["C",[150.99,28.74,150.51,145.63,150.48,172.62]],["C",[150.46,194.33,149.53,192.75,162.25,192.74]],["C",[169.33,192.74,170.23,192.69,171.13,192.28]]]},{"s":[90.0,160.09058466311188],"g":[["C",[58.98,156.21,34.44,121.47,46.2,98.1]],["C",[56.89,76.86,91.38,77.92,111.04,100.08]],["C",[130.53,122.05,128.01,150.38,105.86,158.35]],["C",[101.72,159.84,94.4,160.64,90.0,160.09]]]}]}, NS = 'http://www.w3.org/2000/svg';
+    var fillG = h.querySelector('.gl-fill'), sk = h.querySelector('.gl-sk');
+    function el(n, a, p) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); (p || sk).appendChild(e); return e; }
+    var fill = el('path', { fill: '#353535', 'fill-rule': 'evenodd' }, fillG);
+    var out = el('path', { fill: 'none', stroke: '#353535', 'stroke-width': 1.4 });
+    var hl = el('path', { fill: 'none', stroke: '#ff4fa3', 'stroke-width': 1 });
+    var pts = [];   // âncoras
+    G.paths.forEach(function (p) {
+      p.g.forEach(function (g) { var a = g[1], n = a.length; pts.push(el('rect', { width: 6, height: 6, fill: '#fff', stroke: '#353535', 'stroke-width': 1.3 })); });
+    });
+    var hs = []; G.paths.forEach(function (p) { p.g.forEach(function (g) { if (g[0] === 'C') { hs.push(el('circle', { r: 2.6, fill: '#ff4fa3' })); hs.push(el('circle', { r: 2.6, fill: '#ff4fa3' })); } }); });
+    var amp = 0, target = 0, raf = 0, t0 = performance.now(), last = t0, wt = 0;
+    // normais: para cada contorno, direção para fora da tinta em cada ponto
+    function norm(x, y) { var l = Math.hypot(x, y) || 1; return [x / l, y / l]; }
+    G.paths.forEach(function (p) {
+      var A = [p.s].concat(p.g.map(function (g) { var a = g[1]; return [a[a.length - 2], a[a.length - 1]]; }));
+      var area = 0; for (var i = 0; i < A.length - 1; i++) area += A[i][0] * A[i + 1][1] - A[i + 1][0] * A[i][1];
+      var sg = area > 0 ? -1 : 1, n = p.g.length;
+      function inH(i) { var g = p.g[(i - 1 + n) % n], a = g[1]; return g[0] === 'C' ? [a[2], a[3]] : [a[0], a[1]]; }
+      function outH(i) { var g = p.g[i % n], a = g[1]; return g[0] === 'C' ? [a[0], a[1]] : [a[0], a[1]]; }
+      p.N = []; // normal da âncora no fim de cada segmento
+      for (var j = 0; j < n; j++) {
+        var e = A[j + 1], pi = inH(j + 1), po = outH(j + 1);
+        var t = norm(po[0] - pi[0], po[1] - pi[1]);
+        p.N.push([-t[1] * sg, t[0] * sg]);
+      }
+      p.Ns = p.N[n - 1];
+      var cx = A.reduce(function (m, q) { return m + q[0]; }, 0) / A.length;
+      p.dx = cx < 125 ? -1.6 : cx > 200 ? 0.8 : 0;
+      p.Nc = p.g.map(function (g, j) { if (g[0] !== 'L') return null; var a = g[1], pr = j ? A[j] : p.s, e = A[j + 1]; var t = norm(e[0] - pr[0], e[1] - pr[1]); return [-t[1] * sg, t[0] * sg]; });
+    });
+    var W = 5;   // quanto engorda até a bold
+    var SH = 0, SEP = 8;
+    function off(pt, nv, k) { return [+(pt[0] + nv[0] * k + SH).toFixed(2), +(pt[1] + nv[1] * k).toFixed(2)]; }
+    function build(t) {
+      var k = wt * W, d = '', dh = '', ri = 0, hk = 0, idx = 0;
+      G.paths.forEach(function (p) {
+        SH = p.dx * SEP * wt;
+        var n = p.g.length, prev = off(p.s, p.Ns, k), prevN = p.Ns;
+        d += 'M' + prev;
+        p.g.forEach(function (g, j) {
+          var a = g[1], nE = p.N[j], e = off([a[a.length - 2], a[a.length - 1]], nE, k);
+          if (g[0] === 'C') {
+            var c1 = off([a[0], a[1]], prevN, k), c2 = off([a[2], a[3]], nE, k);
+            d += 'C' + c1 + ' ' + c2 + ' ' + e;
+            dh += 'M' + prev + 'L' + c1 + 'M' + e + 'L' + c2;
+            hs[hk].setAttribute('cx', c1[0]); hs[hk++].setAttribute('cy', c1[1]);
+            hs[hk].setAttribute('cx', c2[0]); hs[hk++].setAttribute('cy', c2[1]);
+          } else {
+            d += 'L' + off([a[0], a[1]], p.Nc[j], k) + 'L' + e;
+          }
+          var r = pts[ri++]; r.setAttribute('x', e[0] - 3); r.setAttribute('y', e[1] - 3);
+          r.style.opacity = Math.max(0, Math.min(1, amp * 2.2 - idx / 50));
+          prev = e; prevN = nE; idx++;
+        });
+        d += 'Z';
+      });
+      out.setAttribute('d', d); fill.setAttribute('d', d); hl.setAttribute('d', dh);
+      hl.style.opacity = amp; hs.forEach(function (c) { c.style.opacity = amp; });
+    }
+    function loop(now) {
+      var dt = Math.min(.05, (now - last) / 1000); last = now;
+      amp += (target - amp) * Math.min(1, dt * 4);
+      var wTarget = target ? Math.min(1, Math.max(0, (now - hoverAt) / 1000 - 0.45) / 1.1) : 0;
+      wTarget = wTarget * wTarget * (3 - 2 * wTarget);
+      wt += (wTarget - wt) * Math.min(1, dt * (target ? 12 : 5));
+      build((now - t0) / 1000);
+      if (target === 0 && amp < 0.003 && wt < 0.003) { amp = 0; wt = 0; build(0); raf = 0; return; }
+      raf = requestAnimationFrame(loop);
+    }
+    build(0);
+    var tile = document.querySelector('a.tile[href="#glu"]');
+    var hoverAt = 0;
+    function go(v) { if (v && !target) hoverAt = performance.now(); target = v; if (!raf) { last = performance.now(); raf = requestAnimationFrame(loop); } }
+    tile.addEventListener('mouseenter', function () { go(1); }); tile.addEventListener('mouseleave', function () { go(0); });
+    tile.addEventListener('focus', function () { go(1); }); tile.addEventListener('blur', function () { go(0); });
+  })();
+
+
+
+
+
+
+  // Miniskirts: "THE SHORTER THE BETTER" sobe de baixo, linha por linha
+  (function () {
+    var h = document.querySelector('.hov-ms'); if (!h) return;
+    var cv = h.querySelector('.tx'), c = cv.getContext('2d'), W = cv.width, H = cv.height;
+    var LINES = ['THE', 'SHORTER', 'THE', 'BETTER'], PAD = 22, GAP = 10;
+    var ok = false; try { var ff = new FontFace('AntonMS', 'url(media/fonts/Anton.ttf)'); ff.load().then(function (f) { document.fonts.add(f); ok = true; }); } catch (e) {}
+    var target = 0, raf = 0, t = 0, last = 0, dir = 0;
+    var lh = (H - PAD * 2 - GAP * 3) / 4;
+    function ease(x) { x = Math.max(0, Math.min(1, x)); return 1 - Math.pow(1 - x, 3); }
+    function draw() {
+      c.clearRect(0, 0, W, H); if (!ok) return;
+      c.font = '200px AntonMS'; c.fillStyle = '#0a0a0a'; c.textBaseline = 'alphabetic';
+      LINES.forEach(function (txt, i) {
+        var m = c.measureText(txt), asc = m.actualBoundingBoxAscent, des = m.actualBoundingBoxDescent;
+        var sx = (W - PAD * 2) / (m.actualBoundingBoxRight + m.actualBoundingBoxLeft), sy = lh / (asc + des);
+        var k = dir > 0 ? ease((t - i * 0.09) / 0.42) : 1 - ease((0.42 - t + (3 - i) * 0.05) / 0.42);
+        var y0 = PAD + i * (lh + GAP), off = (1 - k) * (H - y0 + 20);
+        c.save(); c.beginPath(); c.rect(0, 0, W, H); c.clip();
+        c.translate(PAD + m.actualBoundingBoxLeft * sx, y0 + asc * sy + off); c.scale(sx, sy); c.fillText(txt, 0, 0); c.restore();
+      });
+    }
+    function loop(now) {
+      var dt = Math.min(.05, (now - last) / 1000); last = now; t += dt; draw();
+      if (t < 0.8) raf = requestAnimationFrame(loop); else { raf = 0; if (dir < 0) c.clearRect(0, 0, W, H); }
+    }
+    function go(d) { dir = d; t = 0; if (!raf) { last = performance.now(); raf = requestAnimationFrame(loop); } }
+    var tile = document.querySelector('a.tile[href="#miniskirts"]');
+    tile.addEventListener('mouseenter', function () { go(1); }); tile.addEventListener('mouseleave', function () { go(-1); });
+    tile.addEventListener('focus', function () { go(1); }); tile.addEventListener('blur', function () { go(-1); });
   })();
 
   // animações de hover nos quadrados da home
