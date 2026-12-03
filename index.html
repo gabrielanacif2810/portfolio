@@ -825,7 +825,18 @@ a.t:hover, a.t:focus-visible { opacity: .55; outline: none; }
     var a = document.querySelector('[data-view="home"] a.tile[href="#seposicione"]');
     var v = document.querySelector('[data-view="home"] video[src*="seposicione_retangulos"]');
     if (!a || !v) return;
-    // o Safari engasga se a velocidade muda aos poucos; troca de uma vez
+    var ua = navigator.userAgent;
+    if (/AppleWebKit/.test(ua) && !/Chrome\/|Chromium|Android|Edg\//.test(ua)) {
+      // no Safari o vídeo aparece com o botão de pausa por cima: usa a animação em imagem
+      var im = document.createElement('img');
+      im.style.cssText = v.style.cssText; im.alt = v.getAttribute('aria-label') || '';
+      im.src = 'media/v/seposicione_retangulos.webp';
+      var fast = new Image(); fast.src = 'media/v/seposicione_retangulos_rapido.webp';
+      v.replaceWith(im);
+      a.addEventListener('mouseenter', function () { im.src = fast.src; });
+      a.addEventListener('mouseleave', function () { im.src = 'media/v/seposicione_retangulos.webp'; });
+      return;
+    }
     function go(t) { try { v.playbackRate = t; } catch (e) {} }
     a.addEventListener('mouseenter', function () { go(2.5); });
     a.addEventListener('mouseleave', function () { go(1); });
