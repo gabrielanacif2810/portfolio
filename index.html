@@ -825,15 +825,9 @@ a.t:hover, a.t:focus-visible { opacity: .55; outline: none; }
     var a = document.querySelector('[data-view="home"] a.tile[href="#seposicione"]');
     var v = document.querySelector('[data-view="home"] video[src*="seposicione_retangulos"]');
     if (!a || !v) return;
-    var target = 1, cur = 1, raf = 0;
-    function step() {
-      cur += (target - cur) * 0.15;
-      if (Math.abs(target - cur) < 0.02) cur = target;
-      try { v.playbackRate = cur; } catch (e) {}
-      raf = cur === target ? 0 : requestAnimationFrame(step);
-    }
-    function go(t) { target = t; if (!raf) raf = requestAnimationFrame(step); }
-    a.addEventListener('mouseenter', function () { go(3); });
+    // o Safari engasga se a velocidade muda aos poucos; troca de uma vez
+    function go(t) { try { v.playbackRate = t; } catch (e) {} }
+    a.addEventListener('mouseenter', function () { go(2.5); });
     a.addEventListener('mouseleave', function () { go(1); });
   })();
 
